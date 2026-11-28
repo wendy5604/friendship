@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friendship - 교우관계 조사</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+      color: #263449;
+    }
+    .container {
+      width: min(440px, 92%);
+      margin: 65px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px #25385812;
+    }
+    h1 { text-align: center; color: #4267a9; margin-bottom: 8px; }
+    .subtitle { text-align: center; color: #7c8798; margin-bottom: 28px; }
+    h2 { font-size: 21px; margin-top: 5px; }
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0;
+      border: 1px solid #dce2eb;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #5278b9;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button.secondary { background: #e9eef7; color: #4267a9; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .hidden { display: none; }
+    .message { margin-top: 16px; font-size: 14px; line-height: 1.5; }
+    .note { font-size: 13px; color: #8792a3; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Friendship</h1>
+    <p class="subtitle">우리 반 친구 관계 알아보기</p>
+
+    <section id="home">
+      <h2>누가 이용하나요?</h2>
+      <button onclick="showPage('teacher')">교사 로그인</button>
+      <button class="secondary" onclick="showPage('student')">학생 로그인</button>
+    </section>
+
+    <section id="teacher" class="hidden">
+      <h2>교사 로그인</h2>
+      <input id="teacherEmail" type="email" placeholder="교사 이메일">
+      <input id="teacherPassword" type="password" placeholder="비밀번호">
+      <button id="teacherLoginButton" onclick="teacherLogin()">로그인</button>
+      <button class="secondary" onclick="showPage('home')">뒤로 가기</button>
+      <p id="teacherMessage" class="message"></p>
+    </section>
+
+    <section id="student" class="hidden">
+      <h2>학생 로그인</h2>
+      <input id="classCode" placeholder="학급 코드">
+      <input id="studentCode" placeholder="나의 개인 코드">
+      <button id="studentLoginButton" onclick="studentLogin()">로그인</button>
+      <button class="secondary" onclick="showPage('home')">뒤로 가기</button>
+      <p id="studentMessage" class="message"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <h2>교사 화면</h2>
+      <p>교사 로그인이 완료되었습니다.</p>
+      <p class="note">다음 단계에서 학급 관리와 교우관계 분석 기능을 연결합니다.</p>
+      <button onclick="teacherLogout()">로그아웃</button>
+    </section>
+
+    <section id="studentDashboard" class="hidden">
+      <h2 id="studentWelcome">학생 화면</h2>
+      <p>로그인이 완료되었습니다.</p>
+      <p class="note">다음 단계에서 교우관계 설문 화면을 연결합니다.</p>
+      <button onclick="studentLogout()">로그아웃</button>
+    </section>
+  </main>
+
+  <script>
+    const SUPABASE_URL = "https://jfzkfiqgweemwbhfvjkv.supabase.co";
+
+    // Supabase Dashboard의 Publishable key를 입력하세요.
+    const SUPABASE_KEY = "sb_publishable__X1F7vE-ma2jUGLiL6w8vg_hXTIRPW1_실제키";
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    function showPage(page) {
+      ["home", "teacher", "student", "dashboard", "studentDashboard"]
+        .forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById(page).classList.remove("hidden");
+    }
+
+    async function teacherLogin() {
+      const email = document.getElementById("teacherEmail").value.trim();
+      const password = document.getElementById("teacherPassword").value;
+      const message = document.getElementById("teacherMessage");
+      const button = document.getElementById("teacherLoginButton");
+
+      if (!email || !password) {
+        message.textContent = "이메일과 비밀번호를 입력해 주세요.";
+        return;
+      }
+
+      button.disabled = true;
+      message.textContent = "로그인 확인 중입니다.";
+
+      try {
+        const { data, error } = await db.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (error) throw error;
+
+        message.textContent = "";
+        showPage("dashboard");
+      } catch (error) {
+        message.textContent = "로그인 실패: " + error.message;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function studentLogin() {
+      const classCode = document.getElementById("classCode").value.trim();
+      const studentCode = document.getElementById("studentCode").value.trim();
+      const message = document.getElementById("studentMessage");
+      const button = document.getElementById("studentLoginButton");
+
+      if (!classCode || !studentCode) {
+        message.textContent = "학급 코드와 개인 코드를 입력해 주세요.";
+        return;
+      }
+
+      button.disabled = true;
+      message.textContent = "학생 정보를 확인하고 있습니다.";
+
+      try {
+        const { data: authData, error: authError } =
+          await db.auth.signInAnonymously();
+
+        if (authError) throw authError;
+
+        const { data, error } = await db.functions.invoke("student-login", {
+          body: {
+            class_code: classCode,
+            student_code: studentCode
+          }
+        });
+
+        if (error) throw error;
+        if (!data || !data.success) {
+          throw new Error(data?.message || "로그인 정보를 확인해 주세요.");
+        }
+
+        document.getElementById("studentWelcome").textContent =
+          (data.student_name || "학생") + " 학생";
+
+        message.textContent = "";
+        showPage("studentDashboard");
+      } catch (error) {
+        message.textContent = "로그인 실패: " + error.message;
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    async function teacherLogout() {
+      await db.auth.signOut();
+      showPage("home");
+    }
+
+    async function studentLogout() {
+      await db.auth.signOut();
+      showPage("home");
+    }
+  </script>
+</body>
+</html>
