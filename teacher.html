@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="web_standard" name="shell-type" />
+  <title>FRIENDSHIP - 교사용 학급 전체 종합 분석</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      main { padding-top: 0 !important; }
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#e5eeff",
+            "inverse-surface": "#213145",
+            "on-primary-fixed-variant": "#004395",
+            "primary-container": "#2170e4",
+            "inverse-primary": "#adc6ff",
+            "inverse-on-surface": "#eaf1ff",
+            "background": "#f8f9ff",
+            "on-tertiary-container": "#fffbff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb2b7",
+            "on-tertiary-fixed": "#40000d",
+            "secondary": "#006c49",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#0b1c30",
+            "on-secondary": "#ffffff",
+            "secondary-fixed-dim": "#4edea3",
+            "tertiary": "#b90538",
+            "on-surface-variant": "#424754",
+            "surface": "#f8f9ff",
+            "surface-bright": "#f8f9ff",
+            "outline-variant": "#c2c6d6",
+            "secondary-fixed": "#6ffbbe",
+            "primary-fixed": "#d8e2ff",
+            "surface-tint": "#005ac2",
+            "surface-container-high": "#dce9ff",
+            "on-primary-fixed": "#001a42",
+            "error-container": "#ffdad6",
+            "tertiary-container": "#dc2c4f",
+            "on-tertiary-fixed-variant": "#92002a",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-highest": "#d3e4fe",
+            "on-primary": "#ffffff",
+            "surface-variant": "#d3e4fe",
+            "tertiary-fixed": "#ffdadb",
+            "on-secondary-container": "#00714d",
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#005236",
+            "surface-container-low": "#eff4ff",
+            "outline": "#727785",
+            "on-primary-container": "#fefcff",
+            "surface-dim": "#cbdbf5",
+            "primary": "#0058be",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#adc6ff",
+            "secondary-container": "#6cf8bb",
+            "on-secondary-fixed": "#002113",
+            "on-background": "#0b1c30"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "gutter-mobile": "0.75rem",
+            "gutter": "1.25rem",
+            "space-xl": "2rem",
+            "space-2xl": "3rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin-mobile": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-xl-mobile": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-xl": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-xl-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-xl": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col">
+  <header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+    <div class="h-20 w-full px-margin-mobile md:px-margin flex items-center justify-between gap-space-md">
+      <div class="flex items-center gap-space-lg">
+        <div class="flex items-center gap-space-sm">
+          <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-[0_2px_8px_-2px_rgba(0,88,190,0.4)]">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- 두 하트를 감싸며 원 형태로 연결하는 유대감 라인 -->
+              <path d="M18 4.5C25.4558 4.5 31.5 10.5442 31.5 18C31.5 25.4558 25.4558 31.5 18 31.5C11.98 31.5 6.88 27.56 5.13 22.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M4.5 17.5C4.5 11.4 8.55 6.25 14.1 4.95" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 3.5"/>
+              <!-- 왼쪽 상단 큰 하트 -->
+              <path d="M14.2 19.8C14.2 19.8 8.5 16.1 8.5 12.3C8.5 10.4 9.9 9 11.7 9C12.8 9 13.7 9.6 14.2 10.4C14.7 9.6 15.6 9 16.7 9C18.5 9 19.9 10.4 19.9 12.3C19.9 16.1 14.2 19.8 14.2 19.8Z" fill="currentColor"/>
+              <!-- 오른쪽 하단 작은 하트 -->
+              <path d="M23.5 26.2C23.5 26.2 19.5 23.6 19.5 21C19.5 19.7 20.5 18.7 21.7 18.7C22.5 18.7 23.1 19.1 23.5 19.7C23.9 19.1 24.5 18.7 25.3 18.7C26.5 18.7 27.5 19.7 27.5 21C27.5 23.6 23.5 26.2 23.5 26.2Z" fill="currentColor" fill-opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-space-xs">
+              <span class="font-headline-sm text-headline-sm text-primary tracking-tight">FRIENDSHIP</span>
+              <span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant">마음거리 검사</span>
+            </div>
+            <span class="font-body-sm text-body-sm text-on-surface-variant" id="header-class-name">학급 정보 불러오는 중...</span>
+          </div>
+        </div>
+        <nav class="hidden xl:flex items-center gap-space-xs bg-surface-container-low p-1.5 rounded-xl" id="desktop-nav">
+          <button type="button" class="nav-tab-btn px-space-md py-space-sm transition-colors bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-xl shadow-sm" data-tab="class-summary" aria-current="page">학급 전체 종합 분석</button>
+          <button type="button" class="nav-tab-btn px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-tab="relationship-matrix">관계 매트릭스 &amp; 유형</button>
+          <button type="button" class="nav-tab-btn px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-tab="trend-analytics">누적 추이 분석</button>
+          <button type="button" class="nav-tab-btn px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-tab="individual-feedback">학생 개별 심층 피드백</button>
+          <button type="button" class="nav-tab-btn px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-tab="sociogram-network">소시오그램 네트워크</button>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-space-sm md:gap-space-md">
+        <div class="relative flex items-center bg-surface-container-low rounded-xl px-space-md py-space-xs">
+          <span class="material-symbols-outlined text-primary text-[18px] mr-space-xs">calendar_today</span>
+          <select class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer pr-space-xs" id="header-round-select" title="검사 회차 선택">
+            <option value="1">1회차 검사</option>
+            <option value="2">2회차 검사</option>
+            <option value="3">3회차 검사</option>
+          </select>
+        </div>
+        <div class="h-6 w-[1px] bg-outline-variant/40 hidden sm:block"></div>
+        <div class="flex items-center gap-space-sm pl-space-xs">
+          <div class="text-right hidden md:block">
+            <p class="font-label-lg text-label-lg text-on-surface leading-tight" id="header-teacher-name">담임 교사</p>
+            <p class="font-label-sm text-label-sm text-on-surface-variant" id="header-teacher-role">담임 교사 (관리자)</p>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+          </div>
+          <button class="ml-1 px-space-sm py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-colors" id="logout-btn" type="button">
+            로그아웃
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full pt-20 bg-surface flex-1">
+    <!-- Loading / Auth Guard Banner -->
+    <div class="w-full max-w-7xl mx-auto px-margin-mobile md:px-margin py-space-2xl flex flex-col items-center justify-center gap-space-md text-center" id="loading-state">
+      <div class="w-12 h-12 rounded-2xl bg-surface-container-high flex items-center justify-center text-primary animate-pulse">
+        <span class="material-symbols-outlined text-[28px]">hourglass_top</span>
+      </div>
+      <p class="font-headline-sm text-headline-sm text-on-surface" id="loading-message">교사 계정과 학급 분석 데이터를 불러오고 있습니다...</p>
+      <a class="hidden px-space-lg py-space-sm rounded-xl bg-primary text-on-primary font-label-lg text-label-lg shadow-sm hover:bg-primary-container transition-colors" href="index.html" id="back-to-login-link">
+        로그인 화면으로 이동
+      </a>
+    </div>
+
+    <!-- Main Dashboard Shell -->
+    <div class="hidden flex-col w-full" id="dashboard-content">
+      <!-- Mobile/Tablet Sub Navigation -->
+      <div class="xl:hidden w-full bg-surface-container-lowest/80 border-b border-surface-container px-margin-mobile md:px-margin py-space-xs overflow-x-auto no-print">
+        <div class="flex items-center gap-space-xs min-w-max" id="mobile-nav">
+          <button type="button" class="nav-tab-btn px-space-md py-space-xs transition-colors bg-primary-container text-on-primary-container font-label-md text-label-md rounded-lg shadow-sm" data-tab="class-summary">학급 전체 종합 분석</button>
+          <button type="button" class="nav-tab-btn px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high" data-tab="relationship-matrix">관계 매트릭스 &amp; 유형</button>
+          <button type="button" class="nav-tab-btn px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high" data-tab="trend-analytics">누적 추이 분석</button>
+          <button type="button" class="nav-tab-btn px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high" data-tab="individual-feedback">학생 개별 심층 피드백</button>
+          <button type="button" class="nav-tab-btn px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high" data-tab="sociogram-network">소시오그램 네트워크</button>
+        </div>
+      </div>
+
+      <!-- Interactive Modal Backdrop & Detail Drawer (Triggered by JS) -->
+      <div class="fixed inset-0 z-50 hidden items-center justify-center bg-inverse-surface/40 backdrop-blur-sm p-4 transition-all duration-300" id="evaluation-modal">
+        <div class="bg-surface-container-lowest rounded-xl shadow-2xl max-w-lg w-full p-space-lg relative">
+          <div class="flex items-center justify-between pb-space-md">
+            <div class="flex items-center gap-space-sm">
+              <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary" id="modal-badge-container">
+                <span class="material-symbols-outlined text-[20px]" id="modal-icon">thumb_up</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-space-xs">
+                  <span class="font-headline-sm text-headline-sm text-on-surface" id="modal-student-name">학생 이름</span>
+                  <span class="px-space-xs py-0.5 rounded-full font-label-sm text-label-sm bg-primary/10 text-primary" id="modal-type-tag">긍정 평가 피드백</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant" id="modal-subtitle">마음거리 검사 익명 서술형 응답 기록</p>
+              </div>
+            </div>
+            <button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" id="modal-close-btn" type="button">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <div class="space-y-space-sm py-space-sm max-h-80 overflow-y-auto pr-1" id="modal-content-list">
+            <!-- Injected via JavaScript -->
+          </div>
+          <div class="pt-space-md flex justify-end">
+            <button class="px-space-md py-space-sm bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg rounded-xl transition-colors shadow-sm" id="modal-confirm-btn" type="button">
+              확인 완료
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1: 학급 전체 종합 분석 -->
+      <section class="tab-panel w-full px-margin-mobile md:px-margin py-space-lg space-y-space-xl" id="tab-class-summary">
+        <!-- Top Action Bar & Period Context Indicator -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+          <div>
+            <div class="flex items-center gap-space-xs mb-1">
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Comprehensive Class Social Analytics</span>
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-primary"></span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant" id="page-class-badge">학급 전체 진단</span>
+            </div>
+            <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">마음거리 검사 전체 결과</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-1">학급 내 사회적 역동성과 학생 간 심리적 지표를 객관적으로 모니터링하여 온전한 관계망을 지도합니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-space-sm no-print">
+            <div class="flex items-center bg-surface-container-low px-space-md py-space-xs rounded-xl shadow-sm">
+              <span class="material-symbols-outlined text-primary text-[18px] mr-space-xs">event_note</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant mr-space-xs">기준 회차</span>
+              <select class="bg-transparent font-label-lg text-label-lg text-on-surface font-semibold focus:outline-none cursor-pointer" id="round-select">
+                <option value="1">1회차 검사</option>
+                <option value="2">2회차 검사</option>
+                <option value="3">3회차 검사</option>
+              </select>
+            </div>
+            <button class="flex items-center gap-space-xs px-space-md py-space-sm bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-lg text-label-lg rounded-xl shadow-sm transition-all duration-150" id="export-csv-btn" type="button">
+              <span class="material-symbols-outlined text-[18px] text-secondary">table_view</span>
+              <span>엑셀 내보내기</span>
+            </button>
+            <button class="flex items-center gap-space-xs px-space-md py-space-sm bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg rounded-xl shadow-sm transition-all duration-150" onclick="window.print()" type="button">
+              <span class="material-symbols-outlined text-[18px]">print</span>
+              <span>분석 보고서 인쇄</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Top Statistical Metric Grid: 4 Metric Bento Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+          <!-- Metric 1: 우리 반 끈끈이 점수 -->
+          <div class="relative overflow-hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow group">
+            <div class="absolute -right-4 -bottom-4 w-28 h-28 bg-primary/5 rounded-full pointer-events-none group-hover:scale-110 transition-transform"></div>
+            <div class="flex items-center justify-between mb-space-sm">
+              <div class="flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: 'FILL' 1;">spa</span>
+                <span class="font-label-lg text-label-lg text-on-surface font-semibold">우리 반 끈끈이 점수</span>
+                <button class="text-on-surface-variant hover:text-primary flex items-center" title="학급 전체에서 1m(가까운 거리)으로 선택된 총 건수 × 3점" type="button">
+                  <span class="material-symbols-outlined text-[16px]">info</span>
+                </button>
+              </div>
+              <span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed-variant font-label-sm text-label-sm flex items-center gap-0.5" id="kpi-bond-badge">
+                1m × 3점
+              </span>
+            </div>
+            <div class="flex items-baseline gap-space-xs">
+              <span class="font-headline-xl text-headline-xl text-primary font-bold tracking-tight" id="kpi-bond-score">0</span>
+              <span class="font-label-lg text-label-lg text-on-surface-variant">점</span>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-2" id="kpi-bond-desc">가까운 거리(1m) 지목 0건 기준</p>
+          </div>
+
+          <!-- Metric 2: 우리 반 관심 점수 -->
+          <div class="relative overflow-hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow group">
+            <div class="absolute -right-4 -bottom-4 w-28 h-28 bg-secondary/5 rounded-full pointer-events-none group-hover:scale-110 transition-transform"></div>
+            <div class="flex items-center justify-between mb-space-sm">
+              <div class="flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-[20px] text-secondary" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+                <span class="font-label-lg text-label-lg text-on-surface font-semibold">우리 반 관심 점수</span>
+                <button class="text-on-surface-variant hover:text-secondary flex items-center" title="학급 전체에서 1m, 2m, 3m 중 하나로 배치된 총 건수" type="button">
+                  <span class="material-symbols-outlined text-[16px]">info</span>
+                </button>
+              </div>
+              <span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm" id="kpi-interest-avg">
+                평균 0표
+              </span>
+            </div>
+            <div class="flex items-baseline gap-space-xs">
+              <span class="font-headline-xl text-headline-xl text-secondary font-bold tracking-tight" id="kpi-interest-score">0</span>
+              <span class="font-label-lg text-label-lg text-on-surface-variant">점</span>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-2" id="kpi-interest-desc">1m·2m·3m 전체 배치 건수 합계</p>
+          </div>
+
+          <!-- Metric 3: 응답 완료율 -->
+          <div class="relative overflow-hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow group">
+            <div class="absolute -right-4 -bottom-4 w-28 h-28 bg-primary-fixed/30 rounded-full pointer-events-none group-hover:scale-110 transition-transform"></div>
+            <div class="flex items-center justify-between mb-space-sm">
+              <div class="flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+                <span class="font-label-lg text-label-lg text-on-surface font-semibold">검사 응답률</span>
+              </div>
+              <span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold" id="kpi-response-badge">
+                대기 중
+              </span>
+            </div>
+            <div class="flex items-baseline gap-space-xs">
+              <span class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight" id="kpi-response-count">0 / 0</span>
+              <span class="font-label-lg text-label-lg text-on-surface-variant" id="kpi-response-pct">명 (0%)</span>
+            </div>
+            <div class="w-full bg-surface-container h-1.5 rounded-full mt-3 overflow-hidden">
+              <div class="bg-secondary h-full rounded-full transition-all duration-300" id="kpi-response-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Metric 4: 집중 케어 필요 대상 -->
+          <div class="relative overflow-hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow group">
+            <div class="absolute -right-4 -bottom-4 w-28 h-28 bg-tertiary-fixed/30 rounded-full pointer-events-none group-hover:scale-110 transition-transform"></div>
+            <div class="flex items-center justify-between mb-space-sm">
+              <div class="flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-[20px] text-tertiary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                <span class="font-label-lg text-label-lg text-tertiary font-semibold">집중 케어 필요 대상</span>
+                <button class="text-on-surface-variant hover:text-tertiary flex items-center" title="1m 선택 0회이거나 3m 선택 3회 이상인 학생" type="button">
+                  <span class="material-symbols-outlined text-[16px]">info</span>
+                </button>
+              </div>
+              <span class="px-space-xs py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold" id="kpi-care-badge">
+                집중 관찰
+              </span>
+            </div>
+            <div class="flex items-baseline gap-space-xs flex-wrap">
+              <span class="font-headline-xl text-headline-xl text-tertiary font-bold tracking-tight" id="kpi-care-count">0</span>
+              <span class="font-label-lg text-label-lg text-on-surface-variant" id="kpi-care-names">명</span>
+            </div>
+            <p class="font-body-sm text-body-sm text-tertiary-container font-medium mt-2" id="kpi-care-desc">1m 0회 또는 3m 3회 이상 대상 모니터링</p>
+          </div>
+        </div>
+
+        <!-- Main Workspace: Left Sidebar (Rankings & Summaries) + Right Main Data Table -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+          <!-- LEFT RAIL -->
+          <aside class="lg:col-span-4 xl:col-span-3 space-y-space-md">
+            <!-- TOP 5 Positive Preference -->
+            <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+              <div class="flex items-center justify-between mb-space-md">
+                <div class="flex items-center gap-space-xs">
+                  <span class="material-symbols-outlined text-[22px] text-primary" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+                  <h2 class="font-headline-sm text-headline-sm text-on-surface">선호도 TOP 5</h2>
+                </div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">가장 친해지고 싶은 친구</span>
+              </div>
+              <div class="space-y-space-xs" id="top5-list">
+                <!-- Rendered by JS -->
+              </div>
+              <div class="mt-space-md pt-space-xs text-on-surface-variant font-body-sm text-body-sm flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-[16px] text-secondary">tips_and_updates</span>
+                <span>친한 친구(1m)로 다수 지목된 학생 순위</span>
+              </div>
+            </div>
+
+            <!-- CARE FOCUS: Negative/Far Distance Watch List -->
+            <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+              <div class="flex items-center justify-between mb-space-md">
+                <div class="flex items-center gap-space-xs">
+                  <span class="material-symbols-outlined text-[22px] text-tertiary">notification_important</span>
+                  <h2 class="font-headline-sm text-headline-sm text-on-surface">비선호도 &amp; 주의 관찰</h2>
+                </div>
+                <span class="font-label-sm text-label-sm text-tertiary-container font-semibold">세심한 관심</span>
+              </div>
+              <div class="space-y-space-xs" id="watch-list">
+                <!-- Rendered by JS -->
+              </div>
+              <div class="mt-space-md p-space-xs bg-surface-container-low rounded-lg text-on-surface-variant font-body-sm text-body-sm">
+                <p>※ 부정 지목은 비난 목적이 아니며 담임 교사의 조용한 관계 개선 및 중재 지도용으로만 활용됩니다.</p>
+              </div>
+            </div>
+
+            <!-- Quick Classroom Dynamic Insight Mini-Card -->
+            <div class="bg-gradient-to-br from-primary/10 via-surface-container-low to-surface-container rounded-xl p-space-lg shadow-sm">
+              <div class="flex items-center gap-space-xs text-primary mb-space-xs">
+                <span class="material-symbols-outlined text-[20px]">psychology</span>
+                <span class="font-headline-sm text-headline-sm text-primary">교사 가이드 팁</span>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface leading-relaxed" id="teacher-guide-text">
+                학급 데이터를 분석하고 있습니다.
+              </p>
+              <button class="mt-space-sm inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:underline" data-jump-tab="relationship-matrix" type="button">
+                <span>관계 매트릭스 맵에서 시각화 보기</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- RIGHT RAIL: The Data Table -->
+          <section class="lg:col-span-8 xl:col-span-9 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+            <!-- Table Toolbar -->
+            <div class="p-space-lg flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+              <div class="flex items-center gap-space-sm">
+                <div class="flex items-center gap-space-xs">
+                  <span class="material-symbols-outlined text-[22px] text-primary">groups</span>
+                  <h2 class="font-headline-md text-headline-md text-on-surface">학급 학생별 지표 명단</h2>
+                </div>
+                <span class="px-space-xs py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface font-semibold" id="student-count-badge">총 0명 표시 중</span>
+              </div>
+
+              <!-- Filters and Search -->
+              <div class="flex flex-wrap items-center gap-space-xs no-print">
+                <div class="relative">
+                  <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+                  <input class="pl-8 pr-3 py-1.5 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:bg-surface-container transition-colors w-40 sm:w-48 placeholder:text-on-surface-variant/70" id="search-input" placeholder="이름 또는 번호 검색..." type="text" />
+                </div>
+                <select class="px-2.5 py-1.5 bg-surface-container-low rounded-lg font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer" id="status-filter">
+                  <option value="ALL">전체 유형</option>
+                  <option value="인기형">인기형</option>
+                  <option value="원만형">원만형</option>
+                  <option value="관심필요">관심필요</option>
+                  <option value="고립위험">고립위험</option>
+                </select>
+                <select class="px-2.5 py-1.5 bg-surface-container-low rounded-lg font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer" id="sort-filter">
+                  <option value="number-asc">번호순 ↑</option>
+                  <option value="score-desc">끈끈이 점수순 ↓</option>
+                  <option value="pref-desc">선호도순 ↓</option>
+                  <option value="unpref-desc">비선호도순 ↓</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Table Viewport -->
+            <div class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse" id="students-table">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+                    <th class="py-space-sm px-space-md font-semibold text-center w-14 cursor-pointer hover:text-on-surface" id="th-sort-number">번호 ↕</th>
+                    <th class="py-space-sm px-space-md font-semibold w-24">이름</th>
+                    <th class="py-space-sm px-space-md font-semibold text-center w-28 cursor-pointer hover:text-on-surface" id="th-sort-score" title="1m 선택 수 × 3점">
+                      <div class="flex items-center justify-center gap-1">
+                        <span>끈끈이 점수</span>
+                        <span class="material-symbols-outlined text-[14px]">info</span>
+                      </div>
+                    </th>
+                    <th class="py-space-sm px-space-md font-semibold text-center w-24" title="클릭 시 1m 익명 사유 열람">
+                      <div class="flex items-center justify-center gap-1">
+                        <span>긍정평가</span>
+                        <span class="material-symbols-outlined text-[14px]">info</span>
+                      </div>
+                    </th>
+                    <th class="py-space-sm px-space-md font-semibold text-center w-24" title="클릭 시 3m 익명 사유 열람">
+                      <div class="flex items-center justify-center gap-1">
+                        <span>부정평가</span>
+                        <span class="material-symbols-outlined text-[14px]">info</span>
+                      </div>
+                    </th>
+                    <th class="py-space-sm px-space-md font-semibold text-center w-24">관심 받은 수</th>
+                    <th class="py-space-sm px-space-md font-semibold text-center w-20">선호도</th>
+                    <th class="py-space-sm px-space-md font-semibold text-center w-20">비선호도</th>
+                    <th class="py-space-sm px-space-md font-semibold text-center w-28">관계 유형</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-surface-container font-body-sm text-body-sm text-on-surface" id="table-body">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Table Pagination & Footer Data Bar -->
+            <div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+              <div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+                <span class="material-symbols-outlined text-[16px] text-primary">info</span>
+                <span>긍정평가·부정평가 숫자를 클릭하면 해당 학생에 대한 급우들의 익명 서술형 이유를 열람할 수 있습니다.</span>
+              </div>
+              <div class="flex items-center gap-1 font-label-md text-label-md no-print" id="pagination-controls">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Bottom Contextual Card: Longitudinal Dynamic Sociogram Guide -->
+        <div class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm no-print">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+            <div class="flex items-center gap-space-md">
+              <div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shadow-xs">
+                <span class="material-symbols-outlined text-[26px]">hub</span>
+              </div>
+              <div>
+                <h3 class="font-headline-sm text-headline-sm text-on-surface">사회적 관계망 (소시오그램) 상세 매트릭스로 이동</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">학생 개별 1:1 상호 지목 교차표와 2D 밀집도 군집 맵을 통해 소외된 모둠이나 편향된 파벌 구조를 직접 점검하세요.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-space-sm w-full md:w-auto">
+              <button class="w-full md:w-auto text-center px-space-lg py-space-sm bg-surface-container-high hover:bg-surface-container text-on-surface font-label-lg text-label-lg rounded-xl transition-colors" data-jump-tab="sociogram-network" type="button">
+                소시오그램 바로가기
+              </button>
+              <button class="w-full md:w-auto text-center px-space-lg py-space-sm bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg rounded-xl transition-colors shadow-sm" data-jump-tab="individual-feedback" type="button">
+                학생 개별 심층 피드백 리포트
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 관계 매트릭스 & 유형 (Placeholder) -->
+      <section class="tab-panel hidden w-full px-margin-mobile md:px-margin py-space-xl" id="tab-relationship-matrix">
+        <div class="max-w-3xl mx-auto bg-surface-container-lowest rounded-xl p-space-2xl shadow-sm text-center flex flex-col items-center gap-space-md">
+          <div class="w-14 h-14 rounded-2xl bg-primary-fixed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[30px]">grid_on</span>
+          </div>
+          <span class="px-space-sm py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">다음 단계 구현 예정</span>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface">관계 매트릭스 &amp; 유형</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            학생 간 1:1 상호 지목(1m·2m·3m) 교차 매트릭스와 호감/갈등/일방향 관계 유형을 한눈에 분석하는 화면이 다음 단계에서 연결될 예정입니다.
+          </p>
+          <button class="mt-space-sm px-space-lg py-space-sm rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors shadow-sm" data-jump-tab="class-summary" type="button">
+            학급 전체 종합 분석으로 돌아가기
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 3: 누적 추이 분석 (Placeholder) -->
+      <section class="tab-panel hidden w-full px-margin-mobile md:px-margin py-space-xl" id="tab-trend-analytics">
+        <div class="max-w-3xl mx-auto bg-surface-container-lowest rounded-xl p-space-2xl shadow-sm text-center flex flex-col items-center gap-space-md">
+          <div class="w-14 h-14 rounded-2xl bg-secondary-fixed/60 flex items-center justify-center text-secondary">
+            <span class="material-symbols-outlined text-[30px]">monitoring</span>
+          </div>
+          <span class="px-space-sm py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">다음 단계 구현 예정</span>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface">누적 추이 분석</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            1회차·2회차·3회차 검사에 걸친 학급 끈끈이 점수 변화와 학생별 관계 유형 이동 추이를 시계열 그래프로 확인하는 화면이 다음 단계에서 연결될 예정입니다.
+          </p>
+          <button class="mt-space-sm px-space-lg py-space-sm rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors shadow-sm" data-jump-tab="class-summary" type="button">
+            학급 전체 종합 분석으로 돌아가기
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 4: 학생 개별 심층 피드백 (Placeholder) -->
+      <section class="tab-panel hidden w-full px-margin-mobile md:px-margin py-space-xl" id="tab-individual-feedback">
+        <div class="max-w-3xl mx-auto bg-surface-container-lowest rounded-xl p-space-2xl shadow-sm text-center flex flex-col items-center gap-space-md">
+          <div class="w-14 h-14 rounded-2xl bg-primary-fixed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[30px]">person_search</span>
+          </div>
+          <span class="px-space-sm py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">다음 단계 구현 예정</span>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface">학생 개별 심층 피드백</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            개별 학생이 받은 마음거리 배치 내역, 서술형 피드백 요약, 담임 교사 상담 가이드를 상세히 조회하는 화면이 다음 단계에서 연결될 예정입니다.
+          </p>
+          <button class="mt-space-sm px-space-lg py-space-sm rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors shadow-sm" data-jump-tab="class-summary" type="button">
+            학급 전체 종합 분석으로 돌아가기
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 5: 소시오그램 네트워크 (Placeholder) -->
+      <section class="tab-panel hidden w-full px-margin-mobile md:px-margin py-space-xl" id="tab-sociogram-network">
+        <div class="max-w-3xl mx-auto bg-surface-container-lowest rounded-xl p-space-2xl shadow-sm text-center flex flex-col items-center gap-space-md">
+          <div class="w-14 h-14 rounded-2xl bg-primary-fixed flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[30px]">hub</span>
+          </div>
+          <span class="px-space-sm py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">다음 단계 구현 예정</span>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface">소시오그램 네트워크</h2>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            학급 구성원 간의 친밀·중립·거리감 연결선을 2D 네트워크 그래프로 시각화하여 교우 집단 및 소외 징후를 직관적으로 탐색하는 화면이 다음 단계에서 연결될 예정입니다.
+          </p>
+          <button class="mt-space-sm px-space-lg py-space-sm rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors shadow-sm" data-jump-tab="class-summary" type="button">
+            학급 전체 종합 분석으로 돌아가기
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="w-full bg-surface-container-low py-space-xl mt-space-2xl">
+    <div class="w-full px-margin-mobile md:px-margin flex flex-col md:flex-row items-center justify-between gap-space-md">
+      <div class="flex items-center gap-space-sm">
+        <div class="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+          <svg class="w-4 h-4 text-primary" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 4.5C25.4558 4.5 31.5 10.5442 31.5 18C31.5 25.4558 25.4558 31.5 18 31.5C11.98 31.5 6.88 27.56 5.13 22.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M4.5 17.5C4.5 11.4 8.55 6.25 14.1 4.95" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 3.5"/>
+            <path d="M14.2 19.8C14.2 19.8 8.5 16.1 8.5 12.3C8.5 10.4 9.9 9 11.7 9C12.8 9 13.7 9.6 14.2 10.4C14.7 9.6 15.6 9 16.7 9C18.5 9 19.9 10.4 19.9 12.3C19.9 16.1 14.2 19.8 14.2 19.8Z" fill="currentColor"/>
+            <path d="M23.5 26.2C23.5 26.2 19.5 23.6 19.5 21C19.5 19.7 20.5 18.7 21.7 18.7C22.5 18.7 23.1 19.1 23.5 19.7C23.9 19.1 24.5 18.7 25.3 18.7C26.5 18.7 27.5 19.7 27.5 21C27.5 23.6 23.5 26.2 23.5 26.2Z" fill="currentColor" fill-opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="font-label-md text-label-md text-on-surface">FRIENDSHIP 마음거리 검사 시스템</span>
+        <span class="text-on-surface-variant font-body-sm text-body-sm">© 2026 Educational Diagnostics Hub. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-space-lg">
+        <span class="font-body-sm text-body-sm text-on-surface-variant">학생 심리적 안전성 보장 &amp; 익명 데이터 암호화 완료</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 기존 프로젝트와 동일한 Supabase 클라이언트 및 세션 유지 설정
+      const SUPABASE_URL = "https://jfzkfiqgweemwbhfvjkv.supabase.co";
+      const SUPABASE_KEY = "sb_publishable__X1F7vE-ma2jUGLiL6w8vg_hXTIRPW1";
+
+      const db = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY,
+        {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            storageKey: "friendship-student-session"
+          }
+        }
+      );
+
+      // DOM elements
+      const loadingState = document.getElementById("loading-state");
+      const loadingMessage = document.getElementById("loading-message");
+      const backToLoginLink = document.getElementById("back-to-login-link");
+      const dashboardContent = document.getElementById("dashboard-content");
+
+      const headerClassName = document.getElementById("header-class-name");
+      const headerTeacherName = document.getElementById("header-teacher-name");
+      const headerTeacherRole = document.getElementById("header-teacher-role");
+      const pageClassBadge = document.getElementById("page-class-badge");
+      const headerRoundSelect = document.getElementById("header-round-select");
+      const roundSelect = document.getElementById("round-select");
+      const logoutBtn = document.getElementById("logout-btn");
+
+      // KPI elements
+      const kpiBondScore = document.getElementById("kpi-bond-score");
+      const kpiBondBadge = document.getElementById("kpi-bond-badge");
+      const kpiBondDesc = document.getElementById("kpi-bond-desc");
+      const kpiInterestScore = document.getElementById("kpi-interest-score");
+      const kpiInterestAvg = document.getElementById("kpi-interest-avg");
+      const kpiInterestDesc = document.getElementById("kpi-interest-desc");
+      const kpiResponseBadge = document.getElementById("kpi-response-badge");
+      const kpiResponseCount = document.getElementById("kpi-response-count");
+      const kpiResponsePct = document.getElementById("kpi-response-pct");
+      const kpiResponseBar = document.getElementById("kpi-response-bar");
+      const kpiCareCount = document.getElementById("kpi-care-count");
+      const kpiCareNames = document.getElementById("kpi-care-names");
+      const kpiCareDesc = document.getElementById("kpi-care-desc");
+
+      // Left rail elements
+      const top5List = document.getElementById("top5-list");
+      const watchList = document.getElementById("watch-list");
+      const teacherGuideText = document.getElementById("teacher-guide-text");
+
+      // Table elements
+      const searchInput = document.getElementById("search-input");
+      const statusFilter = document.getElementById("status-filter");
+      const sortFilter = document.getElementById("sort-filter");
+      const thSortNumber = document.getElementById("th-sort-number");
+      const thSortScore = document.getElementById("th-sort-score");
+      const tableBody = document.getElementById("table-body");
+      const studentCountBadge = document.getElementById("student-count-badge");
+      const paginationControls = document.getElementById("pagination-controls");
+      const exportCsvBtn = document.getElementById("export-csv-btn");
+
+      // Modal elements
+      const evalModal = document.getElementById("evaluation-modal");
+      const modalStudentName = document.getElementById("modal-student-name");
+      const modalTypeTag = document.getElementById("modal-type-tag");
+      const modalSubtitle = document.getElementById("modal-subtitle");
+      const modalIcon = document.getElementById("modal-icon");
+      const modalBadgeContainer = document.getElementById("modal-badge-container");
+      const modalContentList = document.getElementById("modal-content-list");
+      const modalCloseBtn = document.getElementById("modal-close-btn");
+      const modalConfirmBtn = document.getElementById("modal-confirm-btn");
+
+      // State
+      const PAGE_SIZE = 15;
+      const CHOSUNG = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
+
+      let activeClass = null;
+      let classStudents = [];
+      let allResponses = [];
+      let placementsByResponseId = {};
+      let currentRound = 1;
+      let currentRows = [];
+      let filteredRows = [];
+      let currentPage = 1;
+      let currentTab = "class-summary";
+
+      function showAuthError(message) {
+        loadingMessage.textContent = message;
+        backToLoginLink.classList.remove("hidden");
+      }
+
+      function toChosung(name) {
+        if (!name) return "";
+        return Array.from(String(name).trim()).map((ch) => {
+          const code = ch.charCodeAt(0);
+          if (code >= 0xac00 && code <= 0xd7a3) {
+            return CHOSUNG[Math.floor((code - 0xac00) / 588)];
+          }
+          return ch;
+        }).join("");
+      }
+
+      // Tab Switching
+      function switchTab(tabId) {
+        currentTab = tabId;
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          if (panel.id === `tab-${tabId}`) {
+            panel.classList.remove("hidden");
+          } else {
+            panel.classList.add("hidden");
+          }
+        });
+
+        document.querySelectorAll("#desktop-nav .nav-tab-btn").forEach((btn) => {
+          const isActive = btn.dataset.tab === tabId;
+          btn.className = isActive
+            ? "nav-tab-btn px-space-md py-space-sm transition-colors bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-xl shadow-sm"
+            : "nav-tab-btn px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors";
+          if (isActive) {
+            btn.setAttribute("aria-current", "page");
+          } else {
+            btn.removeAttribute("aria-current");
+          }
+        });
+
+        document.querySelectorAll("#mobile-nav .nav-tab-btn").forEach((btn) => {
+          const isActive = btn.dataset.tab === tabId;
+          btn.className = isActive
+            ? "nav-tab-btn px-space-md py-space-xs transition-colors bg-primary-container text-on-primary-container font-label-md text-label-md rounded-lg shadow-sm"
+            : "nav-tab-btn px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high";
+        });
+      }
+
+      document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll("[data-jump-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchTab(btn.getAttribute("data-jump-tab"));
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+
+      // Modal Helpers
+      function openReasonModal(studentRow, type) {
+        const isPositive = type === "positive";
+        const count = isPositive ? studentRow.posCount : studentRow.negCount;
+        const reasons = isPositive ? studentRow.posReasons : studentRow.negReasons;
+
+        modalStudentName.textContent = `${studentRow.name} (${studentRow.studentNumber}번)`;
+        modalSubtitle.textContent = `${currentRound}회차 마음거리 검사 익명 서술형 응답 기록`;
+
+        if (isPositive) {
+          modalTypeTag.textContent = `긍정 평가 (${count}건)`;
+          modalTypeTag.className = "px-space-xs py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed/50 text-secondary font-semibold";
+          modalIcon.textContent = "thumb_up";
+          modalBadgeContainer.className = "w-10 h-10 rounded-full bg-secondary-fixed/40 flex items-center justify-center text-secondary";
+        } else {
+          modalTypeTag.textContent = `부정/거리감 평가 (${count}건)`;
+          modalTypeTag.className = "px-space-xs py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-tertiary font-semibold";
+          modalIcon.textContent = "feedback";
+          modalBadgeContainer.className = "w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary";
+        }
+
+        modalContentList.replaceChildren();
+        if (!reasons || reasons.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "text-on-surface-variant font-body-sm text-body-sm py-4 text-center";
+          empty.textContent = "등록된 세부 서술형 사유가 없습니다.";
+          modalContentList.appendChild(empty);
+        } else {
+          reasons.forEach((txt, idx) => {
+            const item = document.createElement("div");
+            item.className = "p-space-sm bg-surface-container-low rounded-lg text-on-surface font-body-sm text-body-sm flex items-start gap-space-xs";
+
+            const badge = document.createElement("span");
+            badge.className = "font-label-sm text-label-sm px-1.5 py-0.5 bg-surface-container rounded text-on-surface-variant font-mono mt-0.5";
+            badge.textContent = `#${idx + 1}`;
+
+            const p = document.createElement("p");
+            p.className = "flex-1";
+            p.textContent = txt;
+
+            item.appendChild(badge);
+            item.appendChild(p);
+            modalContentList.appendChild(item);
+          });
+        }
+
+        evalModal.classList.remove("hidden");
+        evalModal.classList.add("flex");
+      }
+
+      function closeModal() {
+        evalModal.classList.add("hidden");
+        evalModal.classList.remove("flex");
+      }
+
+      modalCloseBtn.addEventListener("click", closeModal);
+      modalConfirmBtn.addEventListener("click", closeModal);
+      evalModal.addEventListener("click", (e) => {
+        if (e.target === evalModal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !evalModal.classList.contains("hidden")) {
+          closeModal();
+        }
+      });
+
+      // Classify relationship type based on round metrics
+      function classifyRelationshipType(posCount, negCount, submittedCount) {
+        if (submittedCount === 0) {
+          return "원만형";
+        }
+        if (posCount === 0) {
+          return "고립위험";
+        }
+        if (negCount >= 3) {
+          return "관심필요";
+        }
+        const popularThreshold = submittedCount < 6
+          ? Math.max(2, Math.ceil(submittedCount * 0.35))
+          : Math.max(3, Math.ceil(submittedCount * 0.35));
+        if (posCount >= popularThreshold && negCount < 3) {
+          return "인기형";
+        }
+        return "원만형";
+      }
+
+      function getTypeBadgeClass(type) {
+        switch (type) {
+          case "인기형":
+            return "bg-primary/10 text-primary";
+          case "원만형":
+            return "bg-secondary-fixed/50 text-secondary";
+          case "관심필요":
+            return "bg-tertiary-fixed text-tertiary";
+          case "고립위험":
+            return "bg-tertiary-fixed text-on-tertiary-fixed";
+          default:
+            return "bg-surface-container text-on-surface-variant";
+        }
+      }
+
+      // Build round metrics from loaded Supabase rows
+      function computeRoundAnalytics(roundNum) {
+        const classStudentIdSet = new Set(classStudents.map((s) => String(s.id)));
+
+        // Keep one latest response per student for the selected round (prefer submitted)
+        const latestResponseByStudent = {};
+        const submittedStudentIds = new Set();
+
+        allResponses.forEach((resp) => {
+          if (Number(resp.round_number) !== Number(roundNum)) return;
+          const sid = String(resp.student_id);
+          if (!classStudentIdSet.has(sid)) return;
+
+          if (resp.status === "submitted") {
+            submittedStudentIds.add(sid);
+          }
+
+          const prev = latestResponseByStudent[sid];
+          if (!prev) {
+            latestResponseByStudent[sid] = resp;
+          } else {
+            const prevIsSub = prev.status === "submitted";
+            const currIsSub = resp.status === "submitted";
+            if (currIsSub && !prevIsSub) {
+              latestResponseByStudent[sid] = resp;
+            } else if (currIsSub === prevIsSub && String(resp.id) > String(prev.id)) {
+              latestResponseByStudent[sid] = resp;
+            }
+          }
+        });
+
+        const metricsMap = {};
+        classStudents.forEach((s) => {
+          metricsMap[String(s.id)] = {
+            id: s.id,
+            studentNumber: Number(s.student_number) || 0,
+            name: s.name || "",
+            posCount: 0,
+            midCount: 0,
+            negCount: 0,
+            posReasons: [],
+            negReasons: []
+          };
+        });
+
+        let total1m = 0;
+        let total2m = 0;
+        let total3m = 0;
+
+        Object.values(latestResponseByStudent).forEach((resp) => {
+          const placements = placementsByResponseId[String(resp.id)] || [];
+          placements.forEach((p) => {
+            const targetKey = String(p.target_student_id);
+            const target = metricsMap[targetKey];
+            if (!target) return;
+
+            const reasonText = typeof p.reason === "string" ? p.reason.trim() : "";
+            if (p.distance === "1m") {
+              target.posCount += 1;
+              total1m += 1;
+              if (reasonText) target.posReasons.push(reasonText);
+            } else if (p.distance === "2m") {
+              target.midCount += 1;
+              total2m += 1;
+            } else if (p.distance === "3m") {
+              target.negCount += 1;
+              total3m += 1;
+              if (reasonText) target.negReasons.push(reasonText);
+            }
+          });
+        });
+
+        const totalStudents = classStudents.length;
+        const submittedCount = submittedStudentIds.size;
+        const totalInterest = total1m + total2m + total3m;
+        const bondScore = total1m * 3;
+
+        const rows = Object.values(metricsMap).map((m) => {
+          const interestReceived = m.posCount + m.midCount + m.negCount;
+          const rowBondScore = m.posCount * 3;
+          const type = classifyRelationshipType(m.posCount, m.negCount, submittedCount);
+          const needsCare = submittedCount > 0 && (m.posCount === 0 || m.negCount >= 3);
+
+          return {
+            ...m,
+            bondScore: rowBondScore,
+            interestReceived,
+            preference: m.posCount,
+            unpreference: m.negCount,
+            type,
+            needsCare
+          };
+        });
+
+        return {
+          totalStudents,
+          submittedCount,
+          total1m,
+          total2m,
+          total3m,
+          bondScore,
+          totalInterest,
+          rows
+        };
+      }
+
+      // Previous round comparison helper for KPI 1 subtitle
+      function getPreviousRoundBondScore(roundNum) {
+        const prevRound = Number(roundNum) - 1;
+        if (prevRound < 1) return null;
+        const prevResponses = allResponses.filter((r) => Number(r.round_number) === prevRound);
+        if (prevResponses.length === 0) return null;
+        const prevAnalytics = computeRoundAnalytics(prevRound);
+        return prevAnalytics.bondScore;
+      }
+
+      function renderKPIs(analytics) {
+        const { totalStudents, submittedCount, total1m, bondScore, totalInterest, rows } = analytics;
+
+        // KPI 1: 우리 반 끈끈이 점수
+        kpiBondScore.textContent = bondScore.toLocaleString();
+        const prevBond = getPreviousRoundBondScore(currentRound);
+        if (prevBond !== null && prevBond > 0) {
+          const diffPct = Math.round(((bondScore - prevBond) / prevBond) * 100);
+          const sign = diffPct >= 0 ? "+" : "";
+          kpiBondBadge.innerHTML = `<span class="material-symbols-outlined text-[13px]">${diffPct >= 0 ? "trending_up" : "trending_down"}</span> ${sign}${diffPct}%`;
+          kpiBondDesc.textContent = `이전 ${currentRound - 1}회차(${prevBond}점) 대비 1m 친밀 지목 ${total1m}건`;
+        } else {
+          kpiBondBadge.textContent = "1m × 3점";
+          kpiBondDesc.textContent = `가까운 거리(1m) 선택 총 ${total1m}건 × 3점`;
+        }
+
+        // KPI 2: 우리 반 관심 점수
+        kpiInterestScore.textContent = totalInterest.toLocaleString();
+        const avgInterest = totalStudents > 0 ? (totalInterest / totalStudents).toFixed(1) : "0.0";
+        kpiInterestAvg.textContent = `평균 ${avgInterest}표`;
+        kpiInterestDesc.textContent = `전체 배치(1m·2m·3m) 총 ${totalInterest}건 집계`;
+
+        // KPI 3: 검사 응답률
+        const responsePct = totalStudents > 0 ? Math.round((submittedCount / totalStudents) * 100) : 0;
+        kpiResponseCount.textContent = `${submittedCount} / ${totalStudents}`;
+        kpiResponsePct.textContent = `명 (${responsePct}%)`;
+        kpiResponseBar.style.width = `${responsePct}%`;
+
+        if (totalStudents > 0 && submittedCount >= totalStudents) {
+          kpiResponseBadge.textContent = "완료됨";
+          kpiResponseBadge.className = "px-space-xs py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed-variant font-label-sm text-label-sm font-semibold";
+        } else if (submittedCount > 0) {
+          kpiResponseBadge.textContent = "진행 중";
+          kpiResponseBadge.className = "px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold";
+        } else {
+          kpiResponseBadge.textContent = "대기 중";
+          kpiResponseBadge.className = "px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold";
+        }
+
+        // KPI 4: 집중 케어 필요 대상 (1m 0회 또는 3m 3회 이상)
+        const careStudents = rows.filter((r) => r.needsCare);
+        kpiCareCount.textContent = String(careStudents.length);
+
+        if (submittedCount === 0) {
+          kpiCareNames.textContent = "명";
+          kpiCareDesc.textContent = "제출된 응답이 등록되면 자동 집계됩니다";
+        } else if (careStudents.length === 0) {
+          kpiCareNames.textContent = "명 (해당 없음)";
+          kpiCareDesc.textContent = "1m 0회 또는 3m 3회 이상 대상이 없습니다";
+        } else {
+          const chosungList = careStudents.slice(0, 4).map((s) => toChosung(s.name));
+          const extra = careStudents.length > 4 ? ` 외 ${careStudents.length - 4}명` : "";
+          kpiCareNames.textContent = `명 (${chosungList.join(", ")}${extra})`;
+          kpiCareDesc.textContent = "1m 0회 또는 3m 3회 이상 대상 · 개별 상담 권장";
+        }
+      }
+
+      function renderLeftRail(analytics) {
+        const { rows, submittedCount, totalStudents } = analytics;
+
+        // 선호도 TOP 5
+        top5List.replaceChildren();
+        const top5 = [...rows]
+          .filter((r) => r.posCount > 0)
+          .sort((a, b) => (b.posCount - a.posCount) || (b.interestReceived - a.interestReceived) || (a.studentNumber - b.studentNumber))
+          .slice(0, 5);
+
+        if (top5.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "py-space-md text-center font-body-sm text-body-sm text-on-surface-variant";
+          empty.textContent = "아직 1m(가까운 거리) 지목 내역이 없습니다.";
+          top5List.appendChild(empty);
+        } else {
+          const rankBadgeStyles = [
+            "bg-amber-100 text-amber-800",
+            "bg-slate-200 text-slate-700",
+            "bg-amber-50 text-amber-700",
+            "bg-surface-container text-on-surface-variant",
+            "bg-surface-container text-on-surface-variant"
+          ];
+
+          top5.forEach((student, idx) => {
+            const item = document.createElement("div");
+            item.className = "flex items-center justify-between p-space-xs px-space-sm rounded-lg hover:bg-surface-container-low transition-colors";
+
+            const left = document.createElement("div");
+            left.className = "flex items-center gap-space-sm";
+
+            const rank = document.createElement("span");
+            rank.className = `w-6 h-6 rounded-full ${rankBadgeStyles[idx]} flex items-center justify-center font-label-sm text-label-sm font-bold shadow-xs`;
+            rank.textContent = String(idx + 1);
+
+            const dot = document.createElement("span");
+            dot.className = `w-2 h-2 rounded-full ${idx % 2 === 0 ? "bg-blue-500" : "bg-emerald-500"}`;
+
+            const nameSpan = document.createElement("span");
+            nameSpan.className = "font-label-lg text-label-lg text-on-surface";
+            nameSpan.textContent = `${student.name} (${student.studentNumber}번)`;
+
+            left.appendChild(rank);
+            left.appendChild(dot);
+            left.appendChild(nameSpan);
+
+            const right = document.createElement("div");
+            right.className = "flex items-center gap-1 font-semibold text-primary font-label-md text-label-md";
+            right.innerHTML = `<span>${student.posCount}</span><span class="font-body-sm text-body-sm text-on-surface-variant font-normal">표</span>`;
+
+            item.appendChild(left);
+            item.appendChild(right);
+            top5List.appendChild(item);
+          });
+        }
+
+        // 비선호도 & 주의 관찰 (3m 수신 상위 학생)
+        watchList.replaceChildren();
+        const watchTargets = [...rows]
+          .filter((r) => r.negCount > 0)
+          .sort((a, b) => (b.negCount - a.negCount) || (a.posCount - b.posCount) || (a.studentNumber - b.studentNumber))
+          .slice(0, 5);
+
+        if (watchTargets.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "py-space-md text-center font-body-sm text-body-sm text-on-surface-variant";
+          empty.textContent = "3m(먼 거리)으로 지목된 학생이 없습니다.";
+          watchList.appendChild(empty);
+        } else {
+          watchTargets.forEach((student) => {
+            const isSevere = student.negCount >= 3;
+            const rowDiv = document.createElement("div");
+            rowDiv.className = isSevere
+              ? "flex items-center justify-between p-space-xs px-space-sm rounded-lg bg-tertiary-fixed/30 hover:bg-tertiary-fixed/50 transition-colors"
+              : "flex items-center justify-between p-space-xs px-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors";
+
+            const left = document.createElement("div");
+            left.className = "flex items-center gap-space-sm";
+
+            const dot = document.createElement("span");
+            dot.className = `w-2 h-2 rounded-full ${isSevere ? "bg-tertiary" : "bg-outline-variant"}`;
+
+            const textWrap = document.createElement("div");
+            const nameP = document.createElement("p");
+            nameP.className = "font-label-lg text-label-lg text-on-surface";
+            nameP.textContent = `${student.name} (${student.studentNumber}번)`;
+
+            const subP = document.createElement("p");
+            subP.className = "font-body-sm text-body-sm text-on-surface-variant";
+            subP.textContent = isSevere
+              ? `먼 거리(3m) ${student.negCount}회 지목 · 집중 관찰`
+              : `먼 거리(3m) ${student.negCount}회 선택됨`;
+
+            textWrap.appendChild(nameP);
+            textWrap.appendChild(subP);
+            left.appendChild(dot);
+            left.appendChild(textWrap);
+
+            const countBadge = document.createElement("span");
+            countBadge.className = isSevere
+              ? "px-space-xs py-0.5 rounded-full bg-surface-container-lowest text-tertiary font-label-md text-label-md font-bold"
+              : "px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md";
+            countBadge.textContent = `${student.negCount}표`;
+
+            rowDiv.appendChild(left);
+            rowDiv.appendChild(countBadge);
+            watchList.appendChild(rowDiv);
+          });
+        }
+
+        // 교사 가이드 팁
+        const classLabel = activeClass?.class_name || "우리 반";
+        if (submittedCount === 0) {
+          teacherGuideText.textContent = `${classLabel}의 ${currentRound}회차 검사 응답이 아직 제출되지 않았습니다. 학생들이 검사를 제출하면 학급 관계 지표가 자동으로 분석됩니다.`;
+        } else {
+          const stableCount = rows.filter((r) => r.type === "원만형" || r.type === "인기형").length;
+          const stablePct = totalStudents > 0 ? Math.round((stableCount / totalStudents) * 100) : 0;
+          const careCount = rows.filter((r) => r.needsCare).length;
+
+          teacherGuideText.replaceChildren();
+          const p1 = document.createTextNode(`현재 ${classLabel}은(는) `);
+          const strong = document.createElement("strong");
+          strong.textContent = `안정·원만형(인기형 포함) 비율이 ${stablePct}%`;
+          const p2 = document.createTextNode(
+            careCount > 0
+              ? `이며, 집중 케어가 필요한 학생 ${careCount}명에 대한 모둠 배려 및 개별 대화를 권장합니다.`
+              : `로 전반적으로 안정적인 교우관계를 유지하고 있습니다.`
+          );
+          teacherGuideText.appendChild(p1);
+          teacherGuideText.appendChild(strong);
+          teacherGuideText.appendChild(p2);
+        }
+      }
+
+      // Filter, Sort & Render Table
+      function applyFiltersAndSort() {
+        const query = searchInput.value.toLowerCase().trim();
+        const status = statusFilter.value;
+        const sortCriteria = sortFilter.value;
+
+        filteredRows = currentRows.filter((row) => {
+          const matchesQuery =
+            !query ||
+            row.name.toLowerCase().includes(query) ||
+            String(row.studentNumber).includes(query);
+          const matchesStatus = status === "ALL" || row.type === status;
+          return matchesQuery && matchesStatus;
+        });
+
+        filteredRows.sort((a, b) => {
+          if (sortCriteria === "score-desc") {
+            return (b.bondScore - a.bondScore) || (a.studentNumber - b.studentNumber);
+          }
+          if (sortCriteria === "pref-desc") {
+            return (b.preference - a.preference) || (a.studentNumber - b.studentNumber);
+          }
+          if (sortCriteria === "unpref-desc") {
+            return (b.unpreference - a.unpreference) || (a.studentNumber - b.studentNumber);
+          }
+          return a.studentNumber - b.studentNumber;
+        });
+
+        const totalPages = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        renderTablePage();
+      }
+
+      function renderTablePage() {
+        tableBody.replaceChildren();
+        studentCountBadge.textContent = `총 ${filteredRows.length}명 표시 중`;
+
+        if (filteredRows.length === 0) {
+          const emptyRow = document.createElement("tr");
+          const emptyCell = document.createElement("td");
+          emptyCell.colSpan = 9;
+          emptyCell.className = "py-space-xl text-center text-on-surface-variant font-body-md text-body-md";
+          emptyCell.textContent = classStudents.length === 0
+            ? "학급에 등록된 학생이 없습니다."
+            : "검색 또는 필터 조건에 일치하는 학생이 없습니다.";
+          emptyRow.appendChild(emptyCell);
+          tableBody.appendChild(emptyRow);
+          renderPagination(1);
+          return;
+        }
+
+        const totalPages = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE));
+        const startIdx = (currentPage - 1) * PAGE_SIZE;
+        const pageRows = filteredRows.slice(startIdx, startIdx + PAGE_SIZE);
+
+        pageRows.forEach((student) => {
+          const tr = document.createElement("tr");
+          tr.className = student.needsCare
+            ? "hover:bg-tertiary-fixed/20 transition-colors group"
+            : "hover:bg-surface-container-low/60 transition-colors group";
+
+          // 1. 번호
+          const tdNum = document.createElement("td");
+          tdNum.className = "py-3 px-space-md text-center text-on-surface-variant font-semibold";
+          tdNum.textContent = String(student.studentNumber);
+          tr.appendChild(tdNum);
+
+          // 2. 이름
+          const tdName = document.createElement("td");
+          tdName.className = "py-3 px-space-md";
+          const nameWrap = document.createElement("div");
+          nameWrap.className = "flex items-center gap-space-xs font-semibold";
+          const dot = document.createElement("span");
+          dot.className = `w-2 h-2 rounded-full ${student.studentNumber % 2 === 1 ? "bg-blue-500" : "bg-emerald-500"}`;
+          const nameTxt = document.createElement("span");
+          nameTxt.textContent = student.name;
+          nameWrap.appendChild(dot);
+          nameWrap.appendChild(nameTxt);
+          tdName.appendChild(nameWrap);
+          tr.appendChild(tdName);
+
+          // 3. 끈끈이 점수
+          const tdScore = document.createElement("td");
+          tdScore.className = `py-3 px-space-md text-center font-bold ${student.bondScore > 0 ? "text-primary" : "text-on-surface-variant"}`;
+          tdScore.textContent = String(student.bondScore);
+          tr.appendChild(tdScore);
+
+          // 4. 긍정평가 (1m 수신 수) - 클릭 시 사유 모달
+          const tdPos = document.createElement("td");
+          tdPos.className = "py-3 px-space-md text-center";
+          if (student.posCount > 0) {
+            const btnPos = document.createElement("button");
+            btnPos.type = "button";
+            btnPos.className = "underline decoration-primary/40 underline-offset-4 text-primary hover:text-primary-container font-semibold transition-colors";
+            btnPos.textContent = String(student.posCount);
+            btnPos.title = "클릭하여 1m 익명 사유 보기";
+            btnPos.addEventListener("click", () => openReasonModal(student, "positive"));
+            tdPos.appendChild(btnPos);
+          } else {
+            tdPos.classList.add("text-on-surface-variant");
+            tdPos.textContent = "0";
+          }
+          tr.appendChild(tdPos);
+
+          // 5. 부정평가 (3m 수신 수) - 클릭 시 사유 모달
+          const tdNeg = document.createElement("td");
+          tdNeg.className = "py-3 px-space-md text-center";
+          if (student.negCount > 0) {
+            const btnNeg = document.createElement("button");
+            btnNeg.type = "button";
+            btnNeg.className = student.negCount >= 3
+              ? "px-space-xs py-0.5 rounded bg-tertiary-fixed text-tertiary font-bold hover:bg-tertiary-fixed-dim transition-colors"
+              : "underline decoration-tertiary/40 underline-offset-4 text-tertiary hover:text-tertiary-container font-semibold transition-colors";
+            btnNeg.textContent = String(student.negCount);
+            btnNeg.title = "클릭하여 3m 익명 사유 보기";
+            btnNeg.addEventListener("click", () => openReasonModal(student, "negative"));
+            tdNeg.appendChild(btnNeg);
+          } else {
+            tdNeg.classList.add("text-on-surface-variant");
+            tdNeg.textContent = "0";
+          }
+          tr.appendChild(tdNeg);
+
+          // 6. 관심 받은 수
+          const tdInterest = document.createElement("td");
+          tdInterest.className = "py-3 px-space-md text-center";
+          tdInterest.textContent = String(student.interestReceived);
+          tr.appendChild(tdInterest);
+
+          // 7. 선호도
+          const tdPref = document.createElement("td");
+          tdPref.className = "py-3 px-space-md text-center";
+          if (student.type === "인기형") {
+            const pill = document.createElement("span");
+            pill.className = "px-space-xs py-0.5 rounded bg-primary/10 text-primary font-bold";
+            pill.textContent = String(student.preference);
+            tdPref.appendChild(pill);
+          } else if (student.preference > 0) {
+            tdPref.classList.add("font-semibold", "text-primary");
+            tdPref.textContent = String(student.preference);
+          } else {
+            tdPref.classList.add("text-on-surface-variant");
+            tdPref.textContent = "0";
+          }
+          tr.appendChild(tdPref);
+
+          // 8. 비선호도
+          const tdUnpref = document.createElement("td");
+          tdUnpref.className = `py-3 px-space-md text-center ${student.unpreference >= 3 ? "text-tertiary font-bold" : "text-on-surface-variant"}`;
+          tdUnpref.textContent = String(student.unpreference);
+          tr.appendChild(tdUnpref);
+
+          // 9. 관계 유형 뱃지
+          const tdType = document.createElement("td");
+          tdType.className = "py-3 px-space-md text-center";
+          const typeBadge = document.createElement("span");
+          typeBadge.className = `px-space-xs py-0.5 rounded-full font-label-sm text-label-sm font-semibold ${getTypeBadgeClass(student.type)}`;
+          typeBadge.textContent = student.type;
+          tdType.appendChild(typeBadge);
+          tr.appendChild(tdType);
+
+          tableBody.appendChild(tr);
+        });
+
+        renderPagination(totalPages);
+      }
+
+      function renderPagination(totalPages) {
+        paginationControls.replaceChildren();
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container disabled:opacity-30";
+        prevBtn.disabled = currentPage <= 1;
+        prevBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">chevron_left</span>';
+        prevBtn.addEventListener("click", () => {
+          if (currentPage > 1) {
+            currentPage -= 1;
+            renderTablePage();
+          }
+        });
+        paginationControls.appendChild(prevBtn);
+
+        for (let p = 1; p <= totalPages; p += 1) {
+          const pageBtn = document.createElement("button");
+          pageBtn.type = "button";
+          pageBtn.className = p === currentPage
+            ? "w-8 h-8 rounded-lg flex items-center justify-center bg-primary text-on-primary font-bold"
+            : "w-8 h-8 rounded-lg flex items-center justify-center text-on-surface hover:bg-surface-container";
+          pageBtn.textContent = String(p);
+          pageBtn.addEventListener("click", () => {
+            currentPage = p;
+            renderTablePage();
+          });
+          paginationControls.appendChild(pageBtn);
+        }
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container disabled:opacity-30";
+        nextBtn.disabled = currentPage >= totalPages;
+        nextBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">chevron_right</span>';
+        nextBtn.addEventListener("click", () => {
+          if (currentPage < totalPages) {
+            currentPage += 1;
+            renderTablePage();
+          }
+        });
+        paginationControls.appendChild(nextBtn);
+      }
+
+      // Sync round dropdowns & recalculate everything
+      function applyRound(roundNum) {
+        currentRound = Number(roundNum) || 1;
+        headerRoundSelect.value = String(currentRound);
+        roundSelect.value = String(currentRound);
+        currentPage = 1;
+
+        const analytics = computeRoundAnalytics(currentRound);
+        currentRows = analytics.rows;
+
+        renderKPIs(analytics);
+        renderLeftRail(analytics);
+        applyFiltersAndSort();
+      }
+
+      function populateRoundOptions() {
+        const roundSet = new Set([1, 2, 3]);
+        allResponses.forEach((r) => {
+          const rn = Number(r.round_number);
+          if (rn > 0) roundSet.add(rn);
+        });
+        const sortedRounds = Array.from(roundSet).sort((a, b) => a - b);
+
+        [headerRoundSelect, roundSelect].forEach((selectEl) => {
+          selectEl.replaceChildren();
+          sortedRounds.forEach((rn) => {
+            const opt = document.createElement("option");
+            opt.value = String(rn);
+            opt.textContent = selectEl === headerRoundSelect ? `${rn}회차 검사` : `${rn}회차`;
+            selectEl.appendChild(opt);
+          });
+        });
+      }
+
+      headerRoundSelect.addEventListener("change", (e) => applyRound(e.target.value));
+      roundSelect.addEventListener("change", (e) => applyRound(e.target.value));
+
+      searchInput.addEventListener("input", () => {
+        currentPage = 1;
+        applyFiltersAndSort();
+      });
+
+      statusFilter.addEventListener("change", () => {
+        currentPage = 1;
+        applyFiltersAndSort();
+      });
+
+      sortFilter.addEventListener("change", () => {
+        currentPage = 1;
+        applyFiltersAndSort();
+      });
+
+      thSortNumber.addEventListener("click", () => {
+        sortFilter.value = "number-asc";
+        currentPage = 1;
+        applyFiltersAndSort();
+      });
+
+      thSortScore.addEventListener("click", () => {
+        sortFilter.value = "score-desc";
+        currentPage = 1;
+        applyFiltersAndSort();
+      });
+
+      // CSV Export
+      exportCsvBtn.addEventListener("click", () => {
+        const headers = ["번호", "이름", "끈끈이 점수", "긍정평가(1m)", "부정평가(3m)", "관심 받은 수", "선호도", "비선호도", "관계 유형"];
+        const rows = [
+          headers,
+          ...filteredRows.map((s) => [
+            s.studentNumber,
+            s.name,
+            s.bondScore,
+            s.posCount,
+            s.negCount,
+            s.interestReceived,
+            s.preference,
+            s.unpreference,
+            s.type
+          ])
+        ];
+
+        const csv = "\uFEFF" + rows.map((row) =>
+          row.map((val) => `"${String(val).replace(/"/g, '""')}"`).join(",")
+        ).join("\r\n");
+
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const safeClassName = (activeClass?.class_name || "학급").replace(/\s+/g, "_");
+        a.href = url;
+        a.download = `FRIENDSHIP_${safeClassName}_${currentRound}회차_종합분석.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Logout
+      logoutBtn.addEventListener("click", async () => {
+        await db.auth.signOut();
+        window.location.href = "index.html";
+      });
+
+      // Fetch all placements for the given response IDs in chunks
+      async function fetchPlacementsForResponses(responseIds) {
+        const map = {};
+        if (!responseIds || responseIds.length === 0) return map;
+
+        const CHUNK_SIZE = 100;
+        for (let i = 0; i < responseIds.length; i += CHUNK_SIZE) {
+          const chunk = responseIds.slice(i, i + CHUNK_SIZE);
+          const { data, error } = await db
+            .from("friendship_placements")
+            .select("id, response_id, target_student_id, distance, reason")
+            .in("response_id", chunk)
+            .limit(5000);
+
+          if (error) throw error;
+
+          (data || []).forEach((row) => {
+            const key = String(row.response_id);
+            if (!map[key]) map[key] = [];
+            map[key].push(row);
+          });
+        }
+        return map;
+      }
+
+      // Initialize Teacher Dashboard
+      async function init() {
+        try {
+          // 1. 기존 교사 로그인 세션 확인
+          const { data: sessionData, error: sessionError } = await db.auth.getSession();
+          if (sessionError) throw sessionError;
+
+          const user = sessionData?.session?.user;
+          if (!user || user.is_anonymous) {
+            showAuthError("교사 로그인 세션이 없습니다. 교사 로그인 화면으로 이동해 주세요.");
+            return;
+          }
+
+          const displayTeacherName =
+            user.user_metadata?.name ||
+            user.user_metadata?.full_name ||
+            (user.email ? user.email.split("@")[0] : "담임 교사");
+          headerTeacherName.textContent = displayTeacherName;
+          headerTeacherRole.textContent = user.email ? `${user.email} · 담임 교사` : "담임 교사 (관리자)";
+
+          // 2. classes 테이블에서 담당 학급 조회
+          const { data: classRows, error: classError } = await db
+            .from("classes")
+            .select("id, teacher_id, class_name, class_code")
+            .eq("teacher_id", user.id)
+            .limit(1);
+
+          if (classError) throw classError;
+
+          activeClass = classRows && classRows.length > 0 ? classRows[0] : null;
+          if (!activeClass) {
+            showAuthError("담당 학급 정보를 찾을 수 없습니다. 교사 계정의 학급 배정을 확인해 주세요.");
+            return;
+          }
+
+          headerClassName.textContent = activeClass.class_name || "담당 학급";
+          pageClassBadge.textContent = `${activeClass.class_name || "우리 반"} 전체 진단`;
+
+          // 3. students 테이블에서 학급 학생 전체 조회
+          const { data: studentRows, error: studentError } = await db
+            .from("students")
+            .select("id, class_id, student_number, name, auth_user_id")
+            .eq("class_id", activeClass.id)
+            .order("student_number", { ascending: true });
+
+          if (studentError) throw studentError;
+          classStudents = studentRows || [];
+
+          // 4. survey_responses & friendship_placements 조회
+          const studentIds = classStudents.map((s) => s.id);
+          if (studentIds.length > 0) {
+            const { data: respRows, error: respError } = await db
+              .from("survey_responses")
+              .select("id, student_id, round_number, status, submitted_at")
+              .in("student_id", studentIds);
+
+            if (respError) throw respError;
+            allResponses = respRows || [];
+
+            const responseIds = allResponses.map((r) => r.id);
+            placementsByResponseId = await fetchPlacementsForResponses(responseIds);
+          }
+
+          populateRoundOptions();
+
+          // URL 파라미터 또는 응답이 존재하는 최신 회차 기본 선택
+          const params = new URLSearchParams(window.location.search);
+          const roundParam = Number(params.get("round"));
+          let initialRound = 1;
+          if (roundParam > 0) {
+            initialRound = roundParam;
+          } else if (allResponses.length > 0) {
+            const submittedRounds = allResponses
+              .filter((r) => r.status === "submitted")
+              .map((r) => Number(r.round_number))
+              .filter((n) => n > 0);
+            const fallbackRounds = allResponses
+              .map((r) => Number(r.round_number))
+              .filter((n) => n > 0);
+            const candidates = submittedRounds.length > 0 ? submittedRounds : fallbackRounds;
+            if (candidates.length > 0) {
+              initialRound = Math.max(...candidates);
+            }
+          }
+
+          applyRound(initialRound);
+
+          loadingState.classList.add("hidden");
+          dashboardContent.classList.remove("hidden");
+          dashboardContent.classList.add("flex");
+        } catch (err) {
+          console.error("Teacher dashboard initialization error:", err);
+          showAuthError("학급 데이터를 불러오는 중 문제가 발생했습니다: " + (err.message || "알 수 없는 오류"));
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
