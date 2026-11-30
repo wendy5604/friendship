@@ -112,7 +112,17 @@
     // Supabase Dashboard의 Publishable key를 입력하세요.
     const SUPABASE_KEY = "sb_publishable__X1F7vE-ma2jUGLiL6w8vg_hXTIRPW1";
 
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      storageKey: "friendship-student-session"
+    }
+  }
+);
 
     function showPage(page) {
       ["home", "teacher", "student", "dashboard", "studentDashboard"]
