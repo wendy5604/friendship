@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
   <style>
     @layer base {
       html, body { margin: 0; padding: 0; }
@@ -250,34 +251,76 @@
         </div>
       </div>
 
-      <!-- Issue Student Codes Modal -->
+      <!-- Issue & Manage Student/Class Codes Modal -->
       <div class="fixed inset-0 z-50 hidden items-center justify-center bg-inverse-surface/40 backdrop-blur-sm p-4" id="issue-codes-modal">
-        <div class="bg-surface-container-lowest rounded-xl shadow-2xl max-w-xl w-full p-space-lg relative">
-          <div class="flex items-center justify-between pb-space-md border-b border-surface-container">
+        <div class="bg-surface-container-lowest rounded-2xl shadow-2xl max-w-3xl w-full p-space-lg relative max-h-[90vh] flex flex-col">
+          <div class="flex items-center justify-between pb-space-md border-b border-surface-container shrink-0">
             <div class="flex items-center gap-space-sm">
               <div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
                 <span class="material-symbols-outlined text-[20px]">key</span>
               </div>
               <div>
-                <h3 class="font-headline-sm text-headline-sm text-on-surface">학생 개인코드 발급</h3>
-                <p class="font-body-sm text-body-sm text-on-surface-variant" id="issue-codes-class-label">담당 학급 개인코드 관리</p>
+                <h3 class="font-headline-sm text-headline-sm text-on-surface">학급 코드 &amp; 학생 개인코드 관리</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant" id="issue-codes-class-label">담당 학급 접속 코드 관리</p>
               </div>
             </div>
             <button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container" id="issue-codes-close-btn" type="button">
               <span class="material-symbols-outlined text-[20px]">close</span>
             </button>
           </div>
-          <div class="py-space-md space-y-space-sm">
-            <div class="flex flex-wrap items-center gap-space-sm">
-              <button class="px-space-md py-space-sm rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors shadow-sm disabled:opacity-50" id="run-issue-codes-btn" type="button">
-                새 개인코드 발급하기
-              </button>
-              <button class="hidden px-space-md py-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" id="download-codes-csv-btn" type="button">
-                개인코드 CSV 다운로드
-              </button>
+
+          <div class="py-space-md space-y-space-md overflow-y-auto flex-1 pr-1">
+            <!-- 1. 학급 코드 직접 수정 섹션 -->
+            <div class="p-space-md rounded-xl bg-surface-container-low border border-surface-container space-y-space-xs">
+              <div class="flex items-center justify-between gap-space-xs flex-wrap">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px] text-primary">school</span>
+                  <span class="font-label-lg text-label-lg text-on-surface font-bold">우리 반 학급 코드 수정</span>
+                </div>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">대소문자 자동 통일 (예: 502, 5-1, SKY)</span>
+              </div>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm pt-1">
+                <input class="flex-1 px-space-md py-2 rounded-xl bg-surface-container-lowest border border-outline-variant/60 font-label-lg text-label-lg text-on-surface uppercase tracking-wider focus:outline-none focus:border-primary" id="class-code-input" maxlength="20" placeholder="예: 502, 5-1, SKY" type="text" />
+                <button class="px-space-md py-2 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md transition-colors shadow-sm disabled:opacity-50 shrink-0" id="save-class-code-btn" type="button">
+                  학급 코드 저장
+                </button>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant" id="class-code-status"></p>
             </div>
-            <p class="font-body-sm text-body-sm text-on-surface-variant" id="issue-codes-message">버튼을 눌러 아직 코드가 없는 학생에게 개인코드를 발급합니다.</p>
-            <div class="max-h-72 overflow-y-auto rounded-lg border border-surface-container hidden" id="issue-codes-table-wrap"></div>
+
+            <!-- 2. 학생별 개인코드 직접 수정 및 일괄 생성 섹션 -->
+            <div class="space-y-space-sm">
+              <div class="flex flex-wrap items-center justify-between gap-space-sm">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px] text-primary">badge</span>
+                  <span class="font-label-lg text-label-lg text-on-surface font-bold">학생별 개인코드 설정</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-space-xs">
+                  <button class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-xl bg-secondary-fixed hover:bg-secondary-container text-on-secondary-fixed font-label-md text-label-md transition-colors" id="generate-easy-codes-btn" type="button">
+                    <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+                    <span>4자리 쉬운 숫자코드 일괄 생성</span>
+                  </button>
+                  <button class="inline-flex items-center gap-1 px-space-md py-1.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md transition-colors shadow-sm disabled:opacity-50" id="save-all-student-codes-btn" type="button">
+                    <span class="material-symbols-outlined text-[16px]">save</span>
+                    <span>전체 변경사항 한 번에 저장</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-space-xs">
+                <p class="font-body-sm text-body-sm text-on-surface-variant" id="issue-codes-message">원하는 개인코드를 직접 입력하거나 일괄 생성 후 저장하세요. 저장 시 기존 기기 잠금이 초기화됩니다.</p>
+                <div class="flex items-center gap-space-xs">
+                  <button class="px-space-sm py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors disabled:opacity-50" id="run-issue-codes-btn" type="button">
+                    미발급자 랜덤코드 자동 발급
+                  </button>
+                  <button class="hidden px-space-sm py-1 rounded-lg bg-primary-fixed hover:bg-primary-fixed-dim text-on-primary-fixed font-label-sm text-label-sm font-semibold transition-colors" id="download-codes-csv-btn" type="button">
+                    개인코드 CSV 다운로드
+                  </button>
+                </div>
+              </div>
+
+              <div class="max-h-80 overflow-y-auto rounded-xl border border-surface-container" id="issue-codes-table-wrap"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1548,6 +1591,11 @@
       const issueCodesModal = document.getElementById("issue-codes-modal");
       const issueCodesCloseBtn = document.getElementById("issue-codes-close-btn");
       const issueCodesClassLabel = document.getElementById("issue-codes-class-label");
+      const classCodeInput = document.getElementById("class-code-input");
+      const saveClassCodeBtn = document.getElementById("save-class-code-btn");
+      const classCodeStatus = document.getElementById("class-code-status");
+      const generateEasyCodesBtn = document.getElementById("generate-easy-codes-btn");
+      const saveAllStudentCodesBtn = document.getElementById("save-all-student-codes-btn");
       const runIssueCodesBtn = document.getElementById("run-issue-codes-btn");
       const downloadCodesCsvBtn = document.getElementById("download-codes-csv-btn");
       const issueCodesMessage = document.getElementById("issue-codes-message");
@@ -1689,6 +1737,9 @@
       let currentTab = "class-summary";
       let isAnomalyHighlightActive = false;
       let latestIssuedCodes = [];
+      let knownPlainCodesByStudentId = {};
+      let credentialStatusByStudentId = {};
+      let activeSessionByStudentId = {};
       let selectedFeedbackStudentId = null;
       let counselingNotesCache = {};
       let sgState = {
@@ -4490,13 +4541,356 @@
       roundSelect.addEventListener("change", (e) => applyRound(e.target.value));
       matrixRoundSelect.addEventListener("change", (e) => applyRound(e.target.value));
 
-      // Issue Student Codes Modal handlers
-      function openIssueCodesModal() {
+      // Class & Student Code Management Modal handlers
+      async function bcryptHash(plainText) {
+        const bcryptLib = window.dcodeIO?.bcrypt || window.bcrypt;
+        if (!bcryptLib) {
+          throw new Error("암호화 라이브러리(bcryptjs)를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.");
+        }
+        return new Promise((resolve, reject) => {
+          bcryptLib.hash(plainText, 10, (err, hash) => {
+            if (err) reject(err);
+            else resolve(hash);
+          });
+        });
+      }
+
+      function updateCsvDownloadButton() {
+        const sorted = [...classStudents].sort((a, b) => (Number(a.student_number) || 0) - (Number(b.student_number) || 0));
+        latestIssuedCodes = sorted
+          .filter((s) => Boolean(knownPlainCodesByStudentId[String(s.id)]))
+          .map((s) => ({
+            student_number: s.student_number,
+            name: s.name,
+            personal_code: knownPlainCodesByStudentId[String(s.id)]
+          }));
+
+        if (latestIssuedCodes.length > 0) {
+          downloadCodesCsvBtn.classList.remove("hidden");
+        } else {
+          downloadCodesCsvBtn.classList.add("hidden");
+        }
+      }
+
+      function renderManageStudentCodesTable() {
+        issueCodesTableWrap.replaceChildren();
+        const sortedStudents = [...classStudents].sort((a, b) => (Number(a.student_number) || 0) - (Number(b.student_number) || 0));
+
+        if (sortedStudents.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "p-space-md text-center font-body-sm text-body-sm text-on-surface-variant";
+          empty.textContent = "학급에 등록된 학생이 없습니다.";
+          issueCodesTableWrap.appendChild(empty);
+          return;
+        }
+
+        const table = document.createElement("table");
+        table.className = "w-full text-left border-collapse text-body-sm";
+
+        const thead = document.createElement("thead");
+        thead.className = "bg-surface-container-low font-label-md text-on-surface-variant sticky top-0 z-10";
+        thead.innerHTML = '<tr><th class="py-2.5 px-3 text-center w-14">번호</th><th class="py-2.5 px-3">이름 · 상태</th><th class="py-2.5 px-3 w-44">개인코드 (직접 입력)</th><th class="py-2.5 px-3 text-center w-20">저장</th></tr>';
+        table.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+        tbody.className = "divide-y divide-surface-container bg-surface-container-lowest";
+
+        sortedStudents.forEach((student) => {
+          const sid = String(student.id);
+          const hasCred = Boolean(credentialStatusByStudentId[sid]);
+          const hasSession = Boolean(activeSessionByStudentId[sid]);
+          const knownPlain = knownPlainCodesByStudentId[sid] || "";
+
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-surface-container-low/60 transition-colors";
+          tr.dataset.studentId = sid;
+
+          // 1. 번호
+          const tdNum = document.createElement("td");
+          tdNum.className = "py-2.5 px-3 text-center font-semibold text-on-surface-variant";
+          tdNum.textContent = String(student.student_number);
+          tr.appendChild(tdNum);
+
+          // 2. 이름 + 상태 뱃지
+          const tdName = document.createElement("td");
+          tdName.className = "py-2.5 px-3";
+          const nameWrap = document.createElement("div");
+          nameWrap.className = "flex items-center gap-1.5 flex-wrap";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "font-semibold text-on-surface";
+          nameSpan.textContent = student.name;
+          nameWrap.appendChild(nameSpan);
+
+          const credBadge = document.createElement("span");
+          credBadge.className = hasCred
+            ? "px-1.5 py-0.5 rounded bg-secondary-fixed/60 text-secondary font-label-sm text-[10px] font-semibold"
+            : "px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px]";
+          credBadge.textContent = hasCred ? "발급됨" : "미발급";
+          nameWrap.appendChild(credBadge);
+
+          if (hasSession) {
+            const sessBadge = document.createElement("span");
+            sessBadge.className = "px-1.5 py-0.5 rounded bg-primary-fixed text-primary font-label-sm text-[10px] font-semibold";
+            sessBadge.textContent = "기기연결";
+            nameWrap.appendChild(sessBadge);
+          }
+
+          tdName.appendChild(nameWrap);
+          tr.appendChild(tdName);
+
+          // 3. 개인코드 입력창
+          const tdInput = document.createElement("td");
+          tdInput.className = "py-2 px-3";
+          const input = document.createElement("input");
+          input.type = "text";
+          input.maxLength = 20;
+          input.value = knownPlain;
+          input.placeholder = hasCred ? "새 코드 입력 시 교체" : "예: 0112";
+          input.className = "student-code-edit-input w-full px-2.5 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant/60 font-label-md text-label-md text-on-surface uppercase tracking-wider focus:outline-none focus:border-primary focus:bg-surface-container-lowest";
+          input.dataset.studentId = sid;
+          input.addEventListener("input", () => {
+            const pos = input.selectionStart;
+            input.value = input.value.toUpperCase();
+            if (typeof pos === "number") input.setSelectionRange(pos, pos);
+          });
+          tdInput.appendChild(input);
+          tr.appendChild(tdInput);
+
+          // 4. 개별 저장 버튼
+          const tdAction = document.createElement("td");
+          tdAction.className = "py-2 px-3 text-center";
+          const saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.className = "px-2.5 py-1.5 rounded-lg bg-primary-fixed hover:bg-primary hover:text-on-primary text-on-primary-fixed font-label-sm text-label-sm font-semibold transition-colors disabled:opacity-50";
+          saveBtn.textContent = "저장";
+          saveBtn.addEventListener("click", async () => {
+            const val = input.value.trim().toUpperCase();
+            if (!val) {
+              alert(`${student.student_number}번 ${student.name} 학생의 개인코드를 입력해 주세요.`);
+              input.focus();
+              return;
+            }
+            saveBtn.disabled = true;
+            saveBtn.textContent = "...";
+            await saveStudentCredentialsBatch([{ student, code: val }]);
+            saveBtn.disabled = false;
+            saveBtn.textContent = "저장";
+          });
+          tdAction.appendChild(saveBtn);
+          tr.appendChild(tdAction);
+
+          tbody.appendChild(tr);
+        });
+
+        table.appendChild(tbody);
+        issueCodesTableWrap.appendChild(table);
+        updateCsvDownloadButton();
+      }
+
+      async function loadCredentialModalData() {
+        classCodeInput.value = (activeClass?.class_code || "").toUpperCase();
+        classCodeStatus.textContent = activeClass?.class_code
+          ? `현재 저장된 학급 코드: ${String(activeClass.class_code).toUpperCase()}`
+          : "아직 학급 코드가 설정되지 않았습니다.";
+        classCodeStatus.className = "font-body-sm text-body-sm text-on-surface-variant";
+
+        const studentIds = classStudents.map((s) => s.id);
+        credentialStatusByStudentId = {};
+        activeSessionByStudentId = {};
+
+        if (studentIds.length > 0) {
+          const { data: credRows, error: credError } = await db
+            .from("student_credentials")
+            .select("student_id, is_active")
+            .in("student_id", studentIds);
+
+          if (!credError && credRows) {
+            credRows.forEach((c) => {
+              if (c.is_active !== false) {
+                credentialStatusByStudentId[String(c.student_id)] = true;
+              }
+            });
+          } else if (credError) {
+            console.warn("[CodeManager] student_credentials select warning:", credError);
+          }
+
+          const { data: sessRows, error: sessError } = await db
+            .from("student_device_sessions")
+            .select("student_id, is_active")
+            .in("student_id", studentIds)
+            .eq("is_active", true);
+
+          if (!sessError && sessRows) {
+            sessRows.forEach((s) => {
+              activeSessionByStudentId[String(s.student_id)] = true;
+            });
+          } else if (sessError) {
+            console.warn("[CodeManager] student_device_sessions select warning:", sessError);
+          }
+        }
+
+        renderManageStudentCodesTable();
+      }
+
+      async function saveStudentCredentialsBatch(items) {
+        if (!items || items.length === 0) {
+          issueCodesMessage.textContent = "저장할 개인코드가 입력되지 않았습니다.";
+          return;
+        }
+
+        // Normalize & check duplicates within batch and known class codes
+        const normalizedItems = items.map(({ student, code }) => ({
+          student,
+          code: String(code || "").trim().toUpperCase()
+        }));
+
+        const seenCodes = new Map();
+        for (const item of normalizedItems) {
+          if (!item.code) {
+            alert(`${item.student.student_number}번 ${item.student.name} 학생의 코드가 비어 있습니다.`);
+            return;
+          }
+          if (seenCodes.has(item.code)) {
+            const other = seenCodes.get(item.code);
+            alert(`중복된 개인코드(${item.code})가 있습니다: ${other.student_number}번 ${other.name} / ${item.student.student_number}번 ${item.student.name}`);
+            return;
+          }
+          seenCodes.set(item.code, item.student);
+        }
+
+        // Check against other students' known plain codes in this session
+        const updatingIds = new Set(normalizedItems.map((i) => String(i.student.id)));
+        for (const [sid, plain] of Object.entries(knownPlainCodesByStudentId)) {
+          if (!updatingIds.has(sid) && seenCodes.has(plain)) {
+            const conflictStudent = classStudents.find((s) => String(s.id) === sid);
+            const targetItem = seenCodes.get(plain);
+            alert(`개인코드 "${plain}"는 이미 ${conflictStudent?.student_number || ""}번 ${conflictStudent?.name || ""} 학생에게 지정되어 있습니다. (${targetItem.name} 학생과 중복)`);
+            return;
+          }
+        }
+
+        saveAllStudentCodesBtn.disabled = true;
+        issueCodesMessage.textContent = `개인코드를 암호화하여 저장 중입니다 (0 / ${normalizedItems.length})...`;
+
+        try {
+          const targetIds = normalizedItems.map((i) => i.student.id);
+
+          // 1. 기존 student_credentials 존재 여부 조회
+          const { data: existingRows, error: selectCredError } = await db
+            .from("student_credentials")
+            .select("student_id")
+            .in("student_id", targetIds);
+
+          if (selectCredError) throw selectCredError;
+
+          const existingSet = new Set((existingRows || []).map((r) => String(r.student_id)));
+
+          // 2. bcrypt(10) 해싱 후 student_credentials update 또는 insert
+          for (let idx = 0; idx < normalizedItems.length; idx += 1) {
+            const { student, code } = normalizedItems[idx];
+            issueCodesMessage.textContent = `개인코드를 암호화하여 저장 중입니다 (${idx + 1} / ${normalizedItems.length})...`;
+
+            const codeHash = await bcryptHash(code);
+            const sid = String(student.id);
+
+            if (existingSet.has(sid)) {
+              const { error: updError } = await db
+                .from("student_credentials")
+                .update({ code_hash: codeHash, is_active: true })
+                .eq("student_id", student.id);
+
+              if (updError) throw updError;
+            } else {
+              const { error: insError } = await db
+                .from("student_credentials")
+                .insert({
+                  student_id: student.id,
+                  code_hash: codeHash,
+                  is_active: true
+                });
+
+              if (insError) throw insError;
+            }
+          }
+
+          // 3. 기존 기기 잠금(student_device_sessions) 초기화
+          const { error: deleteSessError } = await db
+            .from("student_device_sessions")
+            .delete()
+            .in("student_id", targetIds);
+
+          if (deleteSessError) {
+            console.warn("[CodeManager] delete student_device_sessions failed, trying is_active=false:", deleteSessError);
+            const { error: deactivateError } = await db
+              .from("student_device_sessions")
+              .update({ is_active: false })
+              .in("student_id", targetIds);
+            if (deactivateError) {
+              console.warn("[CodeManager] deactivate student_device_sessions warning:", deactivateError);
+            }
+          }
+
+          // 4. 로컬 상태 갱신 및 테이블 재렌더링
+          normalizedItems.forEach(({ student, code }) => {
+            const sid = String(student.id);
+            knownPlainCodesByStudentId[sid] = code;
+            credentialStatusByStudentId[sid] = true;
+            delete activeSessionByStudentId[sid];
+          });
+
+          renderManageStudentCodesTable();
+          issueCodesMessage.textContent = `${normalizedItems.length}명의 개인코드 저장 및 기존 기기 연결 초기화가 완료되었습니다.`;
+        } catch (err) {
+          console.error("[CodeManager] saveStudentCredentialsBatch error:", err);
+
+          // RLS 차단 시 Edge Function update_codes 폴백 시도
+          const msg = err?.message || "";
+          if (err?.code === "42501" || msg.toLowerCase().includes("row-level security") || msg.toLowerCase().includes("permission")) {
+            try {
+              const { data: fnData, error: fnError } = await db.functions.invoke("student-login", {
+                body: {
+                  action: "update_codes",
+                  class_id: activeClass.id,
+                  codes: normalizedItems.map((i) => ({
+                    student_id: i.student.id,
+                    personal_code: i.code
+                  }))
+                }
+              });
+
+              if (!fnError && fnData?.success) {
+                normalizedItems.forEach(({ student, code }) => {
+                  const sid = String(student.id);
+                  knownPlainCodesByStudentId[sid] = code;
+                  credentialStatusByStudentId[sid] = true;
+                  delete activeSessionByStudentId[sid];
+                });
+                renderManageStudentCodesTable();
+                issueCodesMessage.textContent = `${normalizedItems.length}명의 개인코드가 서버를 통해 저장되었습니다.`;
+                return;
+              }
+            } catch (_) {
+              // Edge function does not yet support update_codes
+            }
+          }
+
+          issueCodesMessage.textContent = `저장 실패: ${err?.message || "알 수 없는 오류"}`;
+          alert(`개인코드 저장 실패: ${err?.message || "DB 권한(RLS) 또는 네트워크를 확인해 주세요."}`);
+        } finally {
+          saveAllStudentCodesBtn.disabled = false;
+        }
+      }
+
+      async function openIssueCodesModal() {
         issueCodesClassLabel.textContent = activeClass?.class_name
-          ? `${activeClass.class_name} 학생 개인코드 발급`
+          ? `${activeClass.class_name} 학급 코드 및 학생 개인코드 관리`
           : "담당 학급 개인코드 관리";
+        issueCodesMessage.textContent = "학생 목록과 발급 상태를 불러오고 있습니다...";
         issueCodesModal.classList.remove("hidden");
         issueCodesModal.classList.add("flex");
+        await loadCredentialModalData();
+        issueCodesMessage.textContent = "원하는 개인코드를 직접 입력하거나 4자리 쉬운 코드를 일괄 생성해 저장하세요.";
       }
 
       function closeIssueCodesModal() {
@@ -4510,14 +4904,115 @@
         if (e.target === issueCodesModal) closeIssueCodesModal();
       });
 
+      classCodeInput.addEventListener("input", () => {
+        const pos = classCodeInput.selectionStart;
+        classCodeInput.value = classCodeInput.value.toUpperCase();
+        if (typeof pos === "number") classCodeInput.setSelectionRange(pos, pos);
+      });
+
+      saveClassCodeBtn.addEventListener("click", async () => {
+        if (!activeClass?.id) return;
+        const newCode = classCodeInput.value.trim().toUpperCase();
+        if (!newCode) {
+          alert("학급 코드를 입력해 주세요.");
+          classCodeInput.focus();
+          return;
+        }
+
+        saveClassCodeBtn.disabled = true;
+        classCodeStatus.textContent = "학급 코드 중복 확인 및 저장 중...";
+        classCodeStatus.className = "font-body-sm text-body-sm text-on-surface-variant";
+
+        try {
+          const { data: dupRows, error: dupError } = await db
+            .from("classes")
+            .select("id, class_code")
+            .eq("class_code", newCode)
+            .neq("id", activeClass.id)
+            .limit(1);
+
+          if (dupError) throw dupError;
+
+          if (dupRows && dupRows.length > 0) {
+            classCodeStatus.textContent = `이미 다른 학급에서 사용 중인 코드(${newCode})입니다. 다른 코드를 입력해 주세요.`;
+            classCodeStatus.className = "font-body-sm text-body-sm text-error font-semibold";
+            return;
+          }
+
+          const { data: updatedClass, error: updateError } = await db
+            .from("classes")
+            .update({ class_code: newCode })
+            .eq("id", activeClass.id)
+            .select("id, class_code")
+            .single();
+
+          if (updateError) throw updateError;
+
+          activeClass.class_code = updatedClass.class_code;
+          classCodeInput.value = String(updatedClass.class_code).toUpperCase();
+          classCodeStatus.textContent = `학급 코드가 '${classCodeInput.value}'(으)로 저장되었습니다.`;
+          classCodeStatus.className = "font-body-sm text-body-sm text-secondary font-semibold";
+        } catch (err) {
+          console.error("[CodeManager] saveClassCode error:", err);
+          classCodeStatus.textContent = `학급 코드 저장 실패: ${err.message || "알 수 없는 오류"}`;
+          classCodeStatus.className = "font-body-sm text-body-sm text-error font-semibold";
+        } finally {
+          saveClassCodeBtn.disabled = false;
+        }
+      });
+
+      generateEasyCodesBtn.addEventListener("click", () => {
+        const inputs = issueCodesTableWrap.querySelectorAll(".student-code-edit-input");
+        if (inputs.length === 0) return;
+
+        const usedCodes = new Set();
+        const studentById = {};
+        classStudents.forEach((s) => { studentById[String(s.id)] = s; });
+
+        inputs.forEach((input) => {
+          const student = studentById[input.dataset.studentId];
+          const numPrefix = String(Number(student?.student_number) || 0).padStart(2, "0").slice(-2);
+          let code = "";
+          let guard = 0;
+          do {
+            const randTwo = String(Math.floor(10 + Math.random() * 90));
+            code = `${numPrefix}${randTwo}`;
+            guard += 1;
+          } while (usedCodes.has(code) && guard < 100);
+
+          usedCodes.add(code);
+          input.value = code;
+        });
+
+        issueCodesMessage.textContent = "4자리 쉬운 숫자코드(번호 2자리+난수 2자리)가 입력창에 채워졌습니다. [전체 변경사항 한 번에 저장]을 눌러 반영하세요.";
+      });
+
+      saveAllStudentCodesBtn.addEventListener("click", async () => {
+        const inputs = issueCodesTableWrap.querySelectorAll(".student-code-edit-input");
+        const studentById = {};
+        classStudents.forEach((s) => { studentById[String(s.id)] = s; });
+
+        const itemsToSave = [];
+        inputs.forEach((input) => {
+          const val = input.value.trim().toUpperCase();
+          const student = studentById[input.dataset.studentId];
+          if (val && student) {
+            itemsToSave.push({ student, code: val });
+          }
+        });
+
+        if (itemsToSave.length === 0) {
+          alert("저장할 개인코드를 최소 1명 이상 입력하거나 [4자리 쉬운 숫자코드 일괄 생성]을 눌러 주세요.");
+          return;
+        }
+
+        await saveStudentCredentialsBatch(itemsToSave);
+      });
+
       runIssueCodesBtn.addEventListener("click", async () => {
         if (!activeClass?.id) return;
         runIssueCodesBtn.disabled = true;
-        issueCodesMessage.textContent = "개인코드를 발급하고 있습니다...";
-        issueCodesTableWrap.replaceChildren();
-        issueCodesTableWrap.classList.add("hidden");
-        downloadCodesCsvBtn.classList.add("hidden");
-        latestIssuedCodes = [];
+        issueCodesMessage.textContent = "미발급 학생에게 랜덤 개인코드를 발급하고 있습니다...";
 
         try {
           const { data, error } = await db.functions.invoke("student-login", {
@@ -4534,36 +5029,22 @@
           issueCodesMessage.textContent = `${data.message || "발급 처리 완료"} (${data.issued_count || 0}명)`;
 
           if (!data.codes || data.codes.length === 0) {
-            issueCodesMessage.textContent += " 새로 발급할 학생이 없습니다. 기존 발급 상태를 확인해 주세요.";
+            issueCodesMessage.textContent += " 새로 발급할 미발급 학생이 없습니다.";
             return;
           }
 
-          latestIssuedCodes = data.codes;
-          const table = document.createElement("table");
-          table.className = "w-full text-left border-collapse text-body-sm";
-
-          const thead = document.createElement("thead");
-          thead.className = "bg-surface-container-low font-label-md text-on-surface-variant";
-          thead.innerHTML = '<tr><th class="py-2 px-3">번호</th><th class="py-2 px-3">이름</th><th class="py-2 px-3">개인코드</th></tr>';
-          table.appendChild(thead);
-
-          const tbody = document.createElement("tbody");
-          tbody.className = "divide-y divide-surface-container";
-          data.codes.forEach((student) => {
-            const tr = document.createElement("tr");
-            [student.student_number, student.name, student.personal_code].forEach((val) => {
-              const td = document.createElement("td");
-              td.className = "py-2 px-3 text-on-surface";
-              td.textContent = String(val);
-              tr.appendChild(td);
-            });
-            tbody.appendChild(tr);
+          data.codes.forEach((item) => {
+            const matched = classStudents.find(
+              (s) => Number(s.student_number) === Number(item.student_number) && s.name === item.name
+            );
+            if (matched) {
+              const sid = String(matched.id);
+              knownPlainCodesByStudentId[sid] = String(item.personal_code).toUpperCase();
+              credentialStatusByStudentId[sid] = true;
+            }
           });
-          table.appendChild(tbody);
 
-          issueCodesTableWrap.appendChild(table);
-          issueCodesTableWrap.classList.remove("hidden");
-          downloadCodesCsvBtn.classList.remove("hidden");
+          renderManageStudentCodesTable();
         } catch (err) {
           issueCodesMessage.textContent = "발급 실패: " + (err.message || "알 수 없는 오류");
         } finally {
@@ -4572,10 +5053,15 @@
       });
 
       downloadCodesCsvBtn.addEventListener("click", () => {
-        if (!latestIssuedCodes.length) return;
+        updateCsvDownloadButton();
+        if (!latestIssuedCodes.length) {
+          alert("다운로드할 개인코드가 없습니다. 먼저 코드를 입력·저장하거나 발급해 주세요.");
+          return;
+        }
+        const classCodeStr = (activeClass?.class_code || "").toUpperCase();
         const rows = [
-          ["번호", "이름", "개인코드"],
-          ...latestIssuedCodes.map((s) => [s.student_number, s.name, s.personal_code])
+          ["학급코드", "번호", "이름", "개인코드"],
+          ...latestIssuedCodes.map((s) => [classCodeStr, s.student_number, s.name, s.personal_code])
         ];
         const csv = "\uFEFF" + rows.map((row) =>
           row.map((val) => `"${String(val).replace(/"/g, '""')}"`).join(",")
@@ -4583,8 +5069,9 @@
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
+        const safeClassName = (activeClass?.class_name || "학급").replace(/\s+/g, "_");
         a.href = url;
-        a.download = "FRIENDSHIP_학생개인코드.csv";
+        a.download = `FRIENDSHIP_${safeClassName}_개인코드.csv`;
         a.click();
         URL.revokeObjectURL(url);
       });

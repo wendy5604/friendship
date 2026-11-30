@@ -197,8 +197,8 @@
 
     
 async function studentLogin() {
-  const classCode = document.getElementById("classCode").value.trim();
-  const studentCode = document.getElementById("studentCode").value.trim();
+  const classCode = document.getElementById("classCode").value.trim().toUpperCase();
+  const studentCode = document.getElementById("studentCode").value.trim().toUpperCase();
   const message = document.getElementById("studentMessage");
   const button = document.getElementById("studentLoginButton");
 
