@@ -173,8 +173,9 @@
 
         const { data, error } = await db.functions.invoke("student-login", {
           body: {
-            class_code: classCode,
-            student_code: studentCode
+              action: "login",
+              class_code: classCode,
+              personal_code: studentCode
           }
         });
 
