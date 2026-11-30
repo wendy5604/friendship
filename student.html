@@ -928,7 +928,7 @@
       logoutBtn.addEventListener("click", handleLogout);
       successLogoutBtn.addEventListener("click", handleLogout);
 
-      // Upsert survey_responses and replace friendship_placements
+      // Save survey_responses (select -> update/insert) and replace friendship_placements
       async function saveSurveySubmission() {
         const z1Chips = lanes[1].querySelectorAll(".student-chip");
         const z2Chips = lanes[2].querySelectorAll(".student-chip");
@@ -940,6 +940,13 @@
           return;
         }
 
+        if (!myStudent || !myStudent.id) {
+          const msg = "로그인한 학생 정보를 찾을 수 없습니다. 다시 로그인해 주세요.";
+          console.error("[saveSurveySubmission] missing myStudent:", myStudent);
+          alert("저장 실패: " + msg);
+          return;
+        }
+
         submitSurveyBtn.disabled = true;
         submitBtnLabel.textContent = "저장 중...";
 
@@ -947,45 +954,54 @@
           const submittedAt = new Date().toISOString();
           let responseRow = null;
 
-          // 1. survey_responses 테이블에 upsert (unique constraint 없을 경우 update/insert 폴백)
-          const upsertPayload = {
-            student_id: myStudent.id,
-            round_number: currentRound,
-            status: "submitted",
-            submitted_at: submittedAt
-          };
-
-          const { data: upsertedData, error: upsertError } = await db
+          // 1. survey_responses에서 현재 student_id와 round_number로 기존 행 조회 -> update 또는 insert
+          const { data: existingRows, error: selectRespError } = await db
             .from("survey_responses")
-            .upsert(upsertPayload, { onConflict: "student_id,round_number" })
             .select("id")
-            .single();
+            .eq("student_id", myStudent.id)
+            .eq("round_number", currentRound)
+            .order("id", { ascending: false })
+            .limit(1);
 
-          if (upsertError) {
-            if (upsertError.code === "42P10" || (upsertError.message && upsertError.message.includes("ON CONFLICT"))) {
-              if (currentResponseId) {
-                const { data: updatedData, error: updateError } = await db
-                  .from("survey_responses")
-                  .update({ status: "submitted", submitted_at: submittedAt })
-                  .eq("id", currentResponseId)
-                  .select("id")
-                  .single();
-                if (updateError) throw updateError;
-                responseRow = updatedData;
-              } else {
-                const { data: insertedData, error: insertRespError } = await db
-                  .from("survey_responses")
-                  .insert(upsertPayload)
-                  .select("id")
-                  .single();
-                if (insertRespError) throw insertRespError;
-                responseRow = insertedData;
-              }
-            } else {
-              throw upsertError;
+          if (selectRespError) {
+            console.error("[saveSurveySubmission] survey_responses select error:", selectRespError);
+            throw selectRespError;
+          }
+
+          if (existingRows && existingRows.length > 0) {
+            const existingId = existingRows[0].id;
+            const { data: updatedData, error: updateRespError } = await db
+              .from("survey_responses")
+              .update({
+                status: "submitted",
+                submitted_at: submittedAt
+              })
+              .eq("id", existingId)
+              .select("id")
+              .single();
+
+            if (updateRespError) {
+              console.error("[saveSurveySubmission] survey_responses update error:", updateRespError);
+              throw updateRespError;
             }
+            responseRow = updatedData;
           } else {
-            responseRow = upsertedData;
+            const { data: insertedData, error: insertRespError } = await db
+              .from("survey_responses")
+              .insert({
+                student_id: myStudent.id,
+                round_number: currentRound,
+                status: "submitted",
+                submitted_at: submittedAt
+              })
+              .select("id")
+              .single();
+
+            if (insertRespError) {
+              console.error("[saveSurveySubmission] survey_responses insert error:", insertRespError);
+              throw insertRespError;
+            }
+            responseRow = insertedData;
           }
 
           if (!responseRow || !responseRow.id) {
@@ -1000,11 +1016,18 @@
             .delete()
             .eq("response_id", currentResponseId);
 
-          if (deleteError) throw deleteError;
+          if (deleteError) {
+            console.error("[saveSurveySubmission] friendship_placements delete error:", deleteError);
+            throw deleteError;
+          }
 
           const placementRows = [];
           ["1", "2", "3"].forEach((zoneKey) => {
             const distanceValue = ZONE_TO_DISTANCE[zoneKey];
+            if (!["1m", "2m", "3m"].includes(distanceValue)) {
+              throw new Error(`유효하지 않은 거리 값입니다: ${distanceValue}`);
+            }
+
             lanes[zoneKey].querySelectorAll(".student-chip").forEach((chip) => {
               const targetId = chip.dataset.id;
               const reasonText = (studentReasons[targetId] || "").trim();
@@ -1018,10 +1041,20 @@
           });
 
           if (placementRows.length > 0) {
-            const { error: insertPlaceError } = await db
+            const { data: insertedPlacements, error: insertPlaceError } = await db
               .from("friendship_placements")
-              .insert(placementRows);
-            if (insertPlaceError) throw insertPlaceError;
+              .insert(placementRows)
+              .select("id");
+
+            if (insertPlaceError) {
+              console.error("[saveSurveySubmission] friendship_placements insert error:", insertPlaceError);
+              throw insertPlaceError;
+            }
+
+            console.log("[saveSurveySubmission] saved:", {
+              response_id: currentResponseId,
+              inserted_count: insertedPlacements?.length ?? placementRows.length
+            });
           }
 
           surveyStatusBadge.classList.remove("hidden");
@@ -1029,7 +1062,9 @@
           openSuccessModal(z1Chips.length, z2Chips.length, z3Chips.length);
         } catch (err) {
           console.error("Survey submission failed:", err);
-          showToast("제출에 실패했습니다: " + (err.message || "잠시 후 다시 시도해주세요."));
+          const errorMessage = err?.message || err?.error_description || "알 수 없는 오류가 발생했습니다.";
+          alert("저장 실패: " + errorMessage);
+          showToast("저장 실패: " + errorMessage);
         } finally {
           submitSurveyBtn.disabled = false;
           submitBtnLabel.textContent = "검사 완료 및 제출하기";
