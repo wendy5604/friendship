@@ -151,50 +151,66 @@
       }
     }
 
-    async function studentLogin() {
-      const classCode = document.getElementById("classCode").value.trim();
-      const studentCode = document.getElementById("studentCode").value.trim();
-      const message = document.getElementById("studentMessage");
-      const button = document.getElementById("studentLoginButton");
+    
+async function studentLogin() {
+  const classCode = document.getElementById("classCode").value.trim();
+  const studentCode = document.getElementById("studentCode").value.trim();
+  const message = document.getElementById("studentMessage");
+  const button = document.getElementById("studentLoginButton");
 
-      if (!classCode || !studentCode) {
-        message.textContent = "학급 코드와 개인 코드를 입력해 주세요.";
-        return;
-      }
+  if (!classCode || !studentCode) {
+    message.textContent = "학급 코드와 개인 코드를 입력해 주세요.";
+    return;
+  }
 
-      button.disabled = true;
-      message.textContent = "학생 정보를 확인하고 있습니다.";
+  button.disabled = true;
+  message.textContent = "학생 정보를 확인하고 있습니다.";
 
-      try {
-        const { data: authData, error: authError } =
-          await db.auth.signInAnonymously();
+  try {
+    // 1. 기존 로그인 세션 확인
+    const { data: sessionData, error: sessionError } =
+      await db.auth.getSession();
 
-        if (authError) throw authError;
+    if (sessionError) throw sessionError;
 
-        const { data, error } = await db.functions.invoke("student-login", {
-          body: {
-              action: "login",
-              class_code: classCode,
-              personal_code: studentCode
-          }
-        });
+    // 2. 기존 세션이 없을 때만 익명 로그인
+    if (!sessionData.session) {
+      const { error: authError } =
+        await db.auth.signInAnonymously();
 
-        if (error) throw error;
-        if (!data || !data.success) {
-          throw new Error(data?.message || "로그인 정보를 확인해 주세요.");
-        }
-
-        document.getElementById("studentWelcome").textContent =
-          (data.student_name || "학생") + " 학생";
-
-        message.textContent = "";
-        showPage("studentDashboard");
-      } catch (error) {
-        message.textContent = "로그인 실패: " + error.message;
-      } finally {
-        button.disabled = false;
-      }
+      if (authError) throw authError;
     }
+
+    // 3. 학생 로그인 요청
+    const { data, error } = await db.functions.invoke("student-login", {
+      body: {
+        action: "login",
+        class_code: classCode,
+        personal_code: studentCode
+      }
+    });
+
+    if (error) throw error;
+
+    if (!data || !data.success) {
+      throw new Error(data?.message || data?.error || "로그인 정보를 확인해 주세요.");
+    }
+
+    // 4. 로그인 성공
+    document.getElementById("studentWelcome").textContent =
+      (data.student?.name || data.student_name || "학생") + " 학생";
+
+    message.textContent = "";
+    showPage("studentDashboard");
+
+  } catch (error) {
+    message.textContent = "로그인 실패: " + error.message;
+
+  } finally {
+    button.disabled = false;
+  }
+}
+
 
 async function issueStudentCodes() {
   const message = document.getElementById("codeMessage");
