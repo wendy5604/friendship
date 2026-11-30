@@ -183,12 +183,15 @@ async function studentLogin() {
 
     if (sessionError) throw sessionError;
 
+    let activeSession = sessionData.session;
+
     // 2. 기존 세션이 없을 때만 익명 로그인
-    if (!sessionData.session) {
-      const { error: authError } =
+    if (!activeSession) {
+      const { data: authData, error: authError } =
         await db.auth.signInAnonymously();
 
       if (authError) throw authError;
+      activeSession = authData?.session || null;
     }
 
     // 3. 학생 로그인 요청
@@ -206,7 +209,19 @@ async function studentLogin() {
       throw new Error(data?.message || data?.error || "로그인 정보를 확인해 주세요.");
     }
 
-    // 4. 로그인 성공 -> 학생용 마음거리 설문 페이지로 이동
+    // 4. 학생 세션 정보 저장 및 설문 페이지로 이동
+    const resolvedStudentId = data.student?.id || data.student_id || null;
+    if (resolvedStudentId || data.student) {
+      localStorage.setItem(
+        "friendship-student-info",
+        JSON.stringify({
+          student_id: resolvedStudentId,
+          student: data.student || null,
+          auth_user_id: activeSession?.user?.id || null
+        })
+      );
+    }
+
     document.getElementById("studentWelcome").textContent =
       (data.student?.name || data.student_name || "학생") + " 학생";
 
@@ -334,6 +349,7 @@ async function issueStudentCodes() {
     }
 
     async function studentLogout() {
+      localStorage.removeItem("friendship-student-info");
       await db.auth.signOut();
       showPage("home");
     }

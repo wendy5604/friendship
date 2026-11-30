@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta content="web_standard" name="shell-type">
-  <title>Classify - 학생용 마음거리 검사</title>
+  <title>FRIENDSHIP - 학생용 마음거리 검사</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
@@ -134,7 +134,7 @@
           </div>
           <div class="flex flex-col">
             <div class="flex items-center gap-space-xs">
-              <span class="font-headline-sm text-headline-sm text-primary tracking-tight">Classify</span>
+              <span class="font-headline-sm text-headline-sm text-primary tracking-tight">FRIENDSHIP</span>
               <span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant">마음거리 검사</span>
             </div>
             <span class="font-body-sm text-body-sm text-on-surface-variant" id="header-subtitle">우리 반 교우관계 설문</span>
@@ -495,7 +495,7 @@
         <div class="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
           <span class="material-symbols-outlined text-[16px]">diamond</span>
         </div>
-        <span class="font-label-md text-label-md text-on-surface">Classify 마음거리 검사 시스템</span>
+        <span class="font-label-md text-label-md text-on-surface">FRIENDSHIP 마음거리 검사 시스템</span>
         <span class="text-on-surface-variant font-body-sm text-body-sm">© 2026 Educational Diagnostics Hub. All rights reserved.</span>
       </div>
       <div class="flex items-center gap-space-lg">
@@ -906,6 +906,8 @@
       });
 
       async function handleLogout() {
+        localStorage.removeItem("friendship-student-info");
+        sessionStorage.removeItem("friendship-student-info");
         await db.auth.signOut();
         window.location.href = "index.html";
       }
@@ -1100,6 +1102,91 @@
         }
       });
 
+      function readStoredStudentSession(authUserId) {
+        const rawCandidates = [
+          localStorage.getItem("friendship-student-info"),
+          sessionStorage.getItem("friendship-student-info")
+        ];
+
+        for (const raw of rawCandidates) {
+          if (!raw) continue;
+          try {
+            const parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== "object") continue;
+            if (parsed.auth_user_id && parsed.auth_user_id !== authUserId) continue;
+            const studentId = parsed.student_id || parsed.student?.id || null;
+            if (studentId) {
+              return { studentId, student: parsed.student || null };
+            }
+          } catch (_) {
+            // Ignore malformed storage JSON
+          }
+        }
+
+        const directId =
+          localStorage.getItem("student_id") ||
+          sessionStorage.getItem("student_id") ||
+          localStorage.getItem("studentId") ||
+          sessionStorage.getItem("studentId");
+
+        return directId ? { studentId: directId, student: null } : null;
+      }
+
+      async function resolveMyStudent(user) {
+        const storedSession = readStoredStudentSession(user.id);
+        let resolvedStudentId = null;
+
+        // 2-1. student_device_sessions에서 활성 세션의 student_id 조회
+        const { data: deviceSessions, error: deviceSessionError } = await db
+          .from("student_device_sessions")
+          .select("id, student_id, auth_user_id, is_active")
+          .eq("auth_user_id", user.id)
+          .eq("is_active", true);
+
+        if (deviceSessionError) {
+          console.warn("student_device_sessions lookup failed:", deviceSessionError);
+        } else if (deviceSessions && deviceSessions.length > 0) {
+          const matchingStored = storedSession?.studentId
+            ? deviceSessions.find((s) => String(s.student_id) === String(storedSession.studentId))
+            : null;
+          resolvedStudentId = matchingStored
+            ? matchingStored.student_id
+            : deviceSessions[deviceSessions.length - 1].student_id;
+        }
+
+        // 2-2. 세션 테이블에서 찾지 못했으면 로컬/세션 스토리지 폴백
+        if (!resolvedStudentId && storedSession?.studentId) {
+          resolvedStudentId = storedSession.studentId;
+        }
+
+        // 2-3. 확보한 student_id로 students 테이블에서 내 정보 조회
+        if (resolvedStudentId) {
+          const { data: studentRows, error: myError } = await db
+            .from("students")
+            .select("id, class_id, student_number, name")
+            .eq("id", resolvedStudentId)
+            .limit(1);
+
+          if (myError) throw myError;
+          if (studentRows && studentRows.length > 0) {
+            return studentRows[0];
+          }
+        }
+
+        // 2-4. 기존 auth_user_id 직접 매핑 방식 최종 폴백
+        const { data: legacyRows, error: legacyError } = await db
+          .from("students")
+          .select("id, class_id, student_number, name")
+          .eq("auth_user_id", user.id)
+          .limit(1);
+
+        if (!legacyError && legacyRows && legacyRows.length > 0) {
+          return legacyRows[0];
+        }
+
+        return null;
+      }
+
       // Initialize page
       async function init() {
         try {
@@ -1120,16 +1207,8 @@
             return;
           }
 
-          // 2. auth_user_id로 내 학생 정보 조회
-          const { data: studentRows, error: myError } = await db
-            .from("students")
-            .select("id, class_id, student_number, name, auth_user_id")
-            .eq("auth_user_id", user.id)
-            .limit(1);
-
-          if (myError) throw myError;
-
-          myStudent = studentRows && studentRows.length > 0 ? studentRows[0] : null;
+          // 2. student_device_sessions / 스토리지 기반 내 학생 정보 조회
+          myStudent = await resolveMyStudent(user);
           if (!myStudent) {
             showAuthError("로그인한 학생 정보를 찾을 수 없습니다. 다시 로그인해 주세요.");
             return;
