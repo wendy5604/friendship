@@ -1,0 +1,943 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-container":"#e5eeff","inverse-surface":"#213145","on-primary-fixed-variant":"#004395","primary-container":"#2170e4","inverse-primary":"#adc6ff","inverse-on-surface":"#eaf1ff","background":"#f8f9ff","on-tertiary-container":"#fffbff","on-error-container":"#93000a","tertiary-fixed-dim":"#ffb2b7","on-tertiary-fixed":"#40000d","secondary":"#006c49","on-tertiary":"#ffffff","on-surface":"#0b1c30","on-secondary":"#ffffff","secondary-fixed-dim":"#4edea3","tertiary":"#b90538","on-surface-variant":"#424754","surface":"#f8f9ff","surface-bright":"#f8f9ff","outline-variant":"#c2c6d6","secondary-fixed":"#6ffbbe","primary-fixed":"#d8e2ff","surface-tint":"#005ac2","surface-container-high":"#dce9ff","on-primary-fixed":"#001a42","error-container":"#ffdad6","tertiary-container":"#dc2c4f","on-tertiary-fixed-variant":"#92002a","surface-container-lowest":"#ffffff","surface-container-highest":"#d3e4fe","on-primary":"#ffffff","surface-variant":"#d3e4fe","tertiary-fixed":"#ffdadb","on-secondary-container":"#00714d","error":"#ba1a1a","on-secondary-fixed-variant":"#005236","surface-container-low":"#eff4ff","outline":"#727785","on-primary-container":"#fefcff","surface-dim":"#cbdbf5","primary":"#0058be","on-error":"#ffffff","primary-fixed-dim":"#adc6ff","secondary-container":"#6cf8bb","on-secondary-fixed":"#002113","on-background":"#0b1c30"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"2rem","gutter-mobile":"0.75rem","gutter":"1.25rem","space-xl":"2rem","space-2xl":"3rem","space-sm":"0.5rem","space-md":"1rem","space-lg":"1.5rem","space-xs":"0.25rem","margin-mobile":"1rem"},"fontFamily":{"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"]},"fontSize":{"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg":["24px",{"lineHeight":"32px","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-xl-mobile":["24px",{"lineHeight":"32px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"600"}],"headline-xl":["32px",{"lineHeight":"40px","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}]}}}}</script><style id="matrix-score-dark-style">#matrixTable tbody td { border: 1px solid rgba(194, 198, 214, 0.25); text-align: center; } #matrixTable tbody td.mutual-negative { background-color: #000000 !important; color: #ffffff !important; font-weight: 800 !important; } #matrixTable tbody td.mutual-negative:hover { background-color: #1f2937 !important; color: #ffffff !important; outline: 2px solid #ba1a1a; }</style></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 w-full px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-[0_2px_8px_-2px_rgba(0,88,190,0.4)]"><span class="material-symbols-outlined text-[22px]">diamond</span></div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-primary tracking-tight">Classify</span><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant">마음거리 검사</span></div><span class="font-body-sm text-body-sm text-on-surface-variant">햇살초등학교 5학년 1반</span></div></div><nav class="hidden xl:flex items-center gap-space-xs bg-surface-container-low p-1.5 rounded-xl" data-active-classes="bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-xl shadow-sm"><a class="px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="student-survey" href="#">학생 검사하기</a><a class="px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="class-summary" href="#">학급 전체 종합 분석</a><a aria-current="page" class="px-space-md py-space-sm transition-colors bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-xl shadow-sm" data-path="relationship-matrix" href="#">관계 매트릭스 &amp; 유형</a><a class="px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="trend-analytics" href="#">누적 추이 분석</a><a class="px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="individual-feedback" href="#">학생 개별 심층 피드백</a></nav></div><div class="flex items-center gap-space-md"><div class="relative flex items-center bg-surface-container-low rounded-xl px-space-md py-space-xs"><span class="material-symbols-outlined text-primary text-[18px] mr-space-xs">calendar_today</span><select class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer pr-space-xs"><option selected="" value="2026-2">2026년 2회차 검사</option><option value="2026-1">2026년 1회차 검사</option><option value="2025-4">2025년 4회차 검사</option></select></div><div class="h-6 w-[1px] bg-outline-variant/40 hidden sm:block"></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="text-right hidden md:block"><p class="font-label-lg text-label-lg text-on-surface leading-tight">김선생님</p><p class="font-label-sm text-label-sm text-on-surface-variant">담임 교사 (관리자)</p></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive & Visual Dashboard Header -->
+<div class="w-full px-margin pt-space-lg pb-space-md flex flex-col gap-space-md">
+<!-- Top Row: Breadcrumb & Meta Actions -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-semibold tracking-wide">학급 소시오그램 심층 분석</span>
+<span class="text-outline text-label-sm font-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">햇살초 5학년 1반 (재적인원 21명 전원 참여)</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight flex items-center gap-space-xs">
+          마음거리 검사 매트릭스로 살펴보기
+          <span class="material-symbols-outlined text-primary text-[24px]" title="매트릭스는 학생 간 상호 선택 결과를 한눈에 보는 데이터 구조입니다.">insights</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+          학생들이 익명으로 응답한 심리적 상호 거리감을 21×21 교차 매트릭스로 시각화했습니다. 대각선은 본인 제외이며, 색상 밀도를 통해 고립군 및 양방향 친밀 관계망을 조기에 발견할 수 있습니다.
+        </p>
+</div>
+<!-- Control Toolbar -->
+<div class="flex flex-wrap items-center gap-space-sm bg-surface-container-lowest p-space-xs rounded-xl shadow-sm self-start lg:self-center">
+<div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-primary">event_repeat</span>
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="roundSelect">검사 회차</label>
+<select class="bg-transparent font-label-md text-label-md text-on-surface font-semibold focus:outline-none cursor-pointer pl-1" id="roundSelect">
+<option selected="" value="2026-2">2026년 2회차 (최신)</option>
+<option value="2026-1">2026년 1회차 (신학기)</option>
+<option value="2025-4">2025년 4회차 (종업)</option>
+</select>
+</div>
+<button class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors font-label-md text-label-md text-on-surface" id="toggleFilterBtn">
+<span class="material-symbols-outlined text-[16px] text-primary">filter_alt</span>
+<span>이상 징후 강조</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors font-label-md text-label-md shadow-sm" onclick="window.print()">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>진단표 인쇄</span>
+</button>
+</div>
+</div>
+<!-- Metric Legend & Quick Stat Ribbon -->
+<div class="flex flex-wrap items-center justify-between gap-space-md p-space-md rounded-xl bg-surface-container-lowest shadow-sm">
+<!-- Legend Tags -->
+<div class="flex flex-wrap items-center gap-space-sm"><span class="font-label-md text-label-md text-on-surface-variant mr-space-xs flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">palette</span> 범례 기준:</span><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-primary-fixed/40 text-on-surface"><span class="w-5 h-5 rounded bg-primary text-on-primary font-label-sm text-label-sm font-bold flex items-center justify-center shadow-xs">1</span><span class="font-label-md text-label-md text-primary font-bold">1m</span><span class="font-label-sm text-label-sm text-on-surface-variant">(상호 친밀)</span></div><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-container text-on-surface-variant"><span class="w-5 h-5 rounded bg-outline-variant/60 text-on-surface font-label-sm text-label-sm font-bold flex items-center justify-center">2</span><span class="font-label-md text-label-md">2m</span><span class="font-label-sm text-label-sm text-outline">(무난)</span></div><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-tertiary-fixed/30 text-on-surface"><span class="w-5 h-5 rounded bg-tertiary-container text-on-tertiary font-label-sm text-label-sm font-bold flex items-center justify-center shadow-xs">3</span><span class="font-label-md text-label-md text-tertiary font-bold">3m</span><span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant">(일방 긴장)</span></div><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-secondary-fixed/40 text-on-surface"><span class="w-5 h-5 rounded bg-secondary text-on-secondary font-label-sm text-label-sm font-bold flex items-center justify-center shadow-xs">4</span><span class="font-label-md text-label-md text-secondary font-bold">4m</span><span class="font-label-sm text-label-sm text-on-secondary-fixed-variant">(호감)</span></div><div class="flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-inverse-surface text-inverse-on-surface shadow-xs"><span class="w-5 h-5 rounded bg-black text-white font-label-sm text-label-sm font-extrabold flex items-center justify-center border border-white/20">3</span><span class="font-label-md text-label-md text-white font-bold">상호 부정</span><span class="font-label-sm text-label-sm text-outline-variant">(3점 ↔ 3점 상호 갈등)</span></div></div>
+<!-- Quick KPI Chips -->
+<div class="flex items-center gap-space-md text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span>양방향 친밀 <strong>11쌍</strong></span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span>비대칭 긴장 <strong>3건</strong></span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<span>관찰 필요 <strong>1명</strong> (8번 이우진)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Layout: Matrix (Left) + Sociometric Intelligence Panel (Right) -->
+<div class="w-full px-margin pb-space-2xl grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT: 21x21 Matrix Container (8.5 cols) -->
+<section class="xl:col-span-8 2xl:col-span-9 flex flex-col gap-space-sm bg-surface-container-lowest p-space-md rounded-2xl shadow-sm overflow-hidden">
+<!-- Matrix Header Sub-bar -->
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">grid_4x4</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">관계 매트릭스 그리드</h2>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant">행: 평가한 학생 / 열: 평가받은 학생</span>
+</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">touch_app</span>
+<span>셀에 마우스를 올리면 상세 평가 코멘트와 관계가 표시됩니다.</span>
+</div>
+</div>
+<!-- Scrollable Matrix Table Canvas -->
+<div class="w-full overflow-x-auto overflow-y-auto max-h-[720px] rounded-xl relative select-none shadow-inner bg-surface-container-low/40">
+<table class="w-full text-center border-collapse text-label-sm font-label-sm" id="matrixTable">
+<!-- Column Headers: Evaluated Students -->
+<thead class="sticky top-0 z-30 bg-surface-container-high/95 backdrop-blur-md text-on-surface shadow-xs">
+<tr>
+<th class="sticky left-0 z-40 bg-surface-container-highest px-3 py-2 text-left font-label-md text-label-md text-primary font-bold min-w-[124px]">
+<div class="flex items-center justify-between">
+<span>평가자 \ 피평가</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</div>
+</th>
+<!-- 21 Students Columns -->
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="1번 김도윤"><span class="block text-primary">1</span>도윤</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="2번 김민준"><span class="block text-primary">2</span>민준</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="3번 류시우"><span class="block text-primary">3</span>시우</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="4번 배준서"><span class="block text-primary">4</span>준서</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="5번 서지우"><span class="block text-primary">5</span>지우</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="6번 선우현"><span class="block text-primary">6</span>우현</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="7번 유예준"><span class="block text-primary">7</span>예준</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-tertiary bg-tertiary-fixed/30" title="8번 이우진 (미응답/무반응 주의)"><span class="block text-tertiary">8</span>우진</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="9번 장지형"><span class="block text-primary">9</span>지형</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="10번 주원"><span class="block text-primary">10</span>주원</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="11번 김다은"><span class="block text-primary">11</span>다은</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="12번 김서연"><span class="block text-primary">12</span>서연</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="13번 김수아"><span class="block text-primary">13</span>수아</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="14번 김아린"><span class="block text-primary">14</span>아린</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="15번 김하늘"><span class="block text-primary">15</span>하늘</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="16번 김해인"><span class="block text-primary">16</span>해인</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="17번 오예원"><span class="block text-primary">17</span>예원</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="18번 유지민"><span class="block text-primary">18</span>지민</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="19번 장채원"><span class="block text-primary">19</span>채원</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="20번 주하율"><span class="block text-primary">20</span>하율</th>
+<th class="px-2 py-2 min-w-[38px] font-label-sm text-label-sm font-bold text-on-surface" title="21번 홍채은"><span class="block text-primary">21</span>채은</th>
+</tr>
+</thead>
+<!-- Matrix Body with 21 Rows -->
+<tbody class="divide-y divide-transparent font-label-md text-label-md">
+<!-- Row 1: 1번 김도윤 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-primary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-primary">1</span>1번 김도윤
+              </th>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold hover:scale-110 transition-transform cursor-pointer" data-eval="김도윤" data-reason="같은 축구부라 매일 붙어 다님" data-score="1" data-target="김민준">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-outline">-</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold hover:scale-110 transition-transform cursor-pointer" data-eval="김도윤" data-reason="모둠 활동 때 서로 잘 도와줌" data-score="1" data-target="장지형">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+</tr>
+<!-- Row 2: 2번 김민준 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-primary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-primary">2</span>2번 김민준
+              </th>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김민준" data-reason="단짝 친구이고 학원도 같이 다님" data-score="1" data-target="김도윤">1</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김민준" data-reason="유치원 때부터 이웃 사촌" data-score="1" data-target="서지우">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김민준" data-reason="게임 취미가 같음" data-score="1" data-target="선우현">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김민준" data-reason="체육 시간에 호흡이 척척 맞음" data-score="1" data-target="장지형">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김민준" data-score="1" data-target="주원">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김민준" data-score="1" data-target="김수아">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김민준" data-score="1" data-target="김아린">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김민준" data-score="1" data-target="김해인">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+</tr>
+<!-- Row 3: 3번 류시우 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-primary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-primary">3</span>3번 류시우
+              </th>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="류시우" data-score="1" data-target="김도윤">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="류시우" data-score="1" data-target="김민준">1</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer mutual-negative" data-eval="류시우" data-reason="청소 시간에 자꾸 장난치며 시비를 검" data-score="3" data-target="선우현">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="류시우" data-score="1" data-target="장지형">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="류시우" data-score="1" data-target="주원">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="류시우" data-score="1" data-target="김하늘">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="류시우" data-reason="대화가 잘 통하지 않아 어색함" data-score="3" data-target="홍채은">3</td>
+</tr>
+<!-- Row 4: 4번 배준서 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-primary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-primary">4</span>4번 배준서
+              </th>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="배준서" data-score="1" data-target="선우현">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="배준서" data-score="1" data-target="이우진">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="배준서" data-score="1" data-target="김하늘">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="배준서" data-score="1" data-target="김해인">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="배준서" data-score="1" data-target="오예원">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="배준서" data-score="3" data-target="홍채은">3</td>
+</tr>
+<!-- Row 5: 5번 서지우 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-primary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-primary">5</span>5번 서지우
+              </th>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="서지우" data-score="1" data-target="김도윤">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-outline">-</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="서지우" data-score="1" data-target="장지형">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="서지우" data-score="1" data-target="주원">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="서지우" data-score="1" data-target="오예원">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+</tr>
+<!-- Row 6: 6번 선우현 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-primary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-primary">6</span>6번 선우현
+              </th>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="선우현" data-score="1" data-target="김도윤">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="선우현" data-score="1" data-target="김민준">1</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer mutual-negative" data-eval="선우현" data-reason="말을 거칠게 해서 피하고 싶어요" data-score="3" data-target="류시우">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="선우현" data-score="1" data-target="장지형">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="선우현" data-score="1" data-target="주원">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="선우현" data-score="1" data-target="김해인">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="선우현" data-score="3" data-target="홍채은">3</td>
+</tr>
+<!-- Row 7: 7번 유예준 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-primary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-primary">7</span>7번 유예준
+              </th>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="유예준" data-reason="모둠활동 시 의견 충돌이 잦았음" data-score="3" data-target="김서연">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+</tr>
+<!-- Row 8: 8번 이우진 (주의 대상: 전원 미평가 / 2선택) -->
+<tr class="bg-tertiary-fixed/15 hover:bg-tertiary-fixed/30 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-tertiary shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-tertiary text-on-tertiary inline-flex items-center justify-center text-[10px] mr-1">8</span>8번 이우진
+              </th>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container text-tertiary font-bold">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+<td class="bg-surface-container-low text-outline">-</td>
+</tr>
+<!-- Row 9: 9번 장지형 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-primary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-primary">9</span>9번 장지형
+              </th>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="장지형" data-score="1" data-target="김도윤">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="장지형" data-score="1" data-target="김민준">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="장지형" data-score="1" data-target="주원">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="장지형" data-score="1" data-target="김하늘">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="장지형" data-score="1" data-target="장채원">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="장지형" data-score="3" data-target="홍채은">3</td>
+</tr>
+<!-- Row 10: 10번 주원 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-primary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-primary">10</span>10번 주원
+              </th>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="주원" data-score="1" data-target="류시우">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="주원" data-score="1" data-target="서지우">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="주원" data-score="1" data-target="장지형">1</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+</tr>
+<!-- Row 11: 11번 김다은 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-secondary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-secondary font-bold">11</span>11번 김다은
+              </th>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김다은" data-score="1" data-target="유예준">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김다은" data-score="1" data-target="이우진">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김다은" data-score="1" data-target="김서연">1</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer mutual-negative" data-eval="김다은" data-reason="최근 말다툼 후 서로 서먹함" data-score="3" data-target="김수아">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="김다은" data-score="3" data-target="김아린">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="김다은" data-score="3" data-target="김해인">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="김다은" data-score="3" data-target="오예원">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="김다은" data-score="3" data-target="유지민">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="김다은" data-score="3" data-target="주하율">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer mutual-negative" data-eval="김다은" data-score="3" data-target="홍채은">3</td>
+</tr>
+<!-- Row 12: 12번 김서연 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-secondary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-secondary font-bold">12</span>12번 김서연
+              </th>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="김서연" data-score="3" data-target="김민준">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="김서연" data-score="3" data-target="류시우">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="김서연" data-score="3" data-target="서지우">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="김서연" data-score="3" data-target="유예준">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="김서연" data-score="3" data-target="이우진">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="김서연" data-score="3" data-target="주원">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김서연" data-score="1" data-target="김수아">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김서연" data-score="1" data-target="김하늘">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김서연" data-score="1" data-target="오예원">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김서연" data-score="1" data-target="장채원">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김서연" data-reason="서로 비밀 이야기 나눔" data-score="1" data-target="주하율">1</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer mutual-negative" data-eval="김서연" data-score="3" data-target="홍채은">3</td>
+</tr>
+<!-- Row 13: 13번 김수아 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-secondary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-secondary font-bold">13</span>13번 김수아
+              </th>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김수아" data-score="1" data-target="김도윤">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김수아" data-score="1" data-target="김민준">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김수아" data-score="1" data-target="류시우">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김수아" data-score="1" data-target="배준서">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김수아" data-score="1" data-target="서지우">1</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="김수아" data-score="3" data-target="선우현">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김수아" data-score="1" data-target="장지형">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김수아" data-score="1" data-target="주원">1</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer mutual-negative" data-eval="김수아" data-score="3" data-target="김다은">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김수아" data-score="1" data-target="김아린">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김수아" data-score="1" data-target="김하늘">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김수아" data-score="1" data-target="김해인">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김수아" data-score="1" data-target="유지민">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김수아" data-score="1" data-target="장채원">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김수아" data-score="1" data-target="주하율">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김수아" data-score="1" data-target="홍채은">1</td>
+</tr>
+<!-- Row 14: 14번 김아린 (특이값 4번 보유) -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-secondary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-secondary font-bold">14</span>14번 김아린
+              </th>
+<td class="cell-score-4 bg-secondary-fixed text-secondary font-extrabold cursor-pointer animate-pulse" data-eval="김아린" data-reason="미술을 너무 잘 그려서 꼭 친해지고 싶은 친구" data-score="4" data-target="김도윤">4</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김아린" data-score="1" data-target="김수아">1</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+</tr>
+<!-- Row 15: 15번 김하늘 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-secondary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-secondary font-bold">15</span>15번 김하늘
+              </th>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김하늘" data-score="1" data-target="류시우">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김하늘" data-score="1" data-target="배준서">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김하늘" data-score="1" data-target="김수아">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김하늘" data-score="1" data-target="김아린">1</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김하늘" data-score="1" data-target="김해인">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김하늘" data-score="1" data-target="장채원">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김하늘" data-score="1" data-target="홍채은">1</td>
+</tr>
+<!-- Row 16: 16번 김해인 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-secondary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-secondary font-bold">16</span>16번 김해인
+              </th>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김해인" data-score="1" data-target="김아린">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김해인" data-score="1" data-target="김하늘">1</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="김해인" data-score="1" data-target="홍채은">1</td>
+</tr>
+<!-- Row 17: 17번 오예원 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-secondary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-secondary font-bold">17</span>17번 오예원
+              </th>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="오예원" data-score="1" data-target="유지민">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="오예원" data-score="1" data-target="홍채은">1</td>
+</tr>
+<!-- Row 18: 18번 유지민 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-secondary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-secondary font-bold">18</span>18번 유지민
+              </th>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="유지민" data-score="3" data-target="김도윤">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="유지민" data-score="3" data-target="김민준">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="유지민" data-score="3" data-target="류시우">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="유지민" data-score="3" data-target="배준서">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="유지민" data-score="3" data-target="서지우">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="유지민" data-score="3" data-target="선우현">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="유지민" data-score="3" data-target="유예준">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="유지민" data-score="3" data-target="이우진">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="유지민" data-score="3" data-target="장지형">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="유지민" data-score="3" data-target="주원">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="유지민" data-score="1" data-target="김수아">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="유지민" data-score="1" data-target="김아린">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="유지민" data-score="1" data-target="김해인">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="유지민" data-score="1" data-target="오예원">1</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="유지민" data-score="1" data-target="장채원">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="유지민" data-score="1" data-target="홍채은">1</td>
+</tr>
+<!-- Row 19: 19번 장채원 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-secondary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-secondary font-bold">19</span>19번 장채원
+              </th>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="장채원" data-score="1" data-target="김서연">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="장채원" data-score="1" data-target="김수아">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="장채원" data-score="1" data-target="김아린">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="장채원" data-score="1" data-target="김하늘">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="장채원" data-score="1" data-target="김해인">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="장채원" data-score="1" data-target="오예원">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="장채원" data-score="1" data-target="유지민">1</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="장채원" data-score="1" data-target="주하율">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="장채원" data-score="1" data-target="홍채은">1</td>
+</tr>
+<!-- Row 20: 20번 주하율 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-secondary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-secondary font-bold">20</span>20번 주하율
+              </th>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="주하율" data-score="1" data-target="김다은">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="주하율" data-score="1" data-target="김서연">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="주하율" data-score="1" data-target="김수아">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="주하율" data-score="1" data-target="김아린">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="주하율" data-score="1" data-target="김하늘">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="주하율" data-score="1" data-target="김해인">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="주하율" data-score="1" data-target="오예원">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="주하율" data-score="1" data-target="유지민">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="주하율" data-score="1" data-target="장채원">1</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="주하율" data-score="1" data-target="홍채은">1</td>
+</tr>
+<!-- Row 21: 21번 홍채은 -->
+<tr class="hover:bg-primary-fixed/20 transition-colors">
+<th class="sticky left-0 z-20 bg-surface-container-lowest px-3 py-1.5 text-left font-label-sm text-label-sm font-bold text-on-surface shadow-xs whitespace-nowrap">
+<span class="w-4 h-4 rounded-full bg-secondary-fixed inline-flex items-center justify-center text-[10px] mr-1 text-secondary font-bold">21</span>21번 홍채은
+              </th>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="홍채은" data-reason="목소리가 너무 크고 가끔 무서움" data-score="3" data-target="류시우">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="홍채은" data-score="3" data-target="배준서">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="홍채은" data-score="3" data-target="선우현">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer" data-eval="홍채은" data-score="3" data-target="장지형">3</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer mutual-negative" data-eval="홍채은" data-score="3" data-target="김다은">3</td>
+<td class="cell-score-3 bg-tertiary-fixed text-tertiary font-bold cursor-pointer mutual-negative" data-eval="홍채은" data-score="3" data-target="김서연">3</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="홍채은" data-score="1" data-target="김수아">1</td>
+<td class="bg-surface-container-lowest text-on-surface-variant">2</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="홍채은" data-score="1" data-target="김하늘">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="홍채은" data-score="1" data-target="김해인">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="홍채은" data-score="1" data-target="오예원">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="홍채은" data-score="1" data-target="유지민">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="홍채은" data-score="1" data-target="장채원">1</td>
+<td class="cell-score-1 bg-surface-container-high text-primary font-bold cursor-pointer" data-eval="홍채은" data-score="1" data-target="주하율">1</td>
+<td class="bg-surface-container text-outline font-bold">-</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Live Hover Detail Card (Dynamic Interactive Inspector) -->
+<div class="w-full mt-space-xs p-space-sm rounded-xl bg-surface-container-low flex items-center justify-between transition-all duration-200" id="inspectorCard">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-label-md">
+<span class="material-symbols-outlined text-[18px]">quick_reference_all</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold" id="inspectorTitle">셀을 마우스로 탐색해 보세요</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="inspectorDesc">표 안의 숫자 셀에 마우스를 올리면 평가 학생의 마음거리 사유가 노출됩니다.</span>
+</div>
+</div>
+<div class="px-space-sm py-1 rounded-full font-label-sm text-label-sm font-semibold bg-tertiary-container text-on-tertiary hidden" id="inspectorBadge">3m 불편한 거리 (긴장)</div>
+</div>
+</section>
+<!-- RIGHT: Sociometric Group Insights Panel (3.5 cols) -->
+<aside class="xl:col-span-4 2xl:col-span-3 flex flex-col gap-space-md">
+<!-- Group 1: 양방향 친밀형 (Mutual Friends) -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-7 h-7 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">양방향 친밀형</h3>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold">11개 조</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          양쪽 모두 <strong>1m(가까운 거리)</strong>를 선택한 매우 단단한 상호 유대 그룹입니다.
+        </p>
+<!-- Pair Chips Mosaic -->
+<div class="flex flex-col gap-1.5 mt-space-xs max-h-[260px] overflow-y-auto pr-1">
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">1번 김도윤</span>
+<span class="material-symbols-outlined text-primary text-[14px]">favorite</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">2번 김민준</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-primary-fixed px-2 py-0.5 rounded-full">단짝형</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">15번 김하늘</span>
+<span class="material-symbols-outlined text-primary text-[14px]">favorite</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">3번 류시우</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-primary-fixed px-2 py-0.5 rounded-full">상호 1m</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">15번 김하늘</span>
+<span class="material-symbols-outlined text-primary text-[14px]">favorite</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">4번 배준서</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-primary-fixed px-2 py-0.5 rounded-full">상호 1m</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">10번 주원</span>
+<span class="material-symbols-outlined text-primary text-[14px]">favorite</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">5번 서지우</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-primary-fixed px-2 py-0.5 rounded-full">모둠형</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">2번 김민준</span>
+<span class="material-symbols-outlined text-primary text-[14px]">favorite</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">6번 선우현</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-primary-fixed px-2 py-0.5 rounded-full">상호 1m</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">12번 김서연</span>
+<span class="material-symbols-outlined text-primary text-[14px]">favorite</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">20번 주하율</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold bg-secondary-fixed px-2 py-0.5 rounded-full">핵심연대</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold">17번 오예원</span>
+<span class="material-symbols-outlined text-primary text-[14px]">favorite</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">18번 유지민</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-primary-fixed px-2 py-0.5 rounded-full">상호 1m</span>
+</div>
+</div>
+</div>
+<!-- Group 2: 상호 호감형 (4m 친해지고 싶은 신호) -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-7 h-7 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">상호 호감형 &amp; 짝궁 추천</h3>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold">1명 감지</span>
+</div>
+<div class="p-3 rounded-xl bg-secondary-fixed/40 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-secondary font-bold">14번 김아린 → 1번 김도윤</span>
+<span class="font-label-sm text-label-sm bg-secondary text-on-secondary px-2 py-0.5 rounded-full font-semibold">4m 호감</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+            "미술 시간에 도윤이 그림을 보고 같이 프로젝트를 해보고 싶어함."
+          </p>
+<div class="flex items-center gap-1 text-secondary text-label-sm font-label-sm pt-1">
+<span class="material-symbols-outlined text-[14px]">tips_and_updates</span>
+<span>추천: 다음 번 모둠 미술 활동 시 짝궁 배치 권장</span>
+</div>
+</div>
+</div>
+<!-- Group 3: 일방향 / 비대칭 관계 알림 (Asymmetry Tensions) -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-7 h-7 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">비대칭 관계 긴장 감지</h3>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-tertiary-container text-on-tertiary font-label-sm text-label-sm font-bold">주의 3건</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          한쪽은 친하다고 생각하나 상대는 <strong>3m(불편한 거리)</strong>를 표기한 경우입니다.
+        </p>
+<div class="flex flex-col gap-2 mt-space-xs">
+<!-- Item A -->
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="font-bold text-on-surface">6번 선우현 (1m) ↔ 3번 류시우 (3m)</span>
+<span class="text-tertiary font-bold bg-tertiary-fixed px-1.5 py-0.5 rounded">거리차 2m</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">
+              선우현은 친근감으로 여겼으나, 류시우는 장난 강도에 불편감을 느껴 거리감 표기.
+            </p>
+</div>
+<!-- Item B -->
+<div class="p-2.5 rounded-xl bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between text-label-sm font-label-sm">
+<span class="font-bold text-on-surface">11번 김다은 (3m) ↔ 13번 김수아 (3m)</span>
+<span class="text-tertiary font-bold bg-tertiary-fixed px-1.5 py-0.5 rounded">상호 3m 충돌</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">
+              이전 회차 대비 갈등 심화. 자리 배치를 분리하고 개별 면담 권장.
+            </p>
+</div>
+</div>
+</div>
+<!-- Group 4: 고립 위험 학생 모니터링 (Zero 1-selection student) -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-7 h-7 rounded-lg bg-surface-dim flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[18px]">person_off</span>
+</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">심리적 고립 모니터링</h3>
+</div>
+<span class="px-space-xs py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">1명 주시</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-error-container text-on-error-container font-bold text-label-sm flex items-center justify-center">8</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">8번 이우진</span>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold">1m 수신 0건 / 본인 전원 미기입</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            친구들로부터의 1m(친밀) 지목이 없으며, 본인 역시 타인 평가 작성을 일괄 보류했습니다. 교우관계 위축 및 무기력 징후가 있을 수 있으니 상담이 필요합니다.
+          </p>
+<a class="inline-flex items-center justify-center gap-1 w-full py-1.5 mt-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+<span>이우진 학생 심층 리포트 보기</span>
+</a>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<script>
+  // Micro-interaction: Interactive Hover Inspector for Matrix Table
+  document.addEventListener('DOMContentLoaded', () => {
+    const cells = document.querySelectorAll('#matrixTable td[data-score]');
+    const inspectorTitle = document.getElementById('inspectorTitle');
+    const inspectorDesc = document.getElementById('inspectorDesc');
+    const inspectorBadge = document.getElementById('inspectorBadge');
+
+    const scoreLabels = {
+      '1': { text: '1m 가까운 거리 (친밀)', colorClass: 'bg-primary-container text-on-primary-container' },
+      '2': { text: '2m 중간 거리 (평범)', colorClass: 'bg-surface-container text-on-surface' },
+      '3': { text: '3m 불편한 거리 (긴장)', colorClass: 'bg-tertiary-container text-on-tertiary' },
+      '4': { text: '4m 친해지고 싶은 친구 (호감)', colorClass: 'bg-secondary text-on-secondary' }
+    };
+
+    cells.forEach(cell => {
+      cell.addEventListener('mouseenter', () => {
+        const evalName = cell.getAttribute('data-eval');
+        const targetName = cell.getAttribute('data-target');
+        const score = cell.getAttribute('data-score');
+        const reason = cell.getAttribute('data-reason') || '별도의 세부 코멘트 없이 거리값만 부여되었습니다.';
+
+        const info = scoreLabels[score] || { text: '거리', colorClass: 'bg-surface-dim' };
+
+        inspectorTitle.textContent = `${evalName} ➔ ${targetName} 학생 평가`;
+        inspectorDesc.textContent = `"${reason}"`;
+        
+        inspectorBadge.className = `px-space-sm py-1 rounded-full font-label-sm text-label-sm font-semibold ${info.colorClass}`;
+        inspectorBadge.textContent = info.text;
+        inspectorBadge.classList.remove('hidden');
+      });
+    });
+
+    // Reset on leaving table
+    const table = document.getElementById('matrixTable');
+    table.addEventListener('mouseleave', () => {
+      inspectorTitle.textContent = '셀을 마우스로 탐색해 보세요';
+      inspectorDesc.textContent = '표 안의 숫자 셀에 마우스를 올리면 평가 학생의 마음거리 사유가 노출됩니다.';
+      inspectorBadge.classList.add('hidden');
+    });
+
+    // Filter Button toggle: highlights score 3 & 4
+    const filterBtn = document.getElementById('toggleFilterBtn');
+    let isFiltered = false;
+    filterBtn.addEventListener('click', () => {
+      isFiltered = !isFiltered;
+      if (isFiltered) {
+        filterBtn.classList.add('bg-primary', 'text-on-primary');
+        filterBtn.classList.remove('bg-surface-container', 'text-on-surface');
+        cells.forEach(cell => {
+          const score = cell.getAttribute('data-score');
+          if (score === '3' || score === '4') {
+            cell.style.transform = 'scale(1.25)';
+            cell.style.boxShadow = '0 0 8px rgba(185, 5, 56, 0.4)';
+            cell.style.zIndex = '10';
+          } else {
+            cell.style.opacity = '0.25';
+          }
+        });
+      } else {
+        filterBtn.classList.remove('bg-primary', 'text-on-primary');
+        filterBtn.classList.add('bg-surface-container', 'text-on-surface');
+        cells.forEach(cell => {
+          cell.style.transform = '';
+          cell.style.boxShadow = '';
+          cell.style.zIndex = '';
+          cell.style.opacity = '1';
+        });
+      }
+    });
+  });
+</script></main><footer class="w-full bg-surface-container-low py-space-xl mt-space-2xl"><div class="w-full px-margin flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[16px]">diamond</span></div><span class="font-label-md text-label-md text-on-surface">Classify 마음거리 검사 시스템</span><span class="text-on-surface-variant font-body-sm text-body-sm">© 2026 Educational Diagnostics Hub. All rights reserved.</span></div><div class="flex items-center gap-space-lg"><span class="font-body-sm text-body-sm text-on-surface-variant">학생 심리적 안전성 보장 &amp; 익명 데이터 암호화 완료</span></div></div></footer>
+
+</body></html>

@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"surface-container":"#e5eeff","inverse-surface":"#213145","on-primary-fixed-variant":"#004395","primary-container":"#2170e4","inverse-primary":"#adc6ff","inverse-on-surface":"#eaf1ff","background":"#f8f9ff","on-tertiary-container":"#fffbff","on-error-container":"#93000a","tertiary-fixed-dim":"#ffb2b7","on-tertiary-fixed":"#40000d","secondary":"#006c49","on-tertiary":"#ffffff","on-surface":"#0b1c30","on-secondary":"#ffffff","secondary-fixed-dim":"#4edea3","tertiary":"#b90538","on-surface-variant":"#424754","surface":"#f8f9ff","surface-bright":"#f8f9ff","outline-variant":"#c2c6d6","secondary-fixed":"#6ffbbe","primary-fixed":"#d8e2ff","surface-tint":"#005ac2","surface-container-high":"#dce9ff","on-primary-fixed":"#001a42","error-container":"#ffdad6","tertiary-container":"#dc2c4f","on-tertiary-fixed-variant":"#92002a","surface-container-lowest":"#ffffff","surface-container-highest":"#d3e4fe","on-primary":"#ffffff","surface-variant":"#d3e4fe","tertiary-fixed":"#ffdadb","on-secondary-container":"#00714d","error":"#ba1a1a","on-secondary-fixed-variant":"#005236","surface-container-low":"#eff4ff","outline":"#727785","on-primary-container":"#fefcff","surface-dim":"#cbdbf5","primary":"#0058be","on-error":"#ffffff","primary-fixed-dim":"#adc6ff","secondary-container":"#6cf8bb","on-secondary-fixed":"#002113","on-background":"#0b1c30"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"2rem","gutter-mobile":"0.75rem","gutter":"1.25rem","space-xl":"2rem","space-2xl":"3rem","space-sm":"0.5rem","space-md":"1rem","space-lg":"1.5rem","space-xs":"0.25rem","margin-mobile":"1rem"},"fontFamily":{"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"]},"fontSize":{"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg":["24px",{"lineHeight":"32px","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-xl-mobile":["24px",{"lineHeight":"32px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"500"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"600"}],"headline-xl":["32px",{"lineHeight":"40px","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"26px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 w-full px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-[0_2px_8px_-2px_rgba(0,88,190,0.4)]"><span class="material-symbols-outlined text-[22px]">diamond</span></div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-primary tracking-tight">Classify</span><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant">마음거리 검사</span></div><span class="font-body-sm text-body-sm text-on-surface-variant">햇살초등학교 5학년 1반</span></div></div><nav class="hidden xl:flex items-center gap-space-xs bg-surface-container-low p-1.5 rounded-xl" data-active-classes="bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-xl shadow-sm"><a class="px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="student-survey" href="#">학생 검사하기</a><a class="px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="class-summary" href="#">학급 전체 종합 분석</a><a class="px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="relationship-matrix" href="#">관계 매트릭스 &amp; 유형</a><a class="px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="trend-analytics" href="#">누적 추이 분석</a><a aria-current="page" class="px-space-md py-space-sm transition-colors bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-xl shadow-sm" data-path="individual-feedback" href="#">학생 개별 심층 피드백</a></nav></div><div class="flex items-center gap-space-md"><div class="relative flex items-center bg-surface-container-low rounded-xl px-space-md py-space-xs"><span class="material-symbols-outlined text-primary text-[18px] mr-space-xs">calendar_today</span><select class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer pr-space-xs"><option selected="" value="2026-2">2026년 2회차 검사</option><option value="2026-1">2026년 1회차 검사</option><option value="2025-4">2025년 4회차 검사</option></select></div><div class="h-6 w-[1px] bg-outline-variant/40 hidden sm:block"></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="text-right hidden md:block"><p class="font-label-lg text-label-lg text-on-surface leading-tight">김선생님</p><p class="font-label-sm text-label-sm text-on-surface-variant">담임 교사 (관리자)</p></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Content Area Wrapper -->
+<div class="w-full px-margin py-space-xl flex flex-col gap-space-xl">
+<!-- Top Bar: Context, Filter & Quick Nav -->
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-primary font-label-md text-label-md tracking-wider uppercase">
+<span class="material-symbols-outlined text-[18px]">psychology_alt</span>
+<span>Qualitative Sociometric Insights</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">학생 개별 심층 피드백 및 감정 사유 리포트</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">친구들이 솔직하게 적은 마음의 거리감과 익명 사유를 기반으로 관계의 원인을 진단하고 맞춤 생활지도를 계획합니다.</p>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-xl shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">verified_user</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">응답자 암호화 완료 (번호·성씨 비식별 가명 처리)</span>
+</div>
+<button class="flex items-center gap-space-xs bg-surface-container-highest hover:bg-surface-container text-primary font-label-md text-label-md px-space-md py-space-sm rounded-xl transition-all shadow-sm" id="btnExportPDF">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span>상담 보고서 인쇄</span>
+</button>
+</div>
+</div>
+<!-- 1. Student Selection Horizontal Carousel & Quick Metric Banner -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface">대상 학생 선택 (전체 21명)</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary/10 text-primary">클릭하여 전환</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors shadow-sm" id="scrollLeftBtn">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors shadow-sm" id="scrollRightBtn">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Horizontal Scroll Track -->
+<div class="flex items-center gap-space-sm overflow-x-auto pb-2 scroll-smooth" id="studentTrack">
+<!-- Student 1 -->
+<button class="student-pill shrink-0 flex items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-sm cursor-pointer" data-student-id="kim_doyun" onclick="selectStudent('kim_doyun')">
+<div class="w-8 h-8 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-label-md text-label-md font-bold">1</div>
+<div class="text-left">
+<div class="font-label-md text-label-md text-on-surface">김도윤</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">긍정 8 · 불편 0</div>
+</div>
+</button>
+<!-- Student 2 -->
+<button class="student-pill shrink-0 flex items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-sm cursor-pointer" data-student-id="kim_seoyun" onclick="selectStudent('kim_seoyun')">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/15 text-tertiary-container flex items-center justify-center font-label-md text-label-md font-bold">2</div>
+<div class="text-left">
+<div class="font-label-md text-label-md text-on-surface">김서윤</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">긍정 9 · 불편 1</div>
+</div>
+</button>
+<!-- Student 4 -->
+<button class="student-pill shrink-0 flex items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-sm cursor-pointer" data-student-id="bae_minseo" onclick="selectStudent('bae_minseo')">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/15 text-tertiary-container flex items-center justify-center font-label-md text-label-md font-bold">4</div>
+<div class="text-left">
+<div class="font-label-md text-label-md text-on-surface">배민서</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">긍정 11 · 불편 0</div>
+</div>
+</button>
+<!-- Student 9 (Active Default: 장지형) -->
+<button class="student-pill active-pill shrink-0 flex items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-primary text-on-primary shadow-md cursor-pointer" data-student-id="jang_jihyung" onclick="selectStudent('jang_jihyung')">
+<div class="w-8 h-8 rounded-full bg-on-primary/20 text-on-primary flex items-center justify-center font-label-md text-label-md font-bold">9</div>
+<div class="text-left">
+<div class="font-label-md text-label-md font-semibold text-on-primary">장지형</div>
+<div class="font-label-sm text-label-sm text-on-primary/80">긍정 10 · 주의 1</div>
+</div>
+<span class="material-symbols-outlined text-[16px] text-on-primary ml-1">check_circle</span>
+</button>
+<!-- Student 15 -->
+<button class="student-pill shrink-0 flex items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-sm cursor-pointer" data-student-id="kim_taewoo" onclick="selectStudent('kim_taewoo')">
+<div class="w-8 h-8 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-label-md text-label-md font-bold">15</div>
+<div class="text-left">
+<div class="font-label-md text-label-md text-on-surface">김태우</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">긍정 6 · 불편 2</div>
+</div>
+</button>
+<!-- Student 16 -->
+<button class="student-pill shrink-0 flex items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-sm cursor-pointer" data-student-id="kim_hayeon" onclick="selectStudent('kim_hayeon')">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/15 text-tertiary-container flex items-center justify-center font-label-md text-label-md font-bold">16</div>
+<div class="text-left">
+<div class="font-label-md text-label-md text-on-surface">김하연</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">긍정 8 · 불편 1</div>
+</div>
+</button>
+<!-- Student 20 -->
+<button class="student-pill shrink-0 flex items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-sm cursor-pointer" data-student-id="ju_eunwoo" onclick="selectStudent('ju_eunwoo')">
+<div class="w-8 h-8 rounded-full bg-secondary/15 text-secondary flex items-center justify-center font-label-md text-label-md font-bold">20</div>
+<div class="text-left">
+<div class="font-label-md text-label-md text-on-surface">주은우</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">긍정 7 · 불편 2</div>
+</div>
+</button>
+<!-- Student 21 (홍준기 - 케어 대상) -->
+<button class="student-pill shrink-0 flex items-center gap-space-sm px-space-md py-space-sm rounded-xl bg-surface-container-lowest hover:bg-surface-container-high transition-all shadow-sm cursor-pointer" data-student-id="hong_joonki" onclick="selectStudent('hong_joonki')">
+<div class="w-8 h-8 rounded-full bg-error-container text-error flex items-center justify-center font-label-md text-label-md font-bold">21</div>
+<div class="text-left">
+<div class="font-label-md text-label-md text-on-surface flex items-center gap-1">
+              홍준기
+              <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+</div>
+<div class="font-label-sm text-label-sm text-error font-medium">긍정 1 · 불편 6</div>
+</div>
+</button>
+</div>
+</div>
+<!-- Active Student Hero Profile & Relationship Health Matrix KPI -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col xl:flex-row items-start xl:items-center justify-between gap-space-lg" id="studentHeaderCard">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center shadow-sm relative" id="studentAvatarWrapper">
+<span class="font-headline-lg text-headline-lg font-bold" id="studentAvatarInitial">장</span>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[10px]">
+<span class="material-symbols-outlined text-[12px]">favorite</span>
+</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold" id="studentNameDisplay">장지형 학생</h2>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium" id="studentIdBadge">출석번호 9번 · 남학생</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-semibold" id="studentRoleBadge">전교 부회장</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="studentOneLiner">교우 간 배려와 주도성이 우수하며 전반적인 학급 신뢰도가 최상위권입니다. 체육 시간에 순간적인 짜증 표출 주의 필요.</p>
+</div>
+</div>
+<!-- Quick Metrics Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm w-full xl:w-auto">
+<div class="bg-surface-container-low px-space-md py-space-sm rounded-xl flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> 긍정 평가 합계
+          </span>
+<span class="font-headline-md text-headline-md text-secondary font-bold mt-1" id="statPositiveCount">10<span class="font-body-sm text-body-sm text-on-surface-variant font-normal">건</span></span>
+</div>
+<div class="bg-surface-container-low px-space-md py-space-sm rounded-xl flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> 불편/거리감 사유
+          </span>
+<span class="font-headline-md text-headline-md text-tertiary font-bold mt-1" id="statNegativeCount">1<span class="font-body-sm text-body-sm text-on-surface-variant font-normal">건</span></span>
+</div>
+<div class="bg-surface-container-low px-space-md py-space-sm rounded-xl flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 상호 친밀 친구
+          </span>
+<span class="font-headline-md text-headline-md text-primary font-bold mt-1" id="statMutualCount">4<span class="font-body-sm text-body-sm text-on-surface-variant font-normal">명</span></span>
+</div>
+<div class="bg-surface-container-low px-space-md py-space-sm rounded-xl flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">diversity_3</span> 친밀 선호 지수
+          </span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold mt-1" id="statClosenessIndex">94<span class="font-body-sm text-body-sm text-on-surface-variant font-normal">%</span></span>
+</div>
+</div>
+</div>
+<!-- 2. Dual Column Qualitative Comparison View (Inspired by original feedback dialogs) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
+<!-- LEFT COLUMN: POSITIVE VOICES -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<!-- Section Header -->
+<div class="flex items-center justify-between pb-space-sm bg-surface-container-low/40 p-space-sm rounded-xl">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed text-tertiary flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold flex items-center gap-1.5">
+<span id="positiveHeaderName">장지형</span> 학생을 긍정적으로 평가한 친구 목록
+              </h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">친구들이 마음을 열고 가깝게 느끼는 구체적 이유입니다.</p>
+</div>
+</div>
+<span class="font-label-md text-label-md px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold" id="positiveBadgeCount">10명 응답</span>
+</div>
+<!-- Subsection 1: 가까운 친구 (1m) -->
+<div class="flex flex-col gap-space-xs mt-1">
+<div class="flex items-center gap-space-xs text-tertiary font-label-md text-label-md font-semibold px-1">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span>가까운 친구 (1m 거리감)</span>
+</div>
+<div class="flex flex-col gap-space-xs" id="closeFriendsList">
+<!-- Item 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors flex items-start gap-space-md">
+<div class="flex items-center gap-1.5 shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]" style="font-variation-settings: 'FILL' 0;">favorite_border</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">서**(5번)</span>
+</div>
+<div class="flex flex-col">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">4학년 때도 이사하고 지냈고 먼저 다가와줘서 고마웠고, 자기의 잘못을 빨리 인정해줘서 고마웠다. 그리고 친구들을 잘 챙겨준다.</p>
+<div class="flex items-center gap-space-xs mt-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest">배려심</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest">선제적 소통</span>
+<span class="text-outline-variant font-normal">| 체육 시간 태도 약간 언급</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-space-md rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors flex items-start gap-space-md">
+<div class="flex items-center gap-1.5 shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]" style="font-variation-settings: 'FILL' 0;">favorite_border</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">선**(6번)</span>
+</div>
+<div class="flex flex-col">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">제가 그림 그리는 것을 보고 와서 칭찬해주고 이야기를 잘 들어주기 때문입니다.</p>
+<div class="flex items-center gap-space-xs mt-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest">칭찬/공감</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest">경청 태도</span>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-space-md rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors flex items-start gap-space-md">
+<div class="flex items-center gap-1.5 shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]" style="font-variation-settings: 'FILL' 0;">favorite_border</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">김**(1번)</span>
+</div>
+<div class="flex flex-col">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">4학년이랑 1학년 때도 같은 반이라 친했어서 편하고 마음이 맞아요.</p>
+<div class="flex items-center gap-space-xs mt-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest">유대감 축적</span>
+</div>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="p-space-md rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors flex items-start gap-space-md">
+<div class="flex items-center gap-1.5 shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]" style="font-variation-settings: 'FILL' 0;">favorite_border</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">김**(2번)</span>
+</div>
+<div class="flex flex-col">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">내 입장을 잘 이해해주고 착하기 때문에 같이 모둠 활동할 때 든든합니다.</p>
+<div class="flex items-center gap-space-xs mt-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest">협업 신뢰도</span>
+</div>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="p-space-md rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors flex items-start gap-space-md">
+<div class="flex items-center gap-1.5 shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]" style="font-variation-settings: 'FILL' 0;">favorite_border</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">주**(10번)</span>
+</div>
+<div class="flex flex-col">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">모둠 과제할 때 리더십 있게 잘 이끌어줌.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Subsection 2: 친해지고 싶은 친구 (호감·다가가고 싶은 마음) -->
+<div class="flex flex-col gap-space-xs mt-3">
+<div class="flex items-center gap-space-xs text-primary font-label-md text-label-md font-semibold px-1">
+<span class="material-symbols-outlined text-[16px]">how_to_reg</span>
+<span>친해지고 싶다고 한 친구 (호감 표현)</span>
+</div>
+<div class="flex flex-col gap-space-xs" id="wantToBeFriendsList">
+<!-- Item 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors flex items-start gap-space-md">
+<div class="flex items-center gap-1.5 shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-primary text-[16px]">add_circle</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">주**(20번)</span>
+</div>
+<div class="flex flex-col">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">그냥 친해지고 싶어서, 운동도 잘하고 다정해서 이야기해보고 싶어요.</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-space-md rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors flex items-start gap-space-md">
+<div class="flex items-center gap-1.5 shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-primary text-[16px]">add_circle</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">배**(4번)</span>
+</div>
+<div class="flex flex-col">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">키 큼, 줄넘기 잘함, 전교 부회장이라 멋있음!</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-space-md rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors flex items-start gap-space-md">
+<div class="flex items-center gap-1.5 shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-primary text-[16px]">add_circle</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">홍**(21번)</span>
+</div>
+<div class="flex flex-col">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">재미있고 같이 놀면 좋을 것 같음.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: DISTANCE & CAUTION VOICES (부정적/불편함 호소 사유) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<!-- Section Header -->
+<div class="flex items-center justify-between pb-space-sm bg-error-container/20 p-space-sm rounded-xl">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-error-container text-error flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[20px]">notification_important</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold flex items-center gap-1.5">
+<span id="negativeHeaderName">장지형</span> 학생에게 거리감을 느끼거나 불편을 호소한 사유
+              </h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">친구들이 조심스러워하거나 상처받은 맥락을 파악합니다.</p>
+</div>
+</div>
+<span class="font-label-md text-label-md px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-bold" id="negativeBadgeCount">1명 응답</span>
+</div>
+<!-- Distance Feedback Items -->
+<div class="flex flex-col gap-space-sm" id="negativeFriendsList">
+<!-- Item 1 for Jang Jihyung -->
+<div class="p-space-md rounded-xl bg-error-container/10 hover:bg-error-container/20 transition-colors flex items-start gap-space-md">
+<div class="flex items-center gap-1.5 shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-error text-[18px]">cancel</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">익명(3번)</span>
+</div>
+<div class="flex flex-col">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">체육 시간에 승부욕 때문에 팀원들에게 짜증을 낼 때가 있어서 조금 무섭고 다가가기 어려울 때가 있습니다. (줄 똑바로 서지 않을 때 화냄)</p>
+<div class="flex items-center gap-space-xs mt-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="px-2 py-0.5 rounded bg-error-container/40 text-on-error-container font-medium">활동 시 감정 조절</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">체육 시간 관찰 요망</span>
+</div>
+</div>
+</div>
+<!-- Guidance Box for Educator -->
+<div class="mt-space-md p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">lightbulb</span>
+<span>담임교사 지도 포인트 분석</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed" id="teacherGuidanceNote">
+              장지형 학생은 대다수의 학생들에게 신망이 높고 친밀도가 매우 우수합니다. 다만 학급 임원으로서 단체 활동 시 책임감이 과열되어 친구들에게 엄격한 잣대를 요구하는 경향이 관찰됩니다. 체육 시간 승패보다 협력의 가치를 상기시키는 온화한 피드백이 효과적입니다.
+            </p>
+</div>
+<!-- Quantitative Emotion Distance Scale Bar -->
+<div class="mt-space-sm p-space-md rounded-xl bg-surface-container-lowest shadow-xs flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">학급 내 관계 긴장도 (불편 비율)</span>
+<span class="font-label-md text-label-md font-bold text-secondary" id="tensionMetricVal">안정 (4.8%)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+<div class="h-full rounded-full bg-secondary transition-all duration-500" id="tensionBar" style="width: 5%;"></div>
+</div>
+<div class="flex justify-between text-[11px] text-on-surface-variant">
+<span>0% (매우 안정)</span>
+<span>25% (주의)</span>
+<span>50%+ (심각)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Teacher's Guidance & Counseling Plan Workspace -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[22px]">edit_note</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">담임 교사용 생활지도 상담 노트 작성 패널</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">외부로 노출되지 않는 교사 전용 암호화 보안 메모입니다.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary">lock</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">교사 보안 1급 암호화 저장</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Main Note Text Area (2 cols) -->
+<div class="lg:col-span-2 flex flex-col gap-space-sm">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between">
+<span>개별 관찰 기록 및 상담 메모</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm" id="charCounter">84 / 1,000자</span>
+</label>
+<textarea class="w-full p-space-md rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/40 resize-none transition-all placeholder:text-on-surface-variant/60" id="counselingNotesInput" placeholder="학생과의 1:1 상담 내용, 교실 자리 배치 시 고려사항, 갈등 중재 계획을 작성하세요..." rows="5">장지형 학생과 체육 시간 모둠 활동 관련하여 온화한 말투 지도 완료. 부회장 역할을 칭찬하되 팀원들의 부족한 점을 포용할 수 있도록 격려함.</textarea>
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-space-sm">
+<button class="font-label-sm text-label-sm px- space-xs py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors" onclick="insertTemplate('[자리배치 배려] ')">+ 자리배치 팁</button>
+<button class="font-label-sm text-label-sm px-2 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors" onclick="insertTemplate('[학생 1:1 면담] ')">+ 면담 기록</button>
+<button class="font-label-sm text-label-sm px-2 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors" onclick="insertTemplate('[학부모 공유] ')">+ 학부모 소통</button>
+</div>
+<button class="flex items-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-space-lg py-space-sm rounded-xl transition-all shadow-sm" id="saveNoteBtn" onclick="saveCounselingNote()">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>상담 노트 저장하기</span>
+</button>
+</div>
+</div>
+<!-- Follow-up Flags & Action Plan Checklist (1 col) -->
+<div class="bg-surface-container-low/50 rounded-xl p-space-md flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface font-semibold">생활지도 연계 액션 플래그</span>
+<div class="flex flex-col gap-space-xs">
+<label class="flex items-center gap-space-sm cursor-pointer p-1.5 rounded-lg hover:bg-surface-container transition-colors">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer" id="flagStudent1on1" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">학생 1:1 라포 형성 상담 완료</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">지난 면담: 2026.04.12</span>
+</div>
+</label>
+<label class="flex items-center gap-space-sm cursor-pointer p-1.5 rounded-lg hover:bg-surface-container transition-colors">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer" id="flagParentCall" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">학부모 유선 및 대면 상담 필요</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">가정과의 감정 연계 파악</span>
+</div>
+</label>
+<label class="flex items-center gap-space-sm cursor-pointer p-1.5 rounded-lg hover:bg-surface-container transition-colors">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer" id="flagPeerBuddy" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">또래 짝꿍(버디) 협력 그룹 지정</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">서**(5번), 김**(1번)과 긍정 모둠 편성</span>
+</div>
+</label>
+<label class="flex items-center gap-space-sm cursor-pointer p-1.5 rounded-lg hover:bg-surface-container transition-colors">
+<input class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer" id="flagWeeCenter" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Wee 클래스 심리 상담 의뢰</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">심화 정서 진단 대상 여부</span>
+</div>
+</label>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span>최종 업데이트</span>
+<span id="lastSavedTimestamp">2026-04-18 14:20</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 4. Interactive Student Switch Dialog Modal (Preview Demo triggered for Hong Joonki comparison) -->
+<div class="fixed bottom-8 right-8 z-50 bg-inverse-surface text-inverse-on-surface px-space-lg py-space-sm rounded-xl shadow-xl flex items-center gap-space-sm opacity-0 pointer-events-none transition-all duration-300" id="toastNotification">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">check_circle</span>
+<span class="font-label-md text-label-md" id="toastMessage">상담 노트가 암호화되어 안전하게 저장되었습니다.</span>
+</div>
+</div>
+</div>
+<script>
+  // Qualitative Mock Database for Classroom Students
+  const studentData = {
+    jang_jihyung: {
+      number: 9,
+      name: "장지형",
+      gender: "남학생",
+      initial: "장",
+      role: "전교 부회장",
+      isAlert: false,
+      summary: "교우 간 배려와 주도성이 우수하며 전반적인 학급 신뢰도가 최상위권입니다. 체육 시간에 순간적인 짜증 표출 주의 필요.",
+      positiveCount: 10,
+      negativeCount: 1,
+      mutualCount: 4,
+      closenessRate: "94%",
+      tensionRateText: "안정 (4.8%)",
+      tensionPercent: 5,
+      tensionColor: "bg-secondary",
+      teacherGuidance: "장지형 학생은 대다수의 학생들에게 신망이 높고 친밀도가 매우 우수합니다. 다만 학급 임원으로서 단체 활동 시 책임감이 과열되어 친구들에게 엄격한 잣대를 요구하는 경향이 관찰됩니다. 체육 시간 승패보다 협력의 가치를 상기시키는 온화한 피드백이 효과적입니다.",
+      savedNote: "장지형 학생과 체육 시간 모둠 활동 관련하여 온화한 말투 지도 완료. 부회장 역할을 칭찬하되 팀원들의 부족한 점을 포용할 수 있도록 격려함.",
+      flags: { student: true, parent: false, buddy: true, wee: false },
+      closeList: [
+        { name: "서**(5번)", reason: "4학년 때도 이사하고 지냈고 먼저 다가와줘서 고마웠고, 자기의 잘못을 빨리 인정해줘서 고마웠다. 그리고 친구들을 잘 챙겨준다.", tags: ["배려심", "선제적 소통"] },
+        { name: "선**(6번)", reason: "제가 그림 그리는 것을 보고 와서 칭찬해주고 이야기를 잘 들어주기 때문입니다.", tags: ["칭찬/공감", "경청 태도"] },
+        { name: "김**(1번)", reason: "4학년이랑 1학년 때도 같은 반이라 친했어서 편하고 마음이 맞아요.", tags: ["유대감 축적"] },
+        { name: "김**(2번)", reason: "내 입장을 잘 이해해주고 착하기 때문에 같이 모둠 활동할 때 든든합니다.", tags: ["협업 신뢰도"] },
+        { name: "주**(10번)", reason: "모둠 과제할 때 리더십 있게 잘 이끌어줌.", tags: [] }
+      ],
+      wantList: [
+        { name: "주**(20번)", reason: "그냥 친해지고 싶어서, 운동도 잘하고 다정해서 이야기해보고 싶어요." },
+        { name: "배**(4번)", reason: "키 큼, 줄넘기 잘함, 전교 부회장이라 멋있음!" },
+        { name: "홍**(21번)", reason: "재미있고 같이 놀면 좋을 것 같음." }
+      ],
+      negativeList: [
+        {
+          name: "익명(3번)",
+          reason: "체육 시간에 승부욕 때문에 팀원들에게 짜증을 낼 때가 있어서 조금 무섭고 다가가기 어려울 때가 있습니다. (줄 똑바로 서지 않을 때 화냄)",
+          tags: ["활동 시 감정 조절", "체육 시간 관찰 요망"]
+        }
+      ]
+    },
+    hong_joonki: {
+      number: 21,
+      name: "홍준기",
+      gender: "남학생",
+      initial: "홍",
+      role: "생활지도 집중 관찰 대상",
+      isAlert: true,
+      summary: "수업 시간 집중력 저하 및 장난으로 친구들의 수업 방해 호소가 누적됨. 부정 피드백 6건 발생으로 학급 긴장도 주의 단계.",
+      positiveCount: 1,
+      negativeCount: 6,
+      mutualCount: 0,
+      closenessRate: "14%",
+      tensionRateText: "심층 주의 (38%)",
+      tensionPercent: 38,
+      tensionColor: "bg-tertiary",
+      teacherGuidance: "홍준기 학생은 관심을 끌기 위한 과도한 행동(소리 지르기, 수업 중 지속적인 장난)이 또래 관계의 장벽으로 작용하고 있습니다. 친구들이 직접적인 스트레스를 호소하고 있으므로 차분한 환경 조성과 긍정적 보상 체계, 학부모와의 가정 연계 상담이 시급합니다.",
+      savedNote: "홍준기 학생과 점심시간 개별 면담 실시. 친구들이 수업 방해로 불편해하고 있다는 정성 피드백을 부드럽게 공유함. 이번 주 학부모 상담 일정 조율 예정.",
+      flags: { student: true, parent: true, buddy: false, wee: true },
+      closeList: [
+        { name: "배**(4번)", reason: "운동장 축구할 때 패스를 잘 줘서 재미있음.", tags: ["신체 활동"] }
+      ],
+      wantList: [],
+      negativeList: [
+        { name: "장**(9번)", reason: "수업 시간에 장난을 너무 많이 쳐서 집중이 안 돼요.", tags: ["학습권 방해"] },
+        { name: "류**(3번)", reason: "자꾸 소리를 지르고 수업 시간에 방해가 되는 것 같다.", tags: ["과격한 행동"] },
+        { name: "선**(6번)", reason: "저에게 계속 퍼리라고 놀리고, 하지 말라는 행동을 멈추지 않고 소리를 지르기 때문입니다.", tags: ["놀림/언어적 괴롭힘"] },
+        { name: "김**(12번)", reason: "옆에서 툭툭 건드려서 불편해요.", tags: ["신체적 경계 침범"] },
+        { name: "김**(11번)", reason: "모둠 활동할 때 맡은 역할을 안 하고 딴짓을 해요.", tags: ["과제 불이행"] },
+        { name: "배**(4번)", reason: "장난을 많이 치고 시끄러워서 가끔 힘들어요.", tags: ["충동성"] }
+      ]
+    },
+    bae_minseo: {
+      number: 4,
+      name: "배민서",
+      gender: "여학생",
+      initial: "배",
+      role: "학급 평화 지킴이",
+      isAlert: false,
+      summary: "모든 학생들에게 온화하고 다정하게 대하며 정서적 지지 역할을 훌륭히 수행 중. 학급 내 호감도 최상위권.",
+      positiveCount: 11,
+      negativeCount: 0,
+      mutualCount: 5,
+      closenessRate: "98%",
+      tensionRateText: "매우 안정 (0%)",
+      tensionPercent: 0,
+      tensionColor: "bg-secondary",
+      teacherGuidance: "배민서 학생은 갈등 상황에서 중재자 역할을 자주 합니다. 심리적으로 소외된 친구들에게 먼저 다가서는 장점이 돋보입니다.",
+      savedNote: "민서 학생의 다정한 언어 습관을 학급 전체에 칭찬 모델로 공유함.",
+      flags: { student: false, parent: false, buddy: true, wee: false },
+      closeList: [
+        { name: "선**(6번)", reason: "그림을 잘 그리고 볼이 말랑해서 귀여움, 항상 친절함.", tags: ["호감", "친절"] },
+        { name: "김**(16번)", reason: "그림을 같이 그리고 취미가 똑같아서 좋아요.", tags: ["취미 공유"] },
+        { name: "김**(15번)", reason: "말을 항상 예쁘게 해주고 뭔가 친근함.", tags: ["대화 태도"] },
+        { name: "이**(8번)", reason: "간식을 나눠주고 착함.", tags: ["나눔"] },
+        { name: "오**(17번)", reason: "내가 그린 만화를 재미있게 봐주고 칭찬해 줌.", tags: ["공감"] }
+      ],
+      wantList: [
+        { name: "김**(2번)", reason: "춤 잘 추고 예쁨, 친해지고 싶음." },
+        { name: "김**(1번)", reason: "다정해서 같이 짝꿍 해보고 싶음." },
+        { name: "주**(10번)", reason: "공부도 열심히 하고 친절함." }
+      ],
+      negativeList: []
+    }
+  };
+
+  // Switch Active Student Flow
+  function selectStudent(studentKey) {
+    const student = studentData[studentKey] || studentData.jang_jihyung;
+
+    // Update Pills Active Styling
+    document.querySelectorAll('.student-pill').forEach(pill => {
+      pill.classList.remove('bg-primary', 'text-on-primary', 'shadow-md', 'active-pill');
+      pill.classList.add('bg-surface-container-lowest', 'text-on-surface');
+      const innerCheck = pill.querySelector('.material-symbols-outlined.ml-1');
+      if (innerCheck) innerCheck.remove();
+    });
+
+    const activePill = document.querySelector(`[data-student-id="${studentKey}"]`);
+    if (activePill) {
+      activePill.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+      activePill.classList.add('bg-primary', 'text-on-primary', 'shadow-md', 'active-pill');
+      const checkIcon = document.createElement('span');
+      checkIcon.className = 'material-symbols-outlined text-[16px] text-on-primary ml-1';
+      checkIcon.innerText = 'check_circle';
+      activePill.appendChild(checkIcon);
+    }
+
+    // Update Header Card
+    document.getElementById('studentAvatarInitial').innerText = student.initial;
+    document.getElementById('studentNameDisplay').innerText = `${student.name} 학생`;
+    document.getElementById('studentIdBadge').innerText = `출석번호 ${student.number}번 · ${student.gender}`;
+    document.getElementById('studentRoleBadge').innerText = student.role;
+    document.getElementById('studentRoleBadge').className = student.isAlert 
+      ? "font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-semibold"
+      : "font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-semibold";
+
+    document.getElementById('studentOneLiner').innerText = student.summary;
+    document.getElementById('statPositiveCount').innerHTML = `${student.positiveCount}<span class="font-body-sm text-body-sm text-on-surface-variant font-normal">건</span>`;
+    document.getElementById('statNegativeCount').innerHTML = `${student.negativeCount}<span class="font-body-sm text-body-sm text-on-surface-variant font-normal">건</span>`;
+    document.getElementById('statMutualCount').innerHTML = `${student.mutualCount}<span class="font-body-sm text-body-sm text-on-surface-variant font-normal">명</span>`;
+    document.getElementById('statClosenessIndex').innerHTML = `${student.closenessRate}`;
+
+    // Update Names in Section Headers
+    document.getElementById('positiveHeaderName').innerText = student.name;
+    document.getElementById('negativeHeaderName').innerText = student.name;
+    document.getElementById('positiveBadgeCount').innerText = `${student.positiveCount}명 응답`;
+    document.getElementById('negativeBadgeCount').innerText = `${student.negativeCount}명 응답`;
+
+    // Render Close Friends
+    const closeContainer = document.getElementById('closeFriendsList');
+    if (student.closeList.length === 0) {
+      closeContainer.innerHTML = `<div class="p-space-md text-on-surface-variant text-center font-body-sm">가까운 친구로 응답한 학생이 없습니다.</div>`;
+    } else {
+      closeContainer.innerHTML = student.closeList.map(item => `
+        <div class="p-space-md rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors flex items-start gap-space-md">
+          <div class="flex items-center gap-1.5 shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-tertiary text-[16px]" style="font-variation-settings: 'FILL' 0;">favorite_border</span>
+            <span class="font-label-md text-label-md font-bold text-on-surface">${item.name}</span>
+          </div>
+          <div class="flex flex-col">
+            <p class="font-body-md text-body-md text-on-surface leading-relaxed">${item.reason}</p>
+            ${item.tags && item.tags.length > 0 ? `
+              <div class="flex items-center gap-space-xs mt-1 text-on-surface-variant font-label-sm text-label-sm">
+                ${item.tags.map(t => `<span class="px-2 py-0.5 rounded bg-surface-container-highest">${t}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Want to be Friends
+    const wantContainer = document.getElementById('wantToBeFriendsList');
+    if (student.wantList.length === 0) {
+      wantContainer.innerHTML = `<div class="p-space-md text-on-surface-variant text-center font-body-sm">친해지고 싶다고 응답한 학생이 없습니다.</div>`;
+    } else {
+      wantContainer.innerHTML = student.wantList.map(item => `
+        <div class="p-space-md rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors flex items-start gap-space-md">
+          <div class="flex items-center gap-1.5 shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-primary text-[16px]">add_circle</span>
+            <span class="font-label-md text-label-md font-bold text-on-surface">${item.name}</span>
+          </div>
+          <div class="flex flex-col">
+            <p class="font-body-md text-body-md text-on-surface leading-relaxed">${item.reason}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Negative / Distance Voices
+    const negContainer = document.getElementById('negativeFriendsList');
+    let negItemsHTML = '';
+    if (student.negativeList.length === 0) {
+      negItemsHTML = `<div class="p-space-md text-secondary text-center font-body-sm bg-surface-container-low rounded-xl">불편함을 표현하거나 거리감을 둔 친구가 없습니다. (학급 친밀도 매우 우수)</div>`;
+    } else {
+      negItemsHTML = student.negativeList.map(item => `
+        <div class="p-space-md rounded-xl bg-error-container/10 hover:bg-error-container/20 transition-colors flex items-start gap-space-md">
+          <div class="flex items-center gap-1.5 shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-error text-[18px]">cancel</span>
+            <span class="font-label-md text-label-md font-bold text-on-surface">${item.name}</span>
+          </div>
+          <div class="flex flex-col">
+            <p class="font-body-md text-body-md text-on-surface leading-relaxed">${item.reason}</p>
+            ${item.tags && item.tags.length > 0 ? `
+              <div class="flex items-center gap-space-xs mt-2 text-on-surface-variant font-label-sm text-label-sm">
+                ${item.tags.map(t => `<span class="px-2 py-0.5 rounded bg-error-container/40 text-on-error-container font-medium">${t}</span>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Append Educator Guidance and Tension Scale to Right Column
+    negContainer.innerHTML = `
+      ${negItemsHTML}
+      <div class="mt-space-md p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+        <div class="flex items-center gap-space-xs text-primary font-label-md text-label-md">
+          <span class="material-symbols-outlined text-[18px]">lightbulb</span>
+          <span>담임교사 지도 포인트 분석</span>
+        </div>
+        <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          ${student.teacherGuidance}
+        </p>
+      </div>
+      <div class="mt-space-sm p-space-md rounded-xl bg-surface-container-lowest shadow-xs flex flex-col gap-space-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label-sm text-label-sm text-on-surface-variant">학급 내 관계 긴장도 (불편 비율)</span>
+          <span class="font-label-md text-label-md font-bold ${student.isAlert ? 'text-tertiary' : 'text-secondary'}">${student.tensionRateText}</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+          <div class="h-full rounded-full ${student.tensionColor} transition-all duration-500" style="width: ${student.tensionPercent}%;"></div>
+        </div>
+        <div class="flex justify-between text-[11px] text-on-surface-variant">
+          <span>0% (매우 안정)</span>
+          <span>25% (주의)</span>
+          <span>50%+ (심각)</span>
+        </div>
+      </div>
+    `;
+
+    // Update Counseling Workspace
+    const noteArea = document.getElementById('counselingNotesInput');
+    noteArea.value = student.savedNote;
+    document.getElementById('charCounter').innerText = `${student.savedNote.length} / 1,000자`;
+
+    document.getElementById('flagStudent1on1').checked = student.flags.student;
+    document.getElementById('flagParentCall').checked = student.flags.parent;
+    document.getElementById('flagPeerBuddy').checked = student.flags.buddy;
+    document.getElementById('flagWeeCenter').checked = student.flags.wee;
+  }
+
+  // Quick Template Inserter
+  function insertTemplate(prefix) {
+    const textarea = document.getElementById('counselingNotesInput');
+    textarea.value = (textarea.value ? textarea.value + "\n" : "") + prefix;
+    textarea.focus();
+    updateCharCount();
+  }
+
+  // Char Counter Update
+  function updateCharCount() {
+    const text = document.getElementById('counselingNotesInput').value;
+    document.getElementById('charCounter').innerText = `${text.length} / 1,000자`;
+  }
+
+  document.getElementById('counselingNotesInput').addEventListener('input', updateCharCount);
+
+  // Save Note Interaction & Toast
+  function saveCounselingNote() {
+    const toast = document.getElementById('toastNotification');
+    const note = document.getElementById('counselingNotesInput').value;
+    const now = new Date();
+    const formatted = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    document.getElementById('lastSavedTimestamp').innerText = formatted;
+
+    // Toast Animation
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    toast.classList.add('opacity-100');
+
+    setTimeout(() => {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0', 'pointer-events-none');
+    }, 2800);
+  }
+
+  // Carousel Buttons
+  document.getElementById('scrollLeftBtn').addEventListener('click', () => {
+    document.getElementById('studentTrack').scrollBy({ left: -260, behavior: 'smooth' });
+  });
+  document.getElementById('scrollRightBtn').addEventListener('click', () => {
+    document.getElementById('studentTrack').scrollBy({ left: 260, behavior: 'smooth' });
+  });
+
+  // Print Action
+  document.getElementById('btnExportPDF').addEventListener('click', () => {
+    window.print();
+  });
+</script></main><footer class="w-full bg-surface-container-low py-space-xl mt-space-2xl"><div class="w-full px-margin flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[16px]">diamond</span></div><span class="font-label-md text-label-md text-on-surface">Classify 마음거리 검사 시스템</span><span class="text-on-surface-variant font-body-sm text-body-sm">© 2026 Educational Diagnostics Hub. All rights reserved.</span></div><div class="flex items-center gap-space-lg"><span class="font-body-sm text-body-sm text-on-surface-variant">학생 심리적 안전성 보장 &amp; 익명 데이터 암호화 완료</span></div></div></footer></body></html>

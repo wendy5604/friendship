@@ -1,0 +1,560 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-dim": "#cbdbf5",
+          "surface-container": "#e5eeff",
+          "secondary-fixed-dim": "#4edea3",
+          "surface": "#f8f9ff",
+          "surface-container-high": "#dce9ff",
+          "tertiary": "#b90538",
+          "error": "#ba1a1a",
+          "on-secondary-container": "#00714d",
+          "outline-variant": "#c2c6d6",
+          "on-error": "#ffffff",
+          "on-secondary-fixed-variant": "#005236",
+          "primary-fixed-dim": "#adc6ff",
+          "surface-container-highest": "#d3e4fe",
+          "on-error-container": "#93000a",
+          "outline": "#727785",
+          "on-surface-variant": "#424754",
+          "surface-bright": "#f8f9ff",
+          "on-primary-fixed-variant": "#004395",
+          "surface-tint": "#005ac2",
+          "tertiary-fixed-dim": "#ffb2b7",
+          "tertiary-container": "#dc2c4f",
+          "on-secondary-fixed": "#002113",
+          "surface-container-low": "#eff4ff",
+          "background": "#f8f9ff",
+          "inverse-surface": "#213145",
+          "on-background": "#0b1c30",
+          "inverse-on-surface": "#eaf1ff",
+          "primary-container": "#2170e4",
+          "primary-fixed": "#d8e2ff",
+          "error-container": "#ffdad6",
+          "secondary": "#006c49",
+          "primary": "#0058be",
+          "inverse-primary": "#adc6ff",
+          "on-tertiary-container": "#fffbff",
+          "on-primary-container": "#fefcff",
+          "surface-variant": "#d3e4fe",
+          "on-primary-fixed": "#001a42",
+          "secondary-container": "#6cf8bb",
+          "on-secondary": "#ffffff",
+          "on-surface": "#0b1c30",
+          "on-tertiary-fixed-variant": "#92002a",
+          "on-tertiary-fixed": "#40000d",
+          "tertiary-fixed": "#ffdadb",
+          "on-primary": "#ffffff",
+          "secondary-fixed": "#6ffbbe",
+          "surface-container-lowest": "#ffffff",
+          "on-tertiary": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "space-md": "1rem",
+          "space-xl": "2rem",
+          "gutter": "1.25rem",
+          "margin": "2rem",
+          "margin-mobile": "1rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "gutter-mobile": "0.75rem",
+          "space-2xl": "3rem"
+        },
+        "fontFamily": {
+          "body-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "body-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "label-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-xl-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-xl": [
+            "Plus Jakarta Sans"
+          ],
+          "label-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "label-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "26px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "26px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl-mobile": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-xl": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "fontWeight": "700"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "fontWeight": "500"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "fontWeight": "700"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 w-full px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-[0_2px_8px_-2px_rgba(0,88,190,0.4)]"><span class="material-symbols-outlined text-[22px]">diamond</span></div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-primary tracking-tight">Classify</span><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant">마음거리 검사</span></div><span class="font-body-sm text-body-sm text-on-surface-variant">햇살초등학교 5학년 1반</span></div></div><nav class="hidden xl:flex items-center gap-space-xs bg-surface-container-low p-1.5 rounded-xl" data-active-classes="bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-xl shadow-sm"><a aria-current="page" class="px-space-md py-space-sm transition-colors bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-xl shadow-sm" data-path="student-survey" href="#">학생 검사하기</a><a class="px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="class-summary" href="#">학급 전체 종합 분석</a><a class="px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="relationship-matrix" href="#">관계 매트릭스 &amp; 유형</a><a class="px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="trend-analytics" href="#">누적 추이 분석</a><a class="px-space-md py-space-sm font-label-lg text-label-lg rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="individual-feedback" href="#">학생 개별 심층 피드백</a></nav></div><div class="flex items-center gap-space-md"><div class="relative flex items-center bg-surface-container-low rounded-xl px-space-md py-space-xs"><span class="material-symbols-outlined text-primary text-[18px] mr-space-xs">calendar_today</span><select class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer pr-space-xs"><option selected="" value="2026-2">2026년 2회차 검사</option><option value="2026-1">2026년 1회차 검사</option><option value="2025-4">2025년 4회차 검사</option></select></div><div class="h-6 w-[1px] bg-outline-variant/40 hidden sm:block"></div><div class="flex items-center gap-space-sm pl-space-xs"><div class="text-right hidden md:block"><p class="font-label-lg text-label-lg text-on-surface leading-tight">김선생님</p><p class="font-label-sm text-label-sm text-on-surface-variant">담임 교사 (관리자)</p></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full max-w-7xl mx-auto px-margin-mobile md:px-margin py-space-lg flex flex-col gap-space-lg">
+<!-- Header Guidance & Action -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md pb-space-xs">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] mr-1" style="font-variation-settings: 'FILL' 1;">favorite</span>
+            솔직하고 편안한 마음 검사
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">5학년 1반 1번 김민준 학생</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">
+          친구들과 나의 마음의 거리는 어떠한가요?
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          정답은 없어요. 지금 내 마음이 느끼는 솔직한 거리에 친구들을 자유롭게 놓아주세요.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm self-start sm:self-auto">
+<button class="px-space-md py-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md flex items-center gap-1 transition-colors" id="reset-board-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+          처음으로 되돌리기
+        </button>
+<button class="px-space-lg py-space-sm rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm flex items-center gap-1.5 transition-all active:scale-95" id="submit-survey-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+          검사 완료 및 제출하기
+        </button>
+</div>
+</div>
+<!-- Interactive Canvas & Distance Lanes -->
+<div class="w-full bg-surface-container-lowest rounded-2xl shadow-sm p-space-md md:p-space-xl flex flex-col gap-space-md">
+<!-- Distance Scale Ruler Top -->
+<div class="relative w-full pl-16 md:pl-24 pr-4">
+<!-- Baseline ruler line -->
+<div class="h-1.5 w-full bg-surface-container-high rounded-full relative flex justify-between items-center">
+<!-- 1m notch -->
+<div class="relative flex flex-col items-center">
+<div class="w-3 h-3 rounded-full bg-primary ring-4 ring-surface-container-lowest shadow-xs -mt-0.5"></div>
+<span class="font-label-md text-label-md text-primary mt-1">1m (가까움)</span>
+</div>
+<!-- 2m notch -->
+<div class="relative flex flex-col items-center">
+<div class="w-2.5 h-2.5 rounded-full bg-secondary ring-4 ring-surface-container-lowest shadow-xs -mt-0.5"></div>
+<span class="font-label-md text-label-md text-secondary mt-1">2m (적당함)</span>
+</div>
+<!-- 3m notch -->
+<div class="relative flex flex-col items-center">
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary ring-4 ring-surface-container-lowest shadow-xs -mt-0.5"></div>
+<span class="font-label-md text-label-md text-tertiary mt-1">3m (먼 거리)</span>
+</div>
+</div>
+</div>
+<!-- Main Board: Left Avatar ("나") + 3 Drop Lanes -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md min-h-[380px] items-stretch pt-space-xs">
+<!-- Left: My Anchor Avatar -->
+<div class="lg:col-span-2 flex flex-col items-center justify-center p-space-md rounded-xl bg-surface-container-low text-center shadow-xs">
+<div class="relative mb-space-sm">
+<div class="w-20 h-20 rounded-full bg-surface-container-highest flex items-center justify-center text-primary shadow-inner">
+<span class="material-symbols-outlined text-[42px]" style="font-variation-settings: 'FILL' 1;">face</span>
+</div>
+<span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-[12px] font-bold shadow-sm">
+              나
+            </span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">김민준</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">기준점 (내 위치)</span>
+<div class="mt-space-md px-space-sm py-1 bg-surface-container rounded-lg text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+            거리별로 친구를 드롭하세요
+          </div>
+</div>
+<!-- 3 Distance Zones -->
+<div class="lg:col-span-10 grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Zone 1: 가까운 거리 (1m) -->
+<div class="drop-target flex flex-col rounded-xl p-space-md bg-surface-container-low transition-all duration-200" data-zone="1" id="dropzone-1">
+<div class="flex items-center justify-between pb-space-xs mb-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<h2 class="font-headline-sm text-headline-sm text-primary">가까운 거리</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm" id="count-zone-1">0명</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              같이 있으면 즐겁고 대화가 잘 통하는 친구
+            </p>
+<!-- Drop list -->
+<div class="zone-lane flex-1 flex flex-wrap content-start gap-space-xs p-space-sm rounded-lg bg-surface-container-lowest/70 min-h-[220px]" id="lane-1">
+<!-- Placed student chips will land here -->
+</div>
+</div>
+<!-- Zone 2: 적당한 거리 (2m) -->
+<div class="drop-target flex flex-col rounded-xl p-space-md bg-surface-container transition-all duration-200" data-zone="2" id="dropzone-2">
+<div class="flex items-center justify-between pb-space-xs mb-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<h2 class="font-headline-sm text-headline-sm text-secondary">적당한 거리</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm" id="count-zone-2">0명</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              함께 있어도 크게 불편하지 않은 평범한 사이
+            </p>
+<!-- Drop list -->
+<div class="zone-lane flex-1 flex flex-wrap content-start gap-space-xs p-space-sm rounded-lg bg-surface-container-lowest/70 min-h-[220px]" id="lane-2">
+<!-- Placed student chips will land here -->
+</div>
+</div>
+<!-- Zone 3: 먼 거리 (3m) -->
+<div class="drop-target flex flex-col rounded-xl p-space-md bg-tertiary-fixed/30 transition-all duration-200" data-zone="3" id="dropzone-3">
+<div class="flex items-center justify-between pb-space-xs mb-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-tertiary-container"></span>
+<h2 class="font-headline-sm text-headline-sm text-tertiary">먼 거리</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm" id="count-zone-3">0명</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              조금 서먹하거나 같이 있을 때 조심스러운 친구
+            </p>
+<!-- Drop list -->
+<div class="zone-lane flex-1 flex flex-wrap content-start gap-space-xs p-space-sm rounded-lg bg-surface-container-lowest/70 min-h-[220px]" id="lane-3">
+<!-- Placed student chips will land here -->
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Waiting Pool: Friend List (21명) -->
+<div class="w-full bg-surface-container-lowest rounded-2xl shadow-sm p-space-md md:p-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">group</span>
+</div>
+<div class="flex flex-wrap items-baseline gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">친구 목록</h3>
+<span class="font-label-lg text-label-lg text-primary" id="unplaced-count">(대기 중 21명)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          💡 잘 모르겠으면 옮기지 않아도 괜찮아요. 억지로 먼 거리 친구를 찾을 필요는 없습니다.
+        </p>
+</div>
+<!-- Drag pool area -->
+<div class="zone-lane flex flex-wrap gap-2.5 p-space-md rounded-xl bg-surface-container-low min-h-[120px] transition-all duration-200" id="waiting-pool"><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="여" data-id="s2" data-name="강서연" draggable="true"><span class="w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center">여</span><span class="font-label-md text-label-md font-semibold">2. 강서연</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="여" data-id="s3" data-name="유지민" draggable="true"><span class="w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center">여</span><span class="font-label-md text-label-md font-semibold">3. 유지민</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="남" data-id="s4" data-name="김도윤" draggable="true"><span class="w-5 h-5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold flex items-center justify-center">남</span><span class="font-label-md text-label-md font-semibold">4. 김도윤</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="여" data-id="s5" data-name="사공은" draggable="true"><span class="w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center">여</span><span class="font-label-md text-label-md font-semibold">5. 사공은</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="여" data-id="s6" data-name="류다혜" draggable="true"><span class="w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center">여</span><span class="font-label-md text-label-md font-semibold">6. 류다혜</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="남" data-id="s7" data-name="김하준" draggable="true"><span class="w-5 h-5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold flex items-center justify-center">남</span><span class="font-label-md text-label-md font-semibold">7. 김하준</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="남" data-id="s8" data-name="홍길동" draggable="true"><span class="w-5 h-5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold flex items-center justify-center">남</span><span class="font-label-md text-label-md font-semibold">8. 홍길동</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="여" data-id="s9" data-name="선우예" draggable="true"><span class="w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center">여</span><span class="font-label-md text-label-md font-semibold">9. 선우예</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="남" data-id="s10" data-name="김시우" draggable="true"><span class="w-5 h-5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold flex items-center justify-center">남</span><span class="font-label-md text-label-md font-semibold">10. 김시우</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="남" data-id="s11" data-name="주찬혁" draggable="true"><span class="w-5 h-5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold flex items-center justify-center">남</span><span class="font-label-md text-label-md font-semibold">11. 주찬혁</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="여" data-id="s12" data-name="이서아" draggable="true"><span class="w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center">여</span><span class="font-label-md text-label-md font-semibold">12. 이서아</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="남" data-id="s13" data-name="김은우" draggable="true"><span class="w-5 h-5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold flex items-center justify-center">남</span><span class="font-label-md text-label-md font-semibold">13. 김은우</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="남" data-id="s14" data-name="오세훈" draggable="true"><span class="w-5 h-5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold flex items-center justify-center">남</span><span class="font-label-md text-label-md font-semibold">14. 오세훈</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="여" data-id="s15" data-name="길나은" draggable="true"><span class="w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center">여</span><span class="font-label-md text-label-md font-semibold">15. 길나은</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="남" data-id="s16" data-name="정현우" draggable="true"><span class="w-5 h-5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold flex items-center justify-center">남</span><span class="font-label-md text-label-md font-semibold">16. 정현우</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="남" data-id="s17" data-name="김태이" draggable="true"><span class="w-5 h-5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold flex items-center justify-center">남</span><span class="font-label-md text-label-md font-semibold">17. 김태이</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="여" data-id="s18" data-name="배수아" draggable="true"><span class="w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center">여</span><span class="font-label-md text-label-md font-semibold">18. 배수아</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="남" data-id="s19" data-name="유건우" draggable="true"><span class="w-5 h-5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold flex items-center justify-center">남</span><span class="font-label-md text-label-md font-semibold">19. 유건우</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="여" data-id="s20" data-name="주하린" draggable="true"><span class="w-5 h-5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[11px] font-bold flex items-center justify-center">여</span><span class="font-label-md text-label-md font-semibold">20. 주하린</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="남" data-id="s21" data-name="김유준" draggable="true"><span class="w-5 h-5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold flex items-center justify-center">남</span><span class="font-label-md text-label-md font-semibold">21. 김유준</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div><div class="student-chip cursor-grab active:cursor-grabbing px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-xs hover:shadow-md transition-all flex items-center gap-1.5 select-none text-on-surface" data-gender="남" data-id="s22" data-name="장원석" draggable="true"><span class="w-5 h-5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold flex items-center justify-center">남</span><span class="font-label-md text-label-md font-semibold">22. 장원석</span><button type="button" class="student-reason-btn inline-flex items-center justify-center ml-1 p-0.5 text-outline hover:text-primary rounded transition-colors" title="거리 배치 사유 작성"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button></div></div>
+</div>
+<!-- Informational Card / Safety Note -->
+<div class="w-full rounded-2xl bg-surface-container-low p-space-md flex items-center justify-between gap-space-md flex-wrap">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">lock</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">친구들은 내 답변을 볼 수 없어요</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">이 검사는 담임 선생님만 보시며 우리 반이 더 따뜻해지도록 돕기 위해 진행돼요.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+        비밀 보장 및 심리적 안전 가이드라인 준수
+      </div>
+</div>
+</div>
+<!-- Modal Dialog Overlay for Reason/Feedback on Zone 1 (가까운 거리) or Zone 3 (먼 거리) -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center p-space-md bg-inverse-surface/40 backdrop-blur-xs transition-opacity duration-200" id="survey-modal"><div class="relative w-full max-w-lg bg-surface-container-lowest rounded-2xl shadow-xl p-space-lg flex flex-col gap-space-md transform transition-transform duration-200 scale-95" id="modal-card"><div class="flex items-start justify-between"><div class="flex items-center gap-space-sm"><span class="w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md flex items-center justify-center font-bold" id="modal-gender-badge">남</span><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="modal-student-name">홍길동</span></div><div class="mt-1"><span class="px-2 py-0.5 rounded-md bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold" id="modal-zone-tag">가까운 거리</span></div></div></div><button class="w-8 h-8 rounded-full hover:bg-surface-container text-on-surface-variant flex items-center justify-center transition-colors" id="modal-close-btn" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div class="flex flex-col gap-1 pt-space-xs"><h4 class="font-headline-sm text-headline-sm text-on-surface font-bold" id="modal-question-title">이 친구와 왜 친하다고 생각하나요?</h4></div><div class="relative flex flex-col gap-1"><textarea class="w-full p-space-md rounded-xl border border-primary/40 bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:border-primary transition-colors resize-none" id="modal-textarea" maxlength="200" placeholder="이 친구의 좋은 점을 알려주세요. (작성하지 않아도 괜찮습니다.)" rows="5"></textarea><div class="flex justify-end pr-1"><span class="font-label-sm text-label-sm text-outline" id="char-counter">0/200</span></div></div><div class="flex flex-col gap-space-sm pt-space-xs"><button class="w-full py-space-sm text-center font-label-md text-label-md text-outline hover:text-on-surface transition-colors" id="modal-skip-btn" type="button">건너뛰기</button><button class="w-full py-space-md rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm transition-all active:scale-98" id="modal-confirm-btn" type="button">작성 완료</button></div></div></div>
+<!-- Submission Toast Notification -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-inverse-surface text-inverse-on-surface px-space-lg py-space-sm rounded-full shadow-lg items-center gap-space-xs font-label-md text-label-md transition-opacity" id="toast">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-[18px]">check_circle</span>
+<span id="toast-text">제출되었습니다. 감사합니다!</span>
+</div>
+</div>
+<script>
+  (function () {
+    const studentChips = document.querySelectorAll('.student-chip');
+    const dropZones = document.querySelectorAll('.drop-target');
+    const waitingPool = document.getElementById('waiting-pool');
+    const lanes = {
+      1: document.getElementById('lane-1'),
+      2: document.getElementById('lane-2'),
+      3: document.getElementById('lane-3')
+    };
+    const countZone1 = document.getElementById('count-zone-1');
+    const countZone2 = document.getElementById('count-zone-2');
+    const countZone3 = document.getElementById('count-zone-3');
+    const unplacedCountEl = document.getElementById('unplaced-count');
+
+    // Modal elements
+    const modal = document.getElementById('survey-modal');
+    const modalCard = document.getElementById('modal-card');
+    const modalGenderBadge = document.getElementById('modal-gender-badge');
+    const modalStudentName = document.getElementById('modal-student-name');
+    const modalZoneTag = document.getElementById('modal-zone-tag');
+    const modalQuestionTitle = document.getElementById('modal-question-title');
+    const modalQuestionDesc = document.getElementById('modal-question-desc');
+    const modalTextarea = document.getElementById('modal-textarea');
+    const charCounter = document.getElementById('char-counter');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalSkipBtn = document.getElementById('modal-skip-btn');
+    const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+    const submitSurveyBtn = document.getElementById('submit-survey-btn');
+    const resetBoardBtn = document.getElementById('reset-board-btn');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+
+    let draggedItem = null;
+    let pendingModalTarget = null;
+    let studentReasons = {};
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function updateCounts() {
+      const z1 = lanes[1].querySelectorAll('.student-chip').length;
+      const z2 = lanes[2].querySelectorAll('.student-chip').length;
+      const z3 = lanes[3].querySelectorAll('.student-chip').length;
+      const unplaced = waitingPool.querySelectorAll('.student-chip').length;
+
+      countZone1.textContent = `${z1}명`;
+      countZone2.textContent = `${z2}명`;
+      countZone3.textContent = `${z3}명`;
+      unplacedCountEl.textContent = `(대기 중 ${unplaced}명)`;
+    }
+
+    studentChips.forEach(chip => {
+      chip.addEventListener('dragstart', (e) => {
+        draggedItem = chip;
+        chip.classList.add('opacity-40', 'scale-105');
+        e.dataTransfer.setData('text/plain', chip.dataset.id);
+      });
+
+      chip.addEventListener('dragend', () => {
+        if (draggedItem) {
+          draggedItem.classList.remove('opacity-40', 'scale-105');
+          draggedItem = null;
+        }
+      });
+    });
+
+    [...dropZones, waitingPool].forEach(zone => {
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('bg-surface-container-high');
+      });
+
+      zone.addEventListener('dragleave', () => {
+        zone.classList.remove('bg-surface-container-high');
+      });
+
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('bg-surface-container-high');
+
+        if (!draggedItem) return;
+
+        const targetLane = zone.classList.contains('drop-target')
+          ? zone.querySelector('.zone-lane')
+          : waitingPool;
+
+        targetLane.appendChild(draggedItem);
+        const zoneId = zone.dataset.zone;
+
+        updateCounts();
+
+        // Check if placed into zone 1 or zone 3 to trigger modal
+        if (zoneId === '1' || zoneId === '3') {
+          openReasonModal(draggedItem, zoneId);
+        }
+      });
+    });
+
+    function openReasonModal(chipEl, zoneId) {
+      pendingModalTarget = { chipEl, zoneId };
+      const studentName = chipEl.dataset.name;
+      const gender = chipEl.dataset.gender;
+
+      modalStudentName.textContent = studentName;
+      modalGenderBadge.textContent = gender;
+      if (gender === '여') {
+        modalGenderBadge.className = 'w-7 h-7 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md flex items-center justify-center font-bold';
+      } else {
+        modalGenderBadge.className = 'w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md flex items-center justify-center font-bold';
+      }
+
+      modalTextarea.value = studentReasons[chipEl.dataset.id] || '';
+      charCounter.textContent = `${modalTextarea.value.length} / 200`;
+
+      if (zoneId === '1') {
+        modalZoneTag.textContent = '가까운 거리';
+        modalZoneTag.className = 'px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold';
+        modalQuestionTitle.textContent = '이 친구와 왜 친하다고 생각하나요?';
+        modalQuestionDesc.textContent = '이 친구의 좋은 점이나 함께 놀며 즐거웠던 기억을 알려주세요. (건너뛰어도 괜찮아요)';
+        modalSkipBtn.textContent = '건너뛰기';
+      } else {
+        modalZoneTag.textContent = '먼 거리';
+        modalZoneTag.className = 'px-space-xs py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold';
+        modalQuestionTitle.textContent = '이 친구와 거리를 두고 싶은 이유를 이야기해주세요.';
+        modalQuestionDesc.textContent = '무슨 일이 있었나요? 조심스러운 점이 있다면 적어주세요. (비밀이 보장됩니다)';
+        modalSkipBtn.textContent = '이야기하지 않을래요';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => {
+        modalCard.classList.remove('scale-95');
+        modalCard.classList.add('scale-100');
+      }, 10);
+      modalTextarea.focus();
+    }
+
+    function closeModal() {
+      modalCard.classList.remove('scale-100');
+      modalCard.classList.add('scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        pendingModalTarget = null;
+      }, 150);
+    }
+
+    modalTextarea.addEventListener('input', () => {
+      charCounter.textContent = `${modalTextarea.value.length} / 200`;
+    });
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalSkipBtn.addEventListener('click', closeModal);
+
+    modalConfirmBtn.addEventListener('click', () => {
+      if (pendingModalTarget) {
+        studentReasons[pendingModalTarget.chipEl.dataset.id] = modalTextarea.value.trim();
+        showToast(`${pendingModalTarget.chipEl.dataset.name} 친구에 대한 메모가 기록되었습니다.`);
+      }
+      closeModal();
+    });
+
+    // Reset button
+    resetBoardBtn.addEventListener('click', () => {
+      studentChips.forEach(chip => waitingPool.appendChild(chip));
+      studentReasons = {};
+      updateCounts();
+      showToast('모든 친구 배치가 초기화되었습니다.');
+    });
+
+    // Submit button
+    submitSurveyBtn.addEventListener('click', () => {
+      const z1 = lanes[1].querySelectorAll('.student-chip').length;
+      const z2 = lanes[2].querySelectorAll('.student-chip').length;
+      const z3 = lanes[3].querySelectorAll('.student-chip').length;
+      const totalPlaced = z1 + z2 + z3;
+
+      if (totalPlaced === 0) {
+        showToast('적어도 한 명 이상의 친구를 배치해주세요.');
+      } else {
+        showToast(`검사가 완료되었습니다! (배치된 친구: ${totalPlaced}명)`);
+      }
+    });
+
+    // Initial count
+    updateCounts();
+  })();
+</script></main><footer class="w-full bg-surface-container-low py-space-xl mt-space-2xl"><div class="w-full px-margin flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[16px]">diamond</span></div><span class="font-label-md text-label-md text-on-surface">Classify 마음거리 검사 시스템</span><span class="text-on-surface-variant font-body-sm text-body-sm">© 2026 Educational Diagnostics Hub. All rights reserved.</span></div><div class="flex items-center gap-space-lg"><span class="font-body-sm text-body-sm text-on-surface-variant">학생 심리적 안전성 보장 &amp; 익명 데이터 암호화 완료</span></div></div></footer>
+
+</body></html>
