@@ -1179,32 +1179,52 @@
         }
       }
 
+      function getResponseRound(resp) {
+        const rn = Number(resp?.round_number);
+        return rn > 0 ? rn : 1;
+      }
+
+      function normalizeDistance(val) {
+        const s = String(val ?? "").trim().toLowerCase();
+        if (s === "1m" || s === "1") return "1m";
+        if (s === "2m" || s === "2") return "2m";
+        if (s === "3m" || s === "3") return "3m";
+        return null;
+      }
+
       // Build round metrics from loaded Supabase rows
       function computeRoundAnalytics(roundNum) {
         const classStudentIdSet = new Set(classStudents.map((s) => String(s.id)));
 
-        // Keep one latest response per student for the selected round (prefer submitted)
+        // Keep one response per student for the selected round
+        // Prefer responses that have placements or status === 'submitted'
         const latestResponseByStudent = {};
-        const submittedStudentIds = new Set();
+        const activeParticipantIds = new Set();
 
         allResponses.forEach((resp) => {
-          if (Number(resp.round_number) !== Number(roundNum)) return;
+          if (getResponseRound(resp) !== Number(roundNum)) return;
           const sid = String(resp.student_id);
           if (!classStudentIdSet.has(sid)) return;
 
-          if (resp.status === "submitted") {
-            submittedStudentIds.add(sid);
+          const respPlacements = placementsByResponseId[String(resp.id)] || [];
+          const hasPlacements = respPlacements.length > 0;
+          const isSubmitted = resp.status === "submitted";
+
+          if (isSubmitted || hasPlacements) {
+            activeParticipantIds.add(sid);
           }
 
           const prev = latestResponseByStudent[sid];
           if (!prev) {
             latestResponseByStudent[sid] = resp;
           } else {
+            const prevHasPlacements = (placementsByResponseId[String(prev.id)] || []).length > 0;
             const prevIsSub = prev.status === "submitted";
-            const currIsSub = resp.status === "submitted";
-            if (currIsSub && !prevIsSub) {
-              latestResponseByStudent[sid] = resp;
-            } else if (currIsSub === prevIsSub && String(resp.id) > String(prev.id)) {
+
+            const currRank = (hasPlacements ? 2 : 0) + (isSubmitted ? 1 : 0);
+            const prevRank = (prevHasPlacements ? 2 : 0) + (prevIsSub ? 1 : 0);
+
+            if (currRank > prevRank || (currRank === prevRank && String(resp.id) > String(prev.id))) {
               latestResponseByStudent[sid] = resp;
             }
           }
@@ -1235,15 +1255,16 @@
             const target = metricsMap[targetKey];
             if (!target) return;
 
+            const dist = normalizeDistance(p.distance);
             const reasonText = typeof p.reason === "string" ? p.reason.trim() : "";
-            if (p.distance === "1m") {
+            if (dist === "1m") {
               target.posCount += 1;
               total1m += 1;
               if (reasonText) target.posReasons.push(reasonText);
-            } else if (p.distance === "2m") {
+            } else if (dist === "2m") {
               target.midCount += 1;
               total2m += 1;
-            } else if (p.distance === "3m") {
+            } else if (dist === "3m") {
               target.negCount += 1;
               total3m += 1;
               if (reasonText) target.negReasons.push(reasonText);
@@ -1252,7 +1273,7 @@
         });
 
         const totalStudents = classStudents.length;
-        const submittedCount = submittedStudentIds.size;
+        const submittedCount = activeParticipantIds.size;
         const totalInterest = total1m + total2m + total3m;
         const bondScore = total1m * 3;
 
@@ -1814,13 +1835,15 @@
           placements.forEach((p) => {
             const targetId = String(p.target_student_id);
             if (!placementLookup[evalId] || !placementLookup[targetId]) return;
+            const dist = normalizeDistance(p.distance);
+            if (!dist) return;
             const reasonText = typeof p.reason === "string" ? p.reason.trim() : "";
             placementLookup[evalId][targetId] = {
-              distance: p.distance,
+              distance: dist,
               reason: reasonText
             };
             givenCountByStudent[evalId] += 1;
-            if (p.distance === "1m") {
+            if (dist === "1m") {
               received1mByStudent[targetId] += 1;
             }
           });
@@ -2281,6 +2304,17 @@
         resetInspectorCard();
 
         const analytics = computeRoundAnalytics(currentRound);
+        console.log("[TeacherDashboard] applyRound:", {
+          round: currentRound,
+          totalStudents: analytics.totalStudents,
+          submittedCount: analytics.submittedCount,
+          roundResponseCount: analytics.roundResponseCount,
+          total1m: analytics.total1m,
+          total2m: analytics.total2m,
+          total3m: analytics.total3m,
+          bondScore: analytics.bondScore,
+          totalInterest: analytics.totalInterest
+        });
         currentRows = analytics.rows;
 
         renderKPIs(analytics);
@@ -2292,8 +2326,7 @@
       function populateRoundOptions() {
         const roundSet = new Set([1, 2, 3]);
         allResponses.forEach((r) => {
-          const rn = Number(r.round_number);
-          if (rn > 0) roundSet.add(rn);
+          roundSet.add(getResponseRound(r));
         });
         const sortedRounds = Array.from(roundSet).sort((a, b) => a - b);
 
@@ -2479,7 +2512,11 @@
       // Fetch all placements for the given response IDs in chunks
       async function fetchPlacementsForResponses(responseIds) {
         const map = {};
-        if (!responseIds || responseIds.length === 0) return map;
+        let totalCount = 0;
+        let lastError = null;
+        if (!responseIds || responseIds.length === 0) {
+          return { map, totalCount, error: null };
+        }
 
         const CHUNK_SIZE = 100;
         for (let i = 0; i < responseIds.length; i += CHUNK_SIZE) {
@@ -2490,15 +2527,20 @@
             .in("response_id", chunk)
             .limit(5000);
 
-          if (error) throw error;
+          if (error) {
+            lastError = error;
+            console.log("[TeacherDashboard] friendship_placements:", { length: totalCount, error });
+            throw error;
+          }
 
           (data || []).forEach((row) => {
             const key = String(row.response_id);
             if (!map[key]) map[key] = [];
             map[key].push(row);
+            totalCount += 1;
           });
         }
-        return map;
+        return { map, totalCount, error: lastError };
       }
 
       // Initialize Teacher Dashboard
@@ -2525,8 +2567,13 @@
           const { data: classRows, error: classError } = await db
             .from("classes")
             .select("id, teacher_id, class_name, class_code")
-            .eq("teacher_id", user.id)
-            .limit(1);
+            .eq("teacher_id", user.id);
+
+          console.log("[TeacherDashboard] classes:", {
+            length: classRows?.length ?? 0,
+            error: classError || null,
+            classRows
+          });
 
           if (classError) throw classError;
 
@@ -2546,8 +2593,13 @@
             .eq("class_id", activeClass.id)
             .order("student_number", { ascending: true });
 
-          if (studentError) throw studentError;
           classStudents = studentRows || [];
+          console.log("[TeacherDashboard] students:", {
+            length: classStudents.length,
+            error: studentError || null
+          });
+
+          if (studentError) throw studentError;
 
           // 4. survey_responses & friendship_placements 조회
           const studentIds = classStudents.map((s) => s.id);
@@ -2557,35 +2609,48 @@
               .select("id, student_id, round_number, status, submitted_at")
               .in("student_id", studentIds);
 
-            if (respError) throw respError;
             allResponses = respRows || [];
+            console.log("[TeacherDashboard] survey_responses:", {
+              length: allResponses.length,
+              error: respError || null,
+              rounds: allResponses.map((r) => ({ id: r.id, student_id: r.student_id, round_number: r.round_number, status: r.status }))
+            });
+
+            if (respError) throw respError;
 
             const responseIds = allResponses.map((r) => r.id);
-            placementsByResponseId = await fetchPlacementsForResponses(responseIds);
+            const placementsResult = await fetchPlacementsForResponses(responseIds);
+            placementsByResponseId = placementsResult.map;
+
+            console.log("[TeacherDashboard] friendship_placements:", {
+              length: placementsResult.totalCount,
+              error: placementsResult.error || null
+            });
+          } else {
+            console.log("[TeacherDashboard] survey_responses:", { length: 0, error: null, note: "no students" });
+            console.log("[TeacherDashboard] friendship_placements:", { length: 0, error: null, note: "no students" });
           }
 
           populateRoundOptions();
 
-          // URL 파라미터 또는 응답이 존재하는 최신 회차 기본 선택
+          // URL 파라미터 또는 실제 데이터(placements / submitted / response)가 존재하는 최신 회차 자동 선택
           const params = new URLSearchParams(window.location.search);
           const roundParam = Number(params.get("round"));
           let initialRound = 1;
           if (roundParam > 0) {
             initialRound = roundParam;
           } else if (allResponses.length > 0) {
-            const submittedRounds = allResponses
-              .filter((r) => r.status === "submitted")
-              .map((r) => Number(r.round_number))
-              .filter((n) => n > 0);
-            const fallbackRounds = allResponses
-              .map((r) => Number(r.round_number))
-              .filter((n) => n > 0);
-            const candidates = submittedRounds.length > 0 ? submittedRounds : fallbackRounds;
+            const populatedRounds = allResponses
+              .filter((r) => (placementsByResponseId[String(r.id)] || []).length > 0 || r.status === "submitted")
+              .map((r) => getResponseRound(r));
+            const fallbackRounds = allResponses.map((r) => getResponseRound(r));
+            const candidates = populatedRounds.length > 0 ? populatedRounds : fallbackRounds;
             if (candidates.length > 0) {
               initialRound = Math.max(...candidates);
             }
           }
 
+          console.log("[TeacherDashboard] selected initialRound:", initialRound);
           applyRound(initialRound);
 
           loadingState.classList.add("hidden");
