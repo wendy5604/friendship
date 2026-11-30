@@ -815,54 +815,630 @@
         </div>
       </section>
 
-      <!-- TAB 3: 누적 추이 분석 (Placeholder) -->
+      <!-- TAB 3: 누적 추이 분석 (@ref/teacher_3.html) -->
       <section class="tab-panel hidden w-full px-margin-mobile md:px-margin py-space-xl" id="tab-trend-analytics">
-        <div class="max-w-3xl mx-auto bg-surface-container-lowest rounded-xl p-space-2xl shadow-sm text-center flex flex-col items-center gap-space-md">
-          <div class="w-14 h-14 rounded-2xl bg-secondary-fixed/60 flex items-center justify-center text-secondary">
-            <span class="material-symbols-outlined text-[30px]">monitoring</span>
+        <div class="flex flex-col gap-space-2xl">
+          <!-- Top Context Header -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+            <div class="flex flex-col gap-space-xs">
+              <div class="flex items-center gap-space-sm">
+                <span class="px-space-sm py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">교사용 종단 분석 리포트</span>
+                <span class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  <span id="trend-class-status">회차별 누적 데이터 분석</span>
+                </span>
+              </div>
+              <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+                마음거리 검사 누적 데이터 보기 <span class="font-headline-md text-headline-md text-on-surface-variant font-normal">(회차별 추세 분석)</span>
+              </h1>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                학급 구성원의 정서적 거리감, 사회적 결속도(끈끈이 점수) 및 긍·부정 역학 변화를 바탕으로 건강한 교우관계를 진단합니다.
+              </p>
+            </div>
+            <button class="flex items-center gap-space-xs px-space-md py-space-sm bg-surface-container-low text-primary hover:bg-surface-container font-label-md text-label-md rounded-xl shadow-sm transition-colors self-start lg:self-center no-print" onclick="window.print()" type="button">
+              <span class="material-symbols-outlined text-[18px]">print</span>
+              <span>추이 리포트 인쇄</span>
+            </button>
           </div>
-          <span class="px-space-sm py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">다음 단계 구현 예정</span>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface">누적 추이 분석</h2>
-          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-            1회차·2회차·3회차 검사에 걸친 학급 끈끈이 점수 변화와 학생별 관계 유형 이동 추이를 시계열 그래프로 확인하는 화면이 다음 단계에서 연결될 예정입니다.
-          </p>
-          <button class="mt-space-sm px-space-lg py-space-sm rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors shadow-sm" data-jump-tab="class-summary" type="button">
-            학급 전체 종합 분석으로 돌아가기
-          </button>
+
+          <!-- Top 3 KPI Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+            <!-- Trend KPI 1 -->
+            <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex items-center gap-space-md">
+              <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-[24px]">diversity_3</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-sm text-label-sm text-on-surface-variant truncate">누적 학급 끈끈이 지수 변화</span>
+                <div class="flex items-baseline gap-space-xs flex-wrap">
+                  <span class="font-headline-md text-headline-md text-primary font-bold" id="trend-kpi-bond-val">0점</span>
+                  <span class="font-label-sm text-label-sm text-secondary font-semibold" id="trend-kpi-bond-delta">첫 회차 기준 데이터</span>
+                </div>
+                <span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="trend-kpi-bond-sub">최신 회차 기준</span>
+              </div>
+            </div>
+
+            <!-- Trend KPI 2 -->
+            <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex items-center gap-space-md">
+              <div class="w-12 h-12 rounded-xl bg-secondary-fixed/50 flex items-center justify-center text-secondary shrink-0">
+                <span class="material-symbols-outlined text-[24px]">trending_up</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-sm text-label-sm text-on-surface-variant truncate">긍정 관계(1m) 전환율</span>
+                <div class="flex items-baseline gap-space-xs flex-wrap">
+                  <span class="font-headline-md text-headline-md text-on-surface font-bold" id="trend-kpi-conversion-val">0%</span>
+                  <span class="font-label-sm text-label-sm text-secondary font-semibold" id="trend-kpi-conversion-delta">0건</span>
+                </div>
+                <span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="trend-kpi-conversion-sub">이전 회차 2m/3m → 최신 1m</span>
+              </div>
+            </div>
+
+            <!-- Trend KPI 3 -->
+            <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex items-center gap-space-md">
+              <div class="w-12 h-12 rounded-xl bg-error-container/60 flex items-center justify-center text-error shrink-0">
+                <span class="material-symbols-outlined text-[24px]">health_and_safety</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-sm text-label-sm text-on-surface-variant truncate">주의 관찰 대상 변화</span>
+                <div class="flex items-baseline gap-space-xs flex-wrap">
+                  <span class="font-headline-md text-headline-md text-tertiary font-bold" id="trend-kpi-care-val">0명</span>
+                  <span class="font-label-sm text-label-sm text-tertiary font-semibold" id="trend-kpi-care-delta">변동 없음</span>
+                </div>
+                <span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="trend-kpi-care-sub">1회차 대비 최신 회차 비교</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual Longitudinal Dynamic Charts -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-xl">
+            <!-- Chart Card 1: 학급 끈끈이 점수 추이 -->
+            <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-space-sm flex-wrap gap-space-xs">
+                  <div class="flex items-center gap-space-xs">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface">회차별 학급 끈끈이 점수 추이</h2>
+                  </div>
+                  <div class="flex items-center gap-space-md">
+                    <div class="flex items-center gap-space-xs">
+                      <span class="w-3 h-3 rounded-full bg-primary-container"></span>
+                      <span class="font-label-sm text-label-sm text-on-surface-variant">끈끈이 점수(1m×3)</span>
+                    </div>
+                    <div class="flex items-center gap-space-xs">
+                      <span class="w-3 h-3 rounded-full bg-secondary"></span>
+                      <span class="font-label-sm text-label-sm text-on-surface-variant">학생 평균</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg">
+                  회차별 학급 전체 끈끈이 점수와 1인당 평균 끈끈이 지수 변화입니다.
+                </p>
+              </div>
+              <div class="w-full relative py-space-sm">
+                <svg aria-label="학급 끈끈이 점수 추이 차트" class="w-full h-56 overflow-visible" id="trend-bond-svg" viewBox="0 0 540 220"></svg>
+              </div>
+              <div class="mt-space-md p-space-md rounded-xl bg-surface-container-low flex items-start gap-space-sm">
+                <span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">insights</span>
+                <p class="font-body-sm text-body-sm text-on-surface-variant" id="trend-bond-insight">회차별 데이터를 분석하고 있습니다.</p>
+              </div>
+            </div>
+
+            <!-- Chart Card 2: 긍정(1m)·갈등(3m) 비율 추이 -->
+            <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-space-sm flex-wrap gap-space-xs">
+                  <div class="flex items-center gap-space-xs">
+                    <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface">긍정(1m)·갈등(3m) 비율 추이</h2>
+                  </div>
+                  <div class="flex items-center gap-space-sm flex-wrap">
+                    <div class="flex items-center gap-1">
+                      <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                      <span class="font-label-sm text-label-sm text-on-surface-variant">긍정(1m) %</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+                      <span class="font-label-sm text-label-sm text-on-surface-variant">갈등(3m) %</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+                      <span class="font-label-sm text-label-sm text-on-surface-variant">응답률 %</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg">
+                  전체 배치 중 1m 친밀 비율과 3m 갈등·거리감 비율의 변화 흐름을 추적합니다.
+                </p>
+              </div>
+              <div class="w-full relative py-space-sm">
+                <svg aria-label="긍정 및 갈등 비율 추이 차트" class="w-full h-56 overflow-visible" id="trend-ratio-svg" viewBox="0 0 540 220"></svg>
+              </div>
+              <div class="mt-space-md p-space-md rounded-xl bg-surface-container-low flex items-start gap-space-sm">
+                <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">verified_user</span>
+                <p class="font-body-sm text-body-sm text-on-surface-variant" id="trend-ratio-insight">회차별 비율 변화를 분석하고 있습니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student Growth Tracking Table -->
+          <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col gap-space-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+              <div>
+                <div class="flex items-center gap-space-xs">
+                  <span class="material-symbols-outlined text-primary text-[22px]">swap_horiz</span>
+                  <h2 class="font-headline-md text-headline-md text-on-surface">관계 유형 변화 및 학생별 성장 추적</h2>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5" id="trend-table-subtitle">
+                  최초 회차 대비 최신 회차의 1m·3m 수신 변화와 관계 상태 이동을 비교합니다.
+                </p>
+              </div>
+              <div class="flex items-center gap-space-xs flex-wrap">
+                <span class="px-space-sm py-1 rounded-full bg-secondary-fixed/50 text-secondary font-label-sm text-label-sm">● 관계 확장 / 회복</span>
+                <span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">● 안정 유지</span>
+                <span class="px-space-sm py-1 rounded-full bg-error-container text-error font-label-sm text-label-sm">● 집중 케어 전환</span>
+              </div>
+            </div>
+
+            <div class="w-full overflow-x-auto rounded-xl bg-surface-container-low">
+              <table class="w-full text-left font-body-sm text-body-sm border-collapse">
+                <thead>
+                  <tr class="bg-surface-container text-on-surface-variant font-label-md text-label-md">
+                    <th class="py-space-sm px-space-md text-center w-16">번호</th>
+                    <th class="py-space-sm px-space-md w-28">이름</th>
+                    <th class="py-space-sm px-space-md text-center">1m 수신 변화</th>
+                    <th class="py-space-sm px-space-md text-center">3m 수신 변화</th>
+                    <th class="py-space-sm px-space-md text-center">유형 변화</th>
+                    <th class="py-space-sm px-space-md text-center">성장 상태</th>
+                    <th class="py-space-sm px-space-md text-center w-28 no-print">심층 분석</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-surface-container bg-surface-container-lowest" id="trend-growth-tbody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- TAB 4: 학생 개별 심층 피드백 (Placeholder) -->
+      <!-- TAB 4: 학생 개별 심층 피드백 & 상담 노트 (@ref/teacher_4.html) -->
       <section class="tab-panel hidden w-full px-margin-mobile md:px-margin py-space-xl" id="tab-individual-feedback">
-        <div class="max-w-3xl mx-auto bg-surface-container-lowest rounded-xl p-space-2xl shadow-sm text-center flex flex-col items-center gap-space-md">
-          <div class="w-14 h-14 rounded-2xl bg-primary-fixed flex items-center justify-center text-primary">
-            <span class="material-symbols-outlined text-[30px]">person_search</span>
+        <div class="flex flex-col gap-space-lg">
+          <!-- Top Bar -->
+          <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md">
+            <div class="flex flex-col">
+              <div class="flex items-center gap-space-xs text-primary font-label-md text-label-md tracking-wider uppercase">
+                <span class="material-symbols-outlined text-[18px]">psychology_alt</span>
+                <span>Qualitative Sociometric Insights</span>
+              </div>
+              <h1 class="font-headline-lg text-headline-lg text-on-surface">학생 개별 심층 피드백 및 상담 노트</h1>
+              <p class="font-body-md text-body-md text-on-surface-variant">친구들이 적은 마음거리 사유와 학생의 선택 내역을 바탕으로 관계 원인을 진단하고 교사 상담 일지를 기록합니다.</p>
+            </div>
+            <button class="flex items-center gap-space-xs bg-surface-container-highest hover:bg-surface-container text-primary font-label-md text-label-md px-space-md py-space-sm rounded-xl transition-all shadow-sm no-print" onclick="window.print()" type="button">
+              <span class="material-symbols-outlined text-[18px]">print</span>
+              <span>상담 보고서 인쇄</span>
+            </button>
           </div>
-          <span class="px-space-sm py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">다음 단계 구현 예정</span>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface">학생 개별 심층 피드백</h2>
-          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" id="individual-feedback-placeholder-desc">
-            개별 학생이 받은 마음거리 배치 내역, 서술형 피드백 요약, 담임 교사 상담 가이드를 상세히 조회하는 화면이 다음 단계에서 연결될 예정입니다.
-          </p>
-          <button class="mt-space-sm px-space-lg py-space-sm rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors shadow-sm" data-jump-tab="class-summary" type="button">
-            학급 전체 종합 분석으로 돌아가기
-          </button>
+
+          <!-- 12-Col Grid: Left Student Selector Sidebar + Right Detail Workspace -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+            <!-- Left Sidebar: Student Selection -->
+            <aside class="lg:col-span-4 xl:col-span-3 bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm no-print">
+              <div class="flex items-center justify-between">
+                <span class="font-label-lg text-label-lg text-on-surface font-bold">학생 선택</span>
+                <span class="px-space-xs py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-semibold" id="fb-student-count">0명</span>
+              </div>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+                <input class="w-full pl-8 pr-3 py-2 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:bg-surface-container" id="fb-search-input" placeholder="이름 또는 번호 검색..." type="text" />
+              </div>
+              <select class="w-full px-2.5 py-2 bg-surface-container-low rounded-lg font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer" id="fb-type-filter">
+                <option value="ALL">전체 유형</option>
+                <option value="인기형">인기형</option>
+                <option value="원만형">원만형</option>
+                <option value="관심필요">관심필요</option>
+                <option value="고립위험">고립위험</option>
+              </select>
+              <div class="flex flex-col gap-1.5 max-h-[680px] overflow-y-auto pr-0.5" id="fb-student-list"></div>
+            </aside>
+
+            <!-- Right Workspace: Student Profile, 4-Quadrant Voices, Mini Chart & Counseling Notes -->
+            <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-space-lg">
+              <!-- Hero Profile Banner -->
+              <div class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col xl:flex-row items-start xl:items-center justify-between gap-space-lg">
+                <div class="flex items-center gap-space-md">
+                  <div class="w-16 h-16 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center shadow-sm relative shrink-0">
+                    <span class="font-headline-lg text-headline-lg font-bold" id="fb-avatar-initial">-</span>
+                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[10px]">
+                      <span class="material-symbols-outlined text-[12px]">favorite</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-space-xs flex-wrap">
+                      <h2 class="font-headline-md text-headline-md text-on-surface font-bold" id="fb-student-name">학생을 선택하세요</h2>
+                      <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-medium" id="fb-student-number-badge">-번</span>
+                      <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-semibold" id="fb-type-badge">원만형</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant mt-1" id="fb-summary-text">좌측 목록에서 학생을 선택하면 상세 피드백이 표시됩니다.</p>
+                  </div>
+                </div>
+
+                <!-- Quick 4 Metrics -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm w-full xl:w-auto shrink-0">
+                  <div class="bg-surface-container-low px-space-md py-space-sm rounded-xl flex flex-col">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">받은 1m</span>
+                    <span class="font-headline-md text-headline-md text-primary font-bold mt-0.5" id="fb-stat-1m">0건</span>
+                  </div>
+                  <div class="bg-surface-container-low px-space-md py-space-sm rounded-xl flex flex-col">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">받은 2m</span>
+                    <span class="font-headline-md text-headline-md text-on-surface font-bold mt-0.5" id="fb-stat-2m">0건</span>
+                  </div>
+                  <div class="bg-surface-container-low px-space-md py-space-sm rounded-xl flex flex-col">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">받은 3m</span>
+                    <span class="font-headline-md text-headline-md text-tertiary font-bold mt-0.5" id="fb-stat-3m">0건</span>
+                  </div>
+                  <div class="bg-surface-container-low px-space-md py-space-sm rounded-xl flex flex-col">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">상호 1m</span>
+                    <span class="font-headline-md text-headline-md text-secondary font-bold mt-0.5" id="fb-stat-mutual">0명</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4-Quadrant Relationship Lists -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+                <!-- Q1: 나를 1m으로 선택한 친구들 -->
+                <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
+                  <div class="flex items-center justify-between pb-space-xs bg-primary-fixed/30 p-space-sm rounded-xl">
+                    <div class="flex items-center gap-space-xs">
+                      <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                      <span class="font-label-lg text-label-lg text-on-surface font-bold">① 나를 '1m(가까움)'으로 선택한 친구들</span>
+                    </div>
+                    <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary text-on-primary font-bold" id="fb-received-1m-count">0명</span>
+                  </div>
+                  <div class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1" id="fb-received-1m-list"></div>
+                </div>
+
+                <!-- Q2: 나를 3m으로 선택한 친구들 -->
+                <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
+                  <div class="flex items-center justify-between pb-space-xs bg-error-container/30 p-space-sm rounded-xl">
+                    <div class="flex items-center gap-space-xs">
+                      <span class="material-symbols-outlined text-tertiary text-[20px]">notification_important</span>
+                      <span class="font-label-lg text-label-lg text-on-surface font-bold">② 나를 '3m(먼 거리)'으로 선택한 친구들</span>
+                    </div>
+                    <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary text-on-tertiary font-bold" id="fb-received-3m-count">0명</span>
+                  </div>
+                  <div class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1" id="fb-received-3m-list"></div>
+                </div>
+
+                <!-- Q3: 내가 1m으로 선택한 친구들 -->
+                <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
+                  <div class="flex items-center justify-between pb-space-xs bg-secondary-fixed/30 p-space-sm rounded-xl">
+                    <div class="flex items-center gap-space-xs">
+                      <span class="material-symbols-outlined text-secondary text-[20px]">volunteer_activism</span>
+                      <span class="font-label-lg text-label-lg text-on-surface font-bold">③ 내가 '1m'으로 선택한 친구들</span>
+                    </div>
+                    <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-bold" id="fb-given-1m-count">0명</span>
+                  </div>
+                  <div class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1" id="fb-given-1m-list"></div>
+                </div>
+
+                <!-- Q4: 내가 3m으로 선택한 친구들 -->
+                <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
+                  <div class="flex items-center justify-between pb-space-xs bg-surface-container-low p-space-sm rounded-xl">
+                    <div class="flex items-center gap-space-xs">
+                      <span class="material-symbols-outlined text-outline text-[20px]">social_distance</span>
+                      <span class="font-label-lg text-label-lg text-on-surface font-bold">④ 내가 '3m'으로 선택한 친구들</span>
+                    </div>
+                    <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-bold" id="fb-given-3m-count">0명</span>
+                  </div>
+                  <div class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1" id="fb-given-3m-list"></div>
+                </div>
+              </div>
+
+              <!-- Mini Personal Longitudinal Chart -->
+              <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
+                <div class="flex items-center justify-between flex-wrap gap-space-xs">
+                  <div class="flex items-center gap-space-xs">
+                    <span class="material-symbols-outlined text-primary text-[20px]">show_chart</span>
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface">회차별 개인 1m · 3m 수신 추이</h3>
+                  </div>
+                  <div class="flex items-center gap-space-md font-label-sm text-label-sm">
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span> 1m 수신</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span> 3m 수신</span>
+                  </div>
+                </div>
+                <svg aria-label="개인 회차별 추이 미니 차트" class="w-full h-40 overflow-visible" id="fb-mini-trend-svg" viewBox="0 0 540 150"></svg>
+              </div>
+
+              <!-- Teacher Observation & Counseling Notes (Supabase counseling_notes) -->
+              <div class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-xs">
+                  <div class="flex items-center gap-space-sm">
+                    <div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center shadow-xs">
+                      <span class="material-symbols-outlined text-[22px]">edit_note</span>
+                    </div>
+                    <div>
+                      <h3 class="font-headline-sm text-headline-sm text-on-surface">교사 관찰 및 상담 일지</h3>
+                      <p class="font-body-sm text-body-sm text-on-surface-variant">선택된 학생의 회차별 상담 기록을 DB에 안전하게 저장하고 히스토리를 관리합니다.</p>
+                    </div>
+                  </div>
+                  <span class="px-space-sm py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold" id="fb-note-round-badge">1회차 기록</span>
+                </div>
+
+                <div class="flex flex-col gap-space-sm no-print">
+                  <div class="flex items-center justify-between font-label-md text-label-md text-on-surface">
+                    <label for="fb-note-input">상담 내용 작성</label>
+                    <span class="text-on-surface-variant font-label-sm text-label-sm" id="fb-note-char-counter">0 / 1,000자</span>
+                  </div>
+                  <textarea class="w-full p-space-md rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/40 resize-none transition-all placeholder:text-on-surface-variant/60" id="fb-note-input" maxlength="1000" placeholder="학생과의 1:1 상담 내용, 교실 자리 배치 고려사항, 또래 중재 계획을 입력하세요..." rows="4"></textarea>
+                  <div class="flex flex-wrap items-center justify-between gap-space-sm">
+                    <div class="flex items-center gap-space-xs flex-wrap">
+                      <button class="font-label-sm text-label-sm px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors" data-note-template="[자리배치 배려] " type="button">+ 자리배치 팁</button>
+                      <button class="font-label-sm text-label-sm px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors" data-note-template="[학생 1:1 면담] " type="button">+ 면담 기록</button>
+                      <button class="font-label-sm text-label-sm px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition-colors" data-note-template="[학부모 소통] " type="button">+ 학부모 소통</button>
+                    </div>
+                    <button class="flex items-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-space-lg py-space-sm rounded-xl transition-all shadow-sm disabled:opacity-50" id="fb-save-note-btn" type="button">
+                      <span class="material-symbols-outlined text-[18px]">save</span>
+                      <span>기록 저장</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Saved History List -->
+                <div class="pt-space-sm border-t border-surface-container flex flex-col gap-space-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label-md text-label-md text-on-surface font-semibold">저장된 상담 히스토리</span>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant" id="fb-notes-count">0건</span>
+                  </div>
+                  <div class="flex flex-col gap-2" id="fb-notes-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- TAB 5: 소시오그램 네트워크 (Placeholder) -->
-      <section class="tab-panel hidden w-full px-margin-mobile md:px-margin py-space-xl" id="tab-sociogram-network">
-        <div class="max-w-3xl mx-auto bg-surface-container-lowest rounded-xl p-space-2xl shadow-sm text-center flex flex-col items-center gap-space-md">
-          <div class="w-14 h-14 rounded-2xl bg-primary-fixed flex items-center justify-center text-primary">
-            <span class="material-symbols-outlined text-[30px]">hub</span>
+      <!-- TAB 5: 소시오그램 네트워크 (@ref/teacher_5.html) -->
+      <section class="tab-panel hidden w-full px-margin-mobile md:px-margin py-space-lg" id="tab-sociogram-network">
+        <div class="flex flex-col gap-space-lg">
+          <!-- Header Section -->
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+            <div class="flex flex-col gap-space-xs">
+              <div class="flex items-center gap-space-xs">
+                <span class="px-space-sm py-0.5 rounded-full bg-surface-container font-label-sm text-label-sm text-primary font-semibold tracking-wide">SOCIOMETRIC DYNAMICS</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant" id="sg-round-label">1회차 검사 기반 실시간 네트워크</span>
+              </div>
+              <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">
+                학급 교우관계 소시오그램 네트워크 분석 <span class="text-primary font-headline-lg text-headline-lg">(방사형 네트워크 맵)</span>
+              </h1>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                노드 크기(1m 수신 수 비례)와 관계 유형별 테두리 색상, 화살표 연결망으로 학급 내 친밀 코어와 긴장·소외 지점을 탐색합니다.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-space-sm no-print">
+              <button class="flex items-center gap-space-xs px-space-md py-space-sm bg-surface-container hover:bg-surface-container-high text-on-surface rounded-xl font-label-md text-label-md transition-colors shadow-sm" id="sg-recluster-btn" type="button">
+                <span class="material-symbols-outlined text-[18px]">reorder</span>
+                <span>화면 초기화</span>
+              </button>
+              <button class="flex items-center gap-space-xs px-space-md py-space-sm bg-primary hover:bg-primary-container text-on-primary rounded-xl font-label-md text-label-md transition-all shadow-md" onclick="window.print()" type="button">
+                <span class="material-symbols-outlined text-[18px]">print</span>
+                <span>네트워크 인쇄</span>
+              </button>
+            </div>
           </div>
-          <span class="px-space-sm py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">다음 단계 구현 예정</span>
-          <h2 class="font-headline-lg text-headline-lg text-on-surface">소시오그램 네트워크</h2>
-          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-            학급 구성원 간의 친밀·중립·거리감 연결선을 2D 네트워크 그래프로 시각화하여 교우 집단 및 소외 징후를 직관적으로 탐색하는 화면이 다음 단계에서 연결될 예정입니다.
-          </p>
-          <button class="mt-space-sm px-space-lg py-space-sm rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors shadow-sm" data-jump-tab="class-summary" type="button">
-            학급 전체 종합 분석으로 돌아가기
-          </button>
+
+          <!-- Legend & Summary Strip -->
+          <div class="w-full bg-surface-container-lowest rounded-xl p-space-sm px-space-md shadow-sm flex flex-wrap items-center justify-between gap-space-sm">
+            <div class="flex flex-wrap items-center gap-space-sm font-label-sm text-label-sm">
+              <span class="px-space-sm py-1 rounded-lg bg-primary text-on-primary font-semibold" id="sg-total-nodes-badge">전체 0명</span>
+              <span class="px-space-sm py-1 rounded-lg bg-primary-fixed/50 text-primary font-semibold" id="sg-mutual-count-badge">상호 1m 0쌍</span>
+              <span class="px-space-sm py-1 rounded-lg bg-surface-container text-on-surface-variant font-semibold" id="sg-oneway-count-badge">단방향 1m 0선</span>
+              <span class="px-space-sm py-1 rounded-lg bg-error-container text-on-error-container font-semibold" id="sg-conflict-count-badge">3m 갈등 0선</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-space-md text-on-surface-variant font-label-sm text-label-sm">
+              <div class="flex items-center gap-space-xs">
+                <span class="w-4 h-1 bg-primary rounded-full"></span>
+                <span>양방향 1m (굵은 파란 실선)</span>
+              </div>
+              <div class="flex items-center gap-space-xs">
+                <span class="w-4 h-0.5 bg-sky-400"></span>
+                <span>단방향 1m (하늘색 화살표)</span>
+              </div>
+              <div class="flex items-center gap-space-xs">
+                <span class="w-4 h-0.5 border-t-2 border-dashed border-tertiary"></span>
+                <span>3m 갈등 (붉은 점선)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Workspace Grid: Canvas (8 cols) + Right Rail (4 cols) -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+            <!-- Central Interactive SVG Canvas -->
+            <div class="xl:col-span-8 flex flex-col gap-space-md">
+              <div class="relative w-full bg-surface-container-lowest rounded-xl shadow-md overflow-hidden select-none">
+                <!-- Top Overlay -->
+                <div class="absolute top-4 left-4 z-20 flex flex-col gap-1 pointer-events-none">
+                  <div class="flex items-center gap-space-xs bg-surface-container-lowest/90 backdrop-blur-md px-space-sm py-1 rounded-lg shadow-sm">
+                    <span class="material-symbols-outlined text-primary text-[18px]">adjust</span>
+                    <span class="font-label-md text-label-md text-on-surface">노드 드래그 이동 · 클릭 시 연결 하이라이트</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm pl-1 bg-surface-container-lowest/75 rounded px-1.5 py-0.5">
+                    <span class="w-2 h-2 rounded-full bg-primary"></span><span>인기형</span>
+                    <span class="w-2 h-2 rounded-full bg-secondary ml-1.5"></span><span>원만형</span>
+                    <span class="w-2 h-2 rounded-full bg-amber-500 ml-1.5"></span><span>관심필요</span>
+                    <span class="w-2 h-2 rounded-full bg-tertiary ml-1.5"></span><span>고립위험</span>
+                  </div>
+                </div>
+
+                <!-- Canvas Controls -->
+                <div class="absolute top-4 right-4 z-20 flex flex-col gap-1 bg-surface-container-lowest/95 backdrop-blur-md p-1 rounded-xl shadow-sm no-print">
+                  <button class="w-8 h-8 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface transition-colors" id="sg-zoom-in" title="확대" type="button">
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                  </button>
+                  <button class="w-8 h-8 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface transition-colors" id="sg-zoom-reset" title="중앙 초기화" type="button">
+                    <span class="material-symbols-outlined text-[18px]">filter_center_focus</span>
+                  </button>
+                  <button class="w-8 h-8 rounded-lg hover:bg-surface-container flex items-center justify-center text-on-surface transition-colors" id="sg-zoom-out" title="축소" type="button">
+                    <span class="material-symbols-outlined text-[18px]">remove</span>
+                  </button>
+                </div>
+
+                <!-- Interactive SVG Graph -->
+                <div class="w-full h-[620px] relative overflow-hidden flex items-center justify-center bg-surface-container-low/20" id="sg-graph-viewport">
+                  <svg class="w-full h-full cursor-grab active:cursor-grabbing" id="sg-network-svg" preserveAspectRatio="xMidYMid meet" viewBox="0 0 800 620"></svg>
+                </div>
+
+                <!-- Bottom Selected Node Banner -->
+                <div class="w-full bg-surface-container-low px-space-lg py-space-md flex flex-col md:flex-row items-center justify-between gap-space-sm border-t border-surface-container">
+                  <div class="flex items-center gap-space-md">
+                    <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-sm text-headline-sm font-bold shadow-sm shrink-0" id="sg-sel-avatar">
+                      전체
+                    </div>
+                    <div class="flex flex-col">
+                      <div class="flex items-center gap-space-xs flex-wrap">
+                        <span class="font-headline-sm text-headline-sm text-on-surface" id="sg-sel-name">노드를 클릭해 학생별 연결망을 확인하세요</span>
+                        <span class="px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold" id="sg-sel-badge">전체 보기</span>
+                      </div>
+                      <p class="font-body-sm text-body-sm text-on-surface-variant" id="sg-sel-desc">
+                        노드를 드래그하면 위치를 조정할 수 있고, 클릭하면 연결된 친구들만 강조 표시됩니다.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-space-md bg-surface-container-lowest px-space-md py-space-xs rounded-xl shadow-xs shrink-0">
+                    <div class="flex flex-col items-center">
+                      <span class="font-label-sm text-label-sm text-primary font-medium">수신 1m</span>
+                      <span class="font-headline-sm text-headline-sm text-primary font-bold" id="sg-sel-in1m">-</span>
+                    </div>
+                    <div class="h-6 w-[1px] bg-surface-container"></div>
+                    <div class="flex flex-col items-center">
+                      <span class="font-label-sm text-label-sm text-secondary font-medium">발신 1m</span>
+                      <span class="font-headline-sm text-headline-sm text-secondary font-bold" id="sg-sel-out1m">-</span>
+                    </div>
+                    <div class="h-6 w-[1px] bg-surface-container"></div>
+                    <div class="flex flex-col items-center">
+                      <span class="font-label-sm text-label-sm text-tertiary font-medium">수신 3m</span>
+                      <span class="font-headline-sm text-headline-sm text-tertiary font-bold" id="sg-sel-in3m">-</span>
+                    </div>
+                    <div class="h-6 w-[1px] bg-surface-container"></div>
+                    <div class="flex flex-col items-center">
+                      <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">상호 1m</span>
+                      <span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="sg-sel-mutual">-</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Edge Filter Checkboxes + Selected Node Details + Network Dynamics -->
+            <div class="xl:col-span-4 flex flex-col gap-space-md">
+              <!-- Card 1: 연결선 필터 체크박스 -->
+              <div class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
+                <div class="flex items-center gap-space-xs">
+                  <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[20px]">filter_alt</span>
+                  </div>
+                  <h2 class="font-headline-sm text-headline-sm text-on-surface">연결선 필터</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-2 pt-1">
+                  <label class="flex items-center gap-space-sm p-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+                    <input class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer" id="sg-filter-mutual-only" type="checkbox" />
+                    <span class="w-3 h-1 bg-primary rounded-full"></span>
+                    <span class="font-label-md text-label-md text-on-surface">상호 친밀 1m만 보기</span>
+                  </label>
+                  <label class="flex items-center gap-space-sm p-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+                    <input checked class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer" id="sg-filter-oneway-1m" type="checkbox" />
+                    <span class="w-3 h-0.5 bg-sky-400"></span>
+                    <span class="font-label-md text-label-md text-on-surface">단방향 1m 보기</span>
+                  </label>
+                  <label class="flex items-center gap-space-sm p-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+                    <input checked class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer" id="sg-filter-3m" type="checkbox" />
+                    <span class="w-3 h-0.5 border-t-2 border-dashed border-tertiary"></span>
+                    <span class="font-label-md text-label-md text-on-surface">갈등 3m 보기</span>
+                  </label>
+                  <label class="flex items-center gap-space-sm p-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container cursor-pointer transition-colors">
+                    <input checked class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer" id="sg-filter-hide-2m" type="checkbox" />
+                    <span class="w-3 h-0.5 bg-outline-variant"></span>
+                    <span class="font-label-md text-label-md text-on-surface">2m 숨기기</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Card 2: 선택 학생 상세 중심성 및 사유 요약 -->
+              <div class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
+                <div class="flex items-center justify-between gap-space-xs">
+                  <div class="flex items-center gap-space-xs">
+                    <div class="w-8 h-8 rounded-lg bg-secondary-fixed/50 flex items-center justify-center text-secondary">
+                      <span class="material-symbols-outlined text-[20px]">person_pin_circle</span>
+                    </div>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface" id="sg-detail-name">선택 학생 상세 정보</h2>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold" id="sg-detail-badge">미선택</span>
+                </div>
+                <div class="p-space-sm rounded-xl bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant" id="sg-detail-stats">
+                  그래프에서 학생 노드를 클릭하면 연결 중심성(수신/발신 1m, 3m 건수)과 사유 요약이 표시됩니다.
+                </div>
+                <div class="flex flex-col gap-1.5 max-h-52 overflow-y-auto pr-1" id="sg-detail-reasons"></div>
+                <button class="hidden w-full py-2 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md transition-colors no-print" id="sg-jump-feedback-btn" type="button">
+                  이 학생의 개별 심층 피드백 &amp; 상담 일지 열기
+                </button>
+              </div>
+
+              <!-- Card 3: 네트워크 역학 종합 지표 -->
+              <div class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-space-xs">
+                    <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-[20px]">analytics</span>
+                    </div>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface">네트워크 역학 종합 지표</h2>
+                  </div>
+                </div>
+                <div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label-md text-label-md text-on-surface-variant">친밀 네트워크 밀집도 (1m 기준)</span>
+                    <span class="font-headline-sm text-headline-sm text-primary font-bold" id="sg-density-val">0%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+                    <div class="h-full bg-primary rounded-full transition-all" id="sg-density-bar" style="width: 0%;"></div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-space-xs">
+                  <div class="p-space-sm rounded-xl bg-error-container/40 flex flex-col items-center text-center">
+                    <span class="font-label-sm text-label-sm text-tertiary font-medium">고립 위험</span>
+                    <span class="font-headline-md text-headline-md text-tertiary font-bold mt-1" id="sg-iso-count">0명</span>
+                  </div>
+                  <div class="p-space-sm rounded-xl bg-surface-container flex flex-col items-center text-center">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">3m 긴장선</span>
+                    <span class="font-headline-md text-headline-md text-error font-bold mt-1" id="sg-conflict-pair-count">0선</span>
+                  </div>
+                  <div class="p-space-sm rounded-xl bg-secondary-fixed/30 flex flex-col items-center text-center">
+                    <span class="font-label-sm text-label-sm text-secondary font-medium">상호 1m</span>
+                    <span class="font-headline-md text-headline-md text-secondary font-bold mt-1" id="sg-mutual-pair-count">0쌍</span>
+                  </div>
+                </div>
+                <div class="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-label-md text-label-md text-on-surface font-semibold">관계 분포 요약</span>
+                    <div class="flex items-center gap-space-xs font-label-sm text-label-sm">
+                      <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                      <span class="text-on-surface-variant" id="sg-dist-mutual">상호 친밀 0%</span>
+                    </div>
+                    <div class="flex items-center gap-space-xs font-label-sm text-label-sm">
+                      <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                      <span class="text-on-surface-variant" id="sg-dist-oneway">단방향 1m 0%</span>
+                    </div>
+                    <div class="flex items-center gap-space-xs font-label-sm text-label-sm">
+                      <span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+                      <span class="text-on-surface-variant" id="sg-dist-conflict">거리 3m 0%</span>
+                    </div>
+                  </div>
+                  <div class="relative w-20 h-20 flex items-center justify-center">
+                    <svg class="w-20 h-20 transform -rotate-90" id="sg-donut-svg" viewBox="0 0 36 36"></svg>
+                    <span class="absolute font-label-md text-label-md font-bold text-on-surface" id="sg-donut-center">0%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -1001,23 +1577,122 @@
       const panelTensionList = document.getElementById("panel-tension-list");
       const panelIsolationCount = document.getElementById("panel-isolation-count");
       const panelIsolationList = document.getElementById("panel-isolation-list");
-      const individualFeedbackPlaceholderDesc = document.getElementById("individual-feedback-placeholder-desc");
+
+      // Tab 3 Trend Analytics elements
+      const trendClassStatus = document.getElementById("trend-class-status");
+      const trendKpiBondVal = document.getElementById("trend-kpi-bond-val");
+      const trendKpiBondDelta = document.getElementById("trend-kpi-bond-delta");
+      const trendKpiBondSub = document.getElementById("trend-kpi-bond-sub");
+      const trendKpiConversionVal = document.getElementById("trend-kpi-conversion-val");
+      const trendKpiConversionDelta = document.getElementById("trend-kpi-conversion-delta");
+      const trendKpiConversionSub = document.getElementById("trend-kpi-conversion-sub");
+      const trendKpiCareVal = document.getElementById("trend-kpi-care-val");
+      const trendKpiCareDelta = document.getElementById("trend-kpi-care-delta");
+      const trendKpiCareSub = document.getElementById("trend-kpi-care-sub");
+      const trendBondSvg = document.getElementById("trend-bond-svg");
+      const trendBondInsight = document.getElementById("trend-bond-insight");
+      const trendRatioSvg = document.getElementById("trend-ratio-svg");
+      const trendRatioInsight = document.getElementById("trend-ratio-insight");
+      const trendTableSubtitle = document.getElementById("trend-table-subtitle");
+      const trendGrowthTbody = document.getElementById("trend-growth-tbody");
+
+      // Tab 4 Individual Feedback & Counseling Notes elements
+      const fbStudentCount = document.getElementById("fb-student-count");
+      const fbSearchInput = document.getElementById("fb-search-input");
+      const fbTypeFilter = document.getElementById("fb-type-filter");
+      const fbStudentList = document.getElementById("fb-student-list");
+      const fbAvatarInitial = document.getElementById("fb-avatar-initial");
+      const fbStudentName = document.getElementById("fb-student-name");
+      const fbStudentNumberBadge = document.getElementById("fb-student-number-badge");
+      const fbTypeBadge = document.getElementById("fb-type-badge");
+      const fbSummaryText = document.getElementById("fb-summary-text");
+      const fbStat1m = document.getElementById("fb-stat-1m");
+      const fbStat2m = document.getElementById("fb-stat-2m");
+      const fbStat3m = document.getElementById("fb-stat-3m");
+      const fbStatMutual = document.getElementById("fb-stat-mutual");
+      const fbReceived1mCount = document.getElementById("fb-received-1m-count");
+      const fbReceived1mList = document.getElementById("fb-received-1m-list");
+      const fbReceived3mCount = document.getElementById("fb-received-3m-count");
+      const fbReceived3mList = document.getElementById("fb-received-3m-list");
+      const fbGiven1mCount = document.getElementById("fb-given-1m-count");
+      const fbGiven1mList = document.getElementById("fb-given-1m-list");
+      const fbGiven3mCount = document.getElementById("fb-given-3m-count");
+      const fbGiven3mList = document.getElementById("fb-given-3m-list");
+      const fbMiniTrendSvg = document.getElementById("fb-mini-trend-svg");
+      const fbNoteRoundBadge = document.getElementById("fb-note-round-badge");
+      const fbNoteCharCounter = document.getElementById("fb-note-char-counter");
+      const fbNoteInput = document.getElementById("fb-note-input");
+      const fbSaveNoteBtn = document.getElementById("fb-save-note-btn");
+      const fbNotesCount = document.getElementById("fb-notes-count");
+      const fbNotesList = document.getElementById("fb-notes-list");
+
+      // Tab 5 Sociogram Network elements
+      const sgRoundLabel = document.getElementById("sg-round-label");
+      const sgReclusterBtn = document.getElementById("sg-recluster-btn");
+      const sgTotalNodesBadge = document.getElementById("sg-total-nodes-badge");
+      const sgMutualCountBadge = document.getElementById("sg-mutual-count-badge");
+      const sgOnewayCountBadge = document.getElementById("sg-oneway-count-badge");
+      const sgConflictCountBadge = document.getElementById("sg-conflict-count-badge");
+      const sgGraphViewport = document.getElementById("sg-graph-viewport");
+      const sgNetworkSvg = document.getElementById("sg-network-svg");
+      const sgZoomInBtn = document.getElementById("sg-zoom-in");
+      const sgZoomResetBtn = document.getElementById("sg-zoom-reset");
+      const sgZoomOutBtn = document.getElementById("sg-zoom-out");
+      const sgSelAvatar = document.getElementById("sg-sel-avatar");
+      const sgSelName = document.getElementById("sg-sel-name");
+      const sgSelBadge = document.getElementById("sg-sel-badge");
+      const sgSelDesc = document.getElementById("sg-sel-desc");
+      const sgSelIn1m = document.getElementById("sg-sel-in1m");
+      const sgSelOut1m = document.getElementById("sg-sel-out1m");
+      const sgSelIn3m = document.getElementById("sg-sel-in3m");
+      const sgSelMutual = document.getElementById("sg-sel-mutual");
+      const sgFilterMutualOnly = document.getElementById("sg-filter-mutual-only");
+      const sgFilterOneway1m = document.getElementById("sg-filter-oneway-1m");
+      const sgFilter3m = document.getElementById("sg-filter-3m");
+      const sgFilterHide2m = document.getElementById("sg-filter-hide-2m");
+      const sgDetailName = document.getElementById("sg-detail-name");
+      const sgDetailBadge = document.getElementById("sg-detail-badge");
+      const sgDetailStats = document.getElementById("sg-detail-stats");
+      const sgDetailReasons = document.getElementById("sg-detail-reasons");
+      const sgJumpFeedbackBtn = document.getElementById("sg-jump-feedback-btn");
+      const sgDensityVal = document.getElementById("sg-density-val");
+      const sgDensityBar = document.getElementById("sg-density-bar");
+      const sgIsoCount = document.getElementById("sg-iso-count");
+      const sgConflictPairCount = document.getElementById("sg-conflict-pair-count");
+      const sgMutualPairCount = document.getElementById("sg-mutual-pair-count");
+      const sgDistMutual = document.getElementById("sg-dist-mutual");
+      const sgDistOneway = document.getElementById("sg-dist-oneway");
+      const sgDistConflict = document.getElementById("sg-dist-conflict");
+      const sgDonutSvg = document.getElementById("sg-donut-svg");
+      const sgDonutCenter = document.getElementById("sg-donut-center");
 
       // State
       const PAGE_SIZE = 15;
       const CHOSUNG = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
 
+      let currentUser = null;
       let activeClass = null;
       let classStudents = [];
       let allResponses = [];
       let placementsByResponseId = {};
       let currentRound = 1;
+      let currentAnalytics = null;
       let currentRows = [];
       let filteredRows = [];
       let currentPage = 1;
       let currentTab = "class-summary";
       let isAnomalyHighlightActive = false;
       let latestIssuedCodes = [];
+      let selectedFeedbackStudentId = null;
+      let counselingNotesCache = {};
+      let sgState = {
+        zoom: 1,
+        selectedId: null,
+        positions: {},
+        nodesById: {},
+        edges: [],
+        metricsById: {}
+      };
 
       function showAuthError(message) {
         loadingMessage.textContent = message;
@@ -1801,10 +2476,11 @@
       });
 
       function openIndividualFeedbackForStudent(student) {
-        if (individualFeedbackPlaceholderDesc) {
-          individualFeedbackPlaceholderDesc.textContent =
-            `선택된 학생: ${student.studentNumber}번 ${student.name} — 개별 학생이 받은 마음거리 배치 내역, 서술형 피드백 요약, 담임 교사 상담 가이드를 상세히 조회하는 화면이 다음 단계에서 연결될 예정입니다.`;
+        const sid = student?.id || student?.student?.id;
+        if (sid) {
+          selectedFeedbackStudentId = String(sid);
         }
+        renderIndividualFeedbackTab();
         switchTab("individual-feedback");
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -2293,6 +2969,1421 @@
         applyAnomalyHighlightState();
       }
 
+      // Shared SVG helper
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      function createSvgEl(tag, attrs = {}) {
+        const el = document.createElementNS(SVG_NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+        return el;
+      }
+
+      function getPopulatedRounds() {
+        const roundSet = new Set();
+        allResponses.forEach((r) => {
+          const hasData = (placementsByResponseId[String(r.id)] || []).length > 0 || r.status === "submitted";
+          if (hasData) {
+            roundSet.add(getResponseRound(r));
+          }
+        });
+        if (roundSet.size === 0) {
+          allResponses.forEach((r) => roundSet.add(getResponseRound(r)));
+        }
+        if (roundSet.size === 0) {
+          roundSet.add(currentRound || 1);
+        }
+        return Array.from(roundSet).sort((a, b) => a - b);
+      }
+
+      function renderSvgLineChart(svgEl, { rounds, series, yMin = 0, yMax = 100, height = 220, width = 540, unit = "" }) {
+        svgEl.replaceChildren();
+        const padLeft = 44;
+        const padRight = 26;
+        const padTop = 22;
+        const padBottom = 32;
+        const plotW = width - padLeft - padRight;
+        const plotH = height - padTop - padBottom;
+        const baseBottom = padTop + plotH;
+
+        const safeMax = Math.max(yMax, yMin + 1);
+        const gridSteps = 4;
+        for (let i = 0; i <= gridSteps; i += 1) {
+          const ratio = i / gridSteps;
+          const y = baseBottom - ratio * plotH;
+          const val = Math.round(yMin + ratio * (safeMax - yMin));
+          svgEl.appendChild(createSvgEl("line", {
+            x1: padLeft,
+            x2: width - padRight,
+            y1: y,
+            y2: y,
+            stroke: i === 0 ? "#c2c6d6" : "#dce9ff",
+            "stroke-dasharray": i === 0 ? "" : "3,3"
+          }));
+          const label = createSvgEl("text", {
+            x: padLeft - 8,
+            y: y + 4,
+            "text-anchor": "end",
+            fill: "#727785",
+            "font-size": "10",
+            "font-weight": "500"
+          });
+          label.textContent = `${val}${unit}`;
+          svgEl.appendChild(label);
+        }
+
+        const xPositions = rounds.map((_, idx) => {
+          if (rounds.length === 1) return padLeft + plotW / 2;
+          return padLeft + (idx / (rounds.length - 1)) * plotW;
+        });
+
+        rounds.forEach((rn, idx) => {
+          const isLatest = idx === rounds.length - 1;
+          const x = xPositions[idx];
+          const txt = createSvgEl("text", {
+            x,
+            y: height - 10,
+            "text-anchor": "middle",
+            fill: isLatest ? "#0058be" : "#0b1c30",
+            "font-size": "11",
+            "font-weight": isLatest ? "700" : "600"
+          });
+          txt.textContent = isLatest && rounds.length > 1 ? `${rn}회차 (최신)` : `${rn}회차`;
+          svgEl.appendChild(txt);
+        });
+
+        series.forEach((s) => {
+          const pts = s.values.map((v, idx) => {
+            const clamped = Math.max(yMin, Math.min(safeMax, v));
+            const y = baseBottom - ((clamped - yMin) / (safeMax - yMin)) * plotH;
+            return { x: xPositions[idx], y, val: v };
+          });
+
+          if (pts.length > 1) {
+            const polyline = createSvgEl("polyline", {
+              fill: "none",
+              stroke: s.color,
+              "stroke-width": s.width || 2.8,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round",
+              points: pts.map((p) => `${p.x},${p.y}`).join(" ")
+            });
+            if (s.dashed) polyline.setAttribute("stroke-dasharray", "5,4");
+            svgEl.appendChild(polyline);
+          }
+
+          pts.forEach((p, idx) => {
+            const isLast = idx === pts.length - 1;
+            svgEl.appendChild(createSvgEl("circle", {
+              cx: p.x,
+              cy: p.y,
+              r: isLast ? 5.5 : 4.5,
+              fill: isLast ? s.color : "#ffffff",
+              stroke: isLast ? "#ffffff" : s.color,
+              "stroke-width": isLast ? 2 : 2.5
+            }));
+
+            const tag = createSvgEl("text", {
+              x: p.x,
+              y: Math.max(12, p.y - 10 + (s.labelOffsetY || 0)),
+              "text-anchor": "middle",
+              fill: s.color,
+              "font-size": "10",
+              "font-weight": "700"
+            });
+            tag.textContent = `${p.val}${s.unit || ""}`;
+            svgEl.appendChild(tag);
+          });
+        });
+      }
+
+      // =====================================================
+      // TAB 3: 누적 추이 분석 (Longitudinal Trend Analytics)
+      // =====================================================
+      function renderTrendAnalytics() {
+        const rounds = getPopulatedRounds();
+        const roundAnalyticsList = rounds.map((rn) => ({
+          round: rn,
+          data: computeRoundAnalytics(rn)
+        }));
+
+        const firstEntry = roundAnalyticsList[0];
+        const latestEntry = roundAnalyticsList[roundAnalyticsList.length - 1];
+        const prevEntry = roundAnalyticsList.length >= 2
+          ? roundAnalyticsList[roundAnalyticsList.length - 2]
+          : null;
+
+        const classLabel = activeClass?.class_name || "우리 반";
+        trendClassStatus.textContent = `${classLabel} · 총 ${rounds.length}개 회차(${rounds.join(", ")}회차) 누적 분석`;
+
+        // KPI 1: 누적 학급 끈끈이 지수 변화
+        const latestBond = latestEntry.data.bondScore;
+        trendKpiBondVal.textContent = `${latestBond.toLocaleString()}점`;
+        if (prevEntry) {
+          const diff = latestBond - prevEntry.data.bondScore;
+          if (diff > 0) {
+            trendKpiBondDelta.textContent = `▲ +${diff}점`;
+            trendKpiBondDelta.className = "font-label-sm text-label-sm text-secondary font-semibold";
+          } else if (diff < 0) {
+            trendKpiBondDelta.textContent = `▼ ${diff}점`;
+            trendKpiBondDelta.className = "font-label-sm text-label-sm text-tertiary font-semibold";
+          } else {
+            trendKpiBondDelta.textContent = "변동 없음";
+            trendKpiBondDelta.className = "font-label-sm text-label-sm text-on-surface-variant font-semibold";
+          }
+          trendKpiBondSub.textContent = `${prevEntry.round}회차(${prevEntry.data.bondScore}점) 대비 ${latestEntry.round}회차`;
+        } else {
+          trendKpiBondDelta.textContent = "첫 회차 기준 데이터";
+          trendKpiBondDelta.className = "font-label-sm text-label-sm text-primary font-semibold";
+          trendKpiBondSub.textContent = `${latestEntry.round}회차 기준 (1m ${latestEntry.data.total1m}건 × 3점)`;
+        }
+
+        // KPI 2: 긍정 관계(1m) 전환율 (이전 회차 2m/3m -> 최신 회차 1m)
+        if (prevEntry) {
+          const buildDistMap = (latestResps) => {
+            const m = {};
+            Object.entries(latestResps).forEach(([evalId, resp]) => {
+              m[evalId] = {};
+              (placementsByResponseId[String(resp.id)] || []).forEach((p) => {
+                const d = normalizeDistance(p.distance);
+                if (d) m[evalId][String(p.target_student_id)] = d;
+              });
+            });
+            return m;
+          };
+
+          const prevMap = buildDistMap(prevEntry.data.latestResponseByStudent);
+          const currMap = buildDistMap(latestEntry.data.latestResponseByStudent);
+          let eligible = 0;
+          let converted = 0;
+
+          Object.entries(prevMap).forEach(([evalId, targets]) => {
+            Object.entries(targets).forEach(([targetId, prevDist]) => {
+              if (prevDist === "2m" || prevDist === "3m") {
+                eligible += 1;
+                if (currMap[evalId]?.[targetId] === "1m") {
+                  converted += 1;
+                }
+              }
+            });
+          });
+
+          const convPct = eligible > 0 ? Math.round((converted / eligible) * 100) : 0;
+          trendKpiConversionVal.textContent = `${convPct}%`;
+          trendKpiConversionDelta.textContent = `${converted} / ${eligible}건`;
+          trendKpiConversionSub.textContent = `${prevEntry.round}회차 2m·3m → ${latestEntry.round}회차 1m 전환`;
+        } else {
+          trendKpiConversionVal.textContent = "0%";
+          trendKpiConversionDelta.textContent = "비교 회차 대기 중";
+          trendKpiConversionSub.textContent = "2회차 이상 응답 시 자동 계산됩니다";
+        }
+
+        // KPI 3: 주의 관찰 대상 변화 (1회차 대비 최신 회차 집중 케어 대상)
+        const careFirst = firstEntry.data.rows.filter((r) => r.needsCare).length;
+        const careLatest = latestEntry.data.rows.filter((r) => r.needsCare).length;
+        trendKpiCareVal.textContent = `${careLatest}명`;
+        if (roundAnalyticsList.length >= 2) {
+          const careDiff = careLatest - careFirst;
+          if (careDiff < 0) {
+            trendKpiCareDelta.textContent = `${Math.abs(careDiff)}명 감소`;
+            trendKpiCareDelta.className = "font-label-sm text-label-sm text-secondary font-semibold";
+          } else if (careDiff > 0) {
+            trendKpiCareDelta.textContent = `+${careDiff}명 증가`;
+            trendKpiCareDelta.className = "font-label-sm text-label-sm text-tertiary font-semibold";
+          } else {
+            trendKpiCareDelta.textContent = "변동 없음";
+            trendKpiCareDelta.className = "font-label-sm text-label-sm text-on-surface-variant font-semibold";
+          }
+          trendKpiCareSub.textContent = `${firstEntry.round}회차(${careFirst}명) → ${latestEntry.round}회차(${careLatest}명)`;
+        } else {
+          trendKpiCareDelta.textContent = "첫 회차 기준";
+          trendKpiCareDelta.className = "font-label-sm text-label-sm text-on-surface-variant font-semibold";
+          trendKpiCareSub.textContent = "1m 0회 또는 3m 3회 이상 대상";
+        }
+
+        // Chart 1: 학급 끈끈이 점수 & 학생 평균 추이
+        const bondValues = roundAnalyticsList.map((e) => e.data.bondScore);
+        const avgBondValues = roundAnalyticsList.map((e) =>
+          e.data.totalStudents > 0 ? Math.round((e.data.bondScore / e.data.totalStudents) * 10) / 10 : 0
+        );
+        const maxBond = Math.max(30, ...bondValues);
+        const niceMaxBond = Math.ceil((maxBond * 1.2) / 10) * 10;
+
+        renderSvgLineChart(trendBondSvg, {
+          rounds,
+          yMin: 0,
+          yMax: niceMaxBond,
+          series: [
+            { color: "#2170e4", values: bondValues, unit: "점", labelOffsetY: -2 },
+            { color: "#006c49", values: avgBondValues, unit: "평균", dashed: true, width: 2.2, labelOffsetY: 14 }
+          ]
+        });
+
+        trendBondInsight.textContent = prevEntry
+          ? `${prevEntry.round}회차 대비 ${latestEntry.round}회차 학급 끈끈이 점수가 ${latestBond - prevEntry.data.bondScore >= 0 ? "+" : ""}${latestBond - prevEntry.data.bondScore}점 변화했으며, 학생 1인당 평균 ${avgBondValues[avgBondValues.length - 1]}점입니다.`
+          : `${latestEntry.round}회차 기준 학급 끈끈이 점수는 ${latestBond}점(학생 평균 ${avgBondValues[0]}점)입니다.`;
+
+        // Chart 2: 긍정(1m)·갈등(3m) 비율 및 응답률 추이
+        const posRatios = roundAnalyticsList.map((e) => {
+          const t = e.data.totalInterest;
+          return t > 0 ? Math.round((e.data.total1m / t) * 100) : 0;
+        });
+        const negRatios = roundAnalyticsList.map((e) => {
+          const t = e.data.totalInterest;
+          return t > 0 ? Math.round((e.data.total3m / t) * 100) : 0;
+        });
+        const respRatios = roundAnalyticsList.map((e) =>
+          e.data.totalStudents > 0 ? Math.round((e.data.submittedCount / e.data.totalStudents) * 100) : 0
+        );
+
+        renderSvgLineChart(trendRatioSvg, {
+          rounds,
+          yMin: 0,
+          yMax: 100,
+          unit: "%",
+          series: [
+            { color: "#0058be", values: posRatios, unit: "%", labelOffsetY: -2 },
+            { color: "#ba1a1a", values: negRatios, unit: "%", labelOffsetY: 14 },
+            { color: "#006c49", values: respRatios, unit: "%", dashed: true, width: 2, labelOffsetY: -12 }
+          ]
+        });
+
+        const latestPosPct = posRatios[posRatios.length - 1];
+        const latestNegPct = negRatios[negRatios.length - 1];
+        trendRatioInsight.textContent =
+          `최신 ${latestEntry.round}회차 전체 배치 중 긍정(1m) 비율은 ${latestPosPct}%, 거리감/갈등(3m) 비율은 ${latestNegPct}%이며 응답률은 ${respRatios[respRatios.length - 1]}%입니다.`;
+
+        // Student Growth Tracking Table
+        trendTableSubtitle.textContent = roundAnalyticsList.length >= 2
+          ? `${firstEntry.round}회차 대비 ${latestEntry.round}회차 학생별 1m·3m 수신 변화와 관계 유형 이동을 비교합니다.`
+          : `${latestEntry.round}회차 기준 학생별 초기 기준선입니다. 다음 회차 검사가 누적되면 성장 변화가 자동 계산됩니다.`;
+
+        trendGrowthTbody.replaceChildren();
+        const firstMap = {};
+        firstEntry.data.rows.forEach((r) => { firstMap[String(r.id)] = r; });
+        const latestMap = {};
+        latestEntry.data.rows.forEach((r) => { latestMap[String(r.id)] = r; });
+
+        const sortedStudents = [...classStudents].sort((a, b) => (Number(a.student_number) || 0) - (Number(b.student_number) || 0));
+        if (sortedStudents.length === 0) {
+          const emptyTr = document.createElement("tr");
+          const emptyTd = document.createElement("td");
+          emptyTd.colSpan = 7;
+          emptyTd.className = "py-space-xl text-center text-on-surface-variant";
+          emptyTd.textContent = "학급에 등록된 학생이 없습니다.";
+          emptyTr.appendChild(emptyTd);
+          trendGrowthTbody.appendChild(emptyTr);
+          return;
+        }
+
+        sortedStudents.forEach((student) => {
+          const sid = String(student.id);
+          const r1 = firstMap[sid] || { posCount: 0, negCount: 0, type: "원만형", needsCare: false };
+          const rN = latestMap[sid] || { posCount: 0, negCount: 0, type: "원만형", needsCare: false };
+
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-surface-container-low/60 transition-colors";
+
+          // 1. 번호
+          const tdNum = document.createElement("td");
+          tdNum.className = "py-3 px-space-md text-center font-semibold text-on-surface-variant";
+          tdNum.textContent = String(student.student_number);
+          tr.appendChild(tdNum);
+
+          // 2. 이름
+          const tdName = document.createElement("td");
+          tdName.className = "py-3 px-space-md font-semibold text-on-surface";
+          tdName.textContent = student.name;
+          tr.appendChild(tdName);
+
+          // 3. 1m 수신 변화
+          const tdPos = document.createElement("td");
+          tdPos.className = "py-3 px-space-md text-center";
+          const posDiff = rN.posCount - r1.posCount;
+          if (roundAnalyticsList.length >= 2) {
+            const diffBadge = posDiff > 0
+              ? `<span class="ml-1 text-secondary font-bold">▲+${posDiff}</span>`
+              : posDiff < 0
+                ? `<span class="ml-1 text-tertiary font-bold">▼${posDiff}</span>`
+                : `<span class="ml-1 text-outline">-</span>`;
+            tdPos.innerHTML = `<span class="text-on-surface-variant">${r1.posCount}</span> → <span class="font-bold text-primary">${rN.posCount}</span>${diffBadge}`;
+          } else {
+            tdPos.innerHTML = `<span class="font-bold text-primary">${rN.posCount}건</span>`;
+          }
+          tr.appendChild(tdPos);
+
+          // 4. 3m 수신 변화
+          const tdNeg = document.createElement("td");
+          tdNeg.className = "py-3 px-space-md text-center";
+          const negDiff = rN.negCount - r1.negCount;
+          if (roundAnalyticsList.length >= 2) {
+            const diffBadge = negDiff > 0
+              ? `<span class="ml-1 text-tertiary font-bold">▲+${negDiff}</span>`
+              : negDiff < 0
+                ? `<span class="ml-1 text-secondary font-bold">▼${negDiff}</span>`
+                : `<span class="ml-1 text-outline">-</span>`;
+            tdNeg.innerHTML = `<span class="text-on-surface-variant">${r1.negCount}</span> → <span class="font-bold ${rN.negCount >= 3 ? "text-tertiary" : "text-on-surface"}">${rN.negCount}</span>${diffBadge}`;
+          } else {
+            tdNeg.innerHTML = `<span class="font-bold ${rN.negCount >= 3 ? "text-tertiary" : "text-on-surface"}">${rN.negCount}건</span>`;
+          }
+          tr.appendChild(tdNeg);
+
+          // 5. 유형 변화
+          const tdType = document.createElement("td");
+          tdType.className = "py-3 px-space-md text-center";
+          if (roundAnalyticsList.length >= 2 && r1.type !== rN.type) {
+            tdType.innerHTML = `<span class="px-2 py-0.5 rounded-full text-label-sm font-semibold ${getTypeBadgeClass(r1.type)}">${r1.type}</span> → <span class="px-2 py-0.5 rounded-full text-label-sm font-semibold ${getTypeBadgeClass(rN.type)}">${rN.type}</span>`;
+          } else {
+            tdType.innerHTML = `<span class="px-2 py-0.5 rounded-full text-label-sm font-semibold ${getTypeBadgeClass(rN.type)}">${rN.type}</span>`;
+          }
+          tr.appendChild(tdType);
+
+          // 6. 성장 상태
+          const tdGrowth = document.createElement("td");
+          tdGrowth.className = "py-3 px-space-md text-center";
+          let statusText = "안정 유지";
+          let statusClass = "bg-surface-container-high text-on-surface";
+          if (roundAnalyticsList.length < 2) {
+            statusText = rN.needsCare ? "집중 관찰" : "기준선 설정";
+            statusClass = rN.needsCare ? "bg-error-container text-error" : "bg-surface-container text-on-surface-variant";
+          } else if (rN.needsCare && !r1.needsCare) {
+            statusText = "집중 케어 전환";
+            statusClass = "bg-error-container text-error";
+          } else if (!rN.needsCare && r1.needsCare) {
+            statusText = "관계 회복";
+            statusClass = "bg-secondary-fixed/60 text-secondary";
+          } else if (posDiff > 0 && negDiff <= 0) {
+            statusText = "관계 확장";
+            statusClass = "bg-secondary-fixed/60 text-secondary";
+          } else if (rN.needsCare) {
+            statusText = "지속 케어 필요";
+            statusClass = "bg-tertiary-fixed text-tertiary";
+          }
+          const statusSpan = document.createElement("span");
+          statusSpan.className = `px-space-sm py-0.5 rounded-full font-label-sm text-label-sm font-semibold ${statusClass}`;
+          statusSpan.textContent = statusText;
+          tdGrowth.appendChild(statusSpan);
+          tr.appendChild(tdGrowth);
+
+          // 7. 심층 분석 버튼
+          const tdAction = document.createElement("td");
+          tdAction.className = "py-3 px-space-md text-center no-print";
+          const viewBtn = document.createElement("button");
+          viewBtn.type = "button";
+          viewBtn.className = "px-2.5 py-1 rounded-lg bg-surface-container hover:bg-primary hover:text-on-primary text-primary font-label-sm text-label-sm font-semibold transition-colors";
+          viewBtn.textContent = "상세 보기";
+          viewBtn.addEventListener("click", () => openIndividualFeedbackForStudent(student));
+          tdAction.appendChild(viewBtn);
+          tr.appendChild(tdAction);
+
+          trendGrowthTbody.appendChild(tr);
+        });
+      }
+
+      // =====================================================
+      // TAB 4: 학생 개별 심층 피드백 & 상담 노트
+      // =====================================================
+      function renderVoiceQuadrantList(containerEl, countEl, items, emptyText, tone) {
+        countEl.textContent = `${items.length}명`;
+        containerEl.replaceChildren();
+        if (items.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "py-space-md text-center font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low/50 rounded-xl";
+          empty.textContent = emptyText;
+          containerEl.appendChild(empty);
+          return;
+        }
+
+        const cardBg = tone === "danger"
+          ? "bg-error-container/15 hover:bg-error-container/25"
+          : "bg-surface-container-low/70 hover:bg-surface-container-low";
+
+        items.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = `p-space-sm px-space-md rounded-xl ${cardBg} transition-colors flex flex-col gap-1`;
+
+          const top = document.createElement("div");
+          top.className = "flex items-center justify-between gap-space-xs";
+
+          const who = document.createElement("span");
+          who.className = "font-label-md text-label-md font-bold text-on-surface";
+          who.textContent = `${item.studentNumber}번 ${item.name}`;
+
+          const badge = document.createElement("span");
+          badge.className = tone === "danger"
+            ? "font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary-fixed text-tertiary font-semibold"
+            : "font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-primary font-semibold";
+          badge.textContent = item.distLabel;
+
+          top.appendChild(who);
+          top.appendChild(badge);
+
+          const reasonP = document.createElement("p");
+          reasonP.className = "font-body-sm text-body-sm text-on-surface-variant leading-relaxed";
+          reasonP.textContent = item.reason ? `"${item.reason}"` : "작성된 세부 사유 없음";
+
+          card.appendChild(top);
+          card.appendChild(reasonP);
+          containerEl.appendChild(card);
+        });
+      }
+
+      async function loadCounselingNotes(studentId) {
+        fbNotesList.replaceChildren();
+        const loadingP = document.createElement("p");
+        loadingP.className = "py-space-sm text-center font-body-sm text-body-sm text-on-surface-variant";
+        loadingP.textContent = "상담 일지를 불러오고 있습니다...";
+        fbNotesList.appendChild(loadingP);
+
+        try {
+          const { data, error } = await db
+            .from("counseling_notes")
+            .select("id, teacher_id, student_id, round_number, note_content, created_at")
+            .eq("student_id", studentId)
+            .order("created_at", { ascending: false });
+
+          if (error) throw error;
+          counselingNotesCache[String(studentId)] = data || [];
+          renderCounselingNotesList(String(studentId));
+        } catch (err) {
+          console.error("[CounselingNotes] load error:", err);
+          fbNotesList.replaceChildren();
+          const errP = document.createElement("p");
+          errP.className = "py-space-sm text-center font-body-sm text-body-sm text-error";
+          errP.textContent = `상담 일지 조회 오류: ${err.message || "권한 또는 테이블을 확인해 주세요."}`;
+          fbNotesList.appendChild(errP);
+          fbNotesCount.textContent = "0건";
+        }
+      }
+
+      function renderCounselingNotesList(studentKey) {
+        const notes = counselingNotesCache[studentKey] || [];
+        fbNotesCount.textContent = `${notes.length}건`;
+        fbNotesList.replaceChildren();
+
+        if (notes.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "py-space-md text-center font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low/50 rounded-xl";
+          empty.textContent = "아직 저장된 상담 기록이 없습니다.";
+          fbNotesList.appendChild(empty);
+          return;
+        }
+
+        notes.forEach((note) => {
+          const card = document.createElement("div");
+          card.className = "p-space-md rounded-xl bg-surface-container-low flex flex-col gap-1.5";
+
+          const header = document.createElement("div");
+          header.className = "flex items-center justify-between gap-space-xs";
+
+          const meta = document.createElement("div");
+          meta.className = "flex items-center gap-space-xs flex-wrap";
+          const roundBadge = document.createElement("span");
+          roundBadge.className = "px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold";
+          roundBadge.textContent = `${note.round_number || currentRound}회차`;
+
+          const dateSpan = document.createElement("span");
+          dateSpan.className = "font-label-sm text-label-sm text-on-surface-variant";
+          const dt = note.created_at ? new Date(note.created_at) : null;
+          dateSpan.textContent = dt && !Number.isNaN(dt.getTime())
+            ? dt.toLocaleString("ko-KR", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+            : "";
+
+          meta.appendChild(roundBadge);
+          meta.appendChild(dateSpan);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg text-tertiary hover:bg-error-container/50 font-label-sm text-label-sm transition-colors no-print";
+          delBtn.innerHTML = '<span class="material-symbols-outlined text-[15px]">delete</span><span>삭제</span>';
+          delBtn.addEventListener("click", async () => {
+            if (!confirm("이 상담 기록을 삭제하시겠습니까?")) return;
+            try {
+              const { error } = await db
+                .from("counseling_notes")
+                .delete()
+                .eq("id", note.id);
+              if (error) throw error;
+              counselingNotesCache[studentKey] = (counselingNotesCache[studentKey] || []).filter((n) => n.id !== note.id);
+              renderCounselingNotesList(studentKey);
+            } catch (err) {
+              console.error("[CounselingNotes] delete error:", err);
+              alert("삭제 실패: " + (err.message || "알 수 없는 오류"));
+            }
+          });
+
+          header.appendChild(meta);
+          header.appendChild(delBtn);
+
+          const body = document.createElement("p");
+          body.className = "font-body-md text-body-md text-on-surface whitespace-pre-wrap leading-relaxed";
+          body.textContent = note.note_content || "";
+
+          card.appendChild(header);
+          card.appendChild(body);
+          fbNotesList.appendChild(card);
+        });
+      }
+
+      function renderFeedbackSidebar(analytics) {
+        const query = fbSearchInput.value.toLowerCase().trim();
+        const typeFilterVal = fbTypeFilter.value;
+        const rows = [...(analytics?.rows || [])].sort((a, b) => a.studentNumber - b.studentNumber);
+
+        const filtered = rows.filter((r) => {
+          const matchesQuery = !query || r.name.toLowerCase().includes(query) || String(r.studentNumber).includes(query);
+          const matchesType = typeFilterVal === "ALL" || r.type === typeFilterVal;
+          return matchesQuery && matchesType;
+        });
+
+        fbStudentCount.textContent = `${filtered.length}명`;
+        fbStudentList.replaceChildren();
+
+        if (filtered.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "py-space-md text-center font-body-sm text-body-sm text-on-surface-variant";
+          empty.textContent = "조건에 맞는 학생이 없습니다.";
+          fbStudentList.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach((studentRow) => {
+          const isSelected = String(studentRow.id) === String(selectedFeedbackStudentId);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isSelected
+            ? "w-full flex items-center justify-between gap-space-xs p-space-sm rounded-xl bg-primary text-on-primary shadow-sm text-left transition-colors"
+            : "w-full flex items-center justify-between gap-space-xs p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface text-left transition-colors";
+
+          const left = document.createElement("div");
+          left.className = "flex items-center gap-space-sm min-w-0";
+
+          const numBadge = document.createElement("span");
+          numBadge.className = isSelected
+            ? "w-7 h-7 rounded-full bg-white/20 text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0"
+            : "w-7 h-7 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0";
+          numBadge.textContent = String(studentRow.studentNumber);
+
+          const textWrap = document.createElement("div");
+          textWrap.className = "min-w-0";
+          const nameDiv = document.createElement("div");
+          nameDiv.className = "font-label-md text-label-md font-bold truncate";
+          nameDiv.textContent = studentRow.name;
+
+          const subDiv = document.createElement("div");
+          subDiv.className = isSelected
+            ? "font-label-sm text-label-sm text-on-primary/80"
+            : "font-label-sm text-label-sm text-on-surface-variant";
+          subDiv.textContent = `1m ${studentRow.posCount} · 3m ${studentRow.negCount}`;
+
+          textWrap.appendChild(nameDiv);
+          textWrap.appendChild(subDiv);
+          left.appendChild(numBadge);
+          left.appendChild(textWrap);
+
+          const typePill = document.createElement("span");
+          typePill.className = isSelected
+            ? "px-2 py-0.5 rounded-full bg-white/20 text-on-primary font-label-sm text-[10px] font-semibold shrink-0"
+            : `px-2 py-0.5 rounded-full font-label-sm text-[10px] font-semibold shrink-0 ${getTypeBadgeClass(studentRow.type)}`;
+          typePill.textContent = studentRow.type;
+
+          btn.appendChild(left);
+          btn.appendChild(typePill);
+          btn.addEventListener("click", () => {
+            selectedFeedbackStudentId = String(studentRow.id);
+            renderIndividualFeedbackTab();
+          });
+
+          fbStudentList.appendChild(btn);
+        });
+      }
+
+      function renderIndividualFeedbackTab() {
+        const analytics = currentAnalytics || computeRoundAnalytics(currentRound);
+        const rows = analytics.rows || [];
+        if (rows.length === 0) {
+          fbStudentList.replaceChildren();
+          fbStudentCount.textContent = "0명";
+          return;
+        }
+
+        if (!selectedFeedbackStudentId || !rows.some((r) => String(r.id) === String(selectedFeedbackStudentId))) {
+          const sorted = [...rows].sort((a, b) => a.studentNumber - b.studentNumber);
+          selectedFeedbackStudentId = String(sorted[0].id);
+        }
+
+        renderFeedbackSidebar(analytics);
+
+        const targetRow = rows.find((r) => String(r.id) === String(selectedFeedbackStudentId));
+        if (!targetRow) return;
+
+        const targetId = String(targetRow.id);
+        const studentById = {};
+        classStudents.forEach((s) => { studentById[String(s.id)] = s; });
+
+        // Profile Banner
+        fbAvatarInitial.textContent = targetRow.name ? targetRow.name.charAt(0) : "-";
+        fbStudentName.textContent = `${targetRow.name} 학생`;
+        fbStudentNumberBadge.textContent = `출석번호 ${targetRow.studentNumber}번`;
+        fbTypeBadge.textContent = targetRow.type;
+        fbTypeBadge.className = `font-label-sm text-label-sm px-2.5 py-0.5 rounded-full font-semibold ${getTypeBadgeClass(targetRow.type)}`;
+
+        const avg1m = analytics.totalStudents > 0 ? (analytics.total1m / analytics.totalStudents) : 0;
+        const diffFromAvg = targetRow.posCount - avg1m;
+        const avgComparison = diffFromAvg >= 0.5
+          ? `학급 평균(1m ${avg1m.toFixed(1)}건)보다 +${diffFromAvg.toFixed(1)}건 높은 친밀도를 보이고 있습니다.`
+          : diffFromAvg <= -0.5
+            ? `학급 평균(1m ${avg1m.toFixed(1)}건) 대비 ${diffFromAvg.toFixed(1)}건으로 또래 접점 확장이 필요합니다.`
+            : `학급 평균(1m ${avg1m.toFixed(1)}건)과 유사한 수준의 교우관계를 유지하고 있습니다.`;
+        fbSummaryText.textContent = `${currentRound}회차 검사 기준 · ${avgComparison}`;
+
+        // Gather 4-quadrant items
+        const received1m = [];
+        const received3m = [];
+        const given1m = [];
+        const given3m = [];
+        const received1mIds = new Set();
+        const given1mIds = new Set();
+
+        Object.entries(analytics.latestResponseByStudent).forEach(([evalId, resp]) => {
+          const evalStudent = studentById[evalId];
+          if (!evalStudent) return;
+          const placements = placementsByResponseId[String(resp.id)] || [];
+
+          placements.forEach((p) => {
+            const pTargetId = String(p.target_student_id);
+            const dist = normalizeDistance(p.distance);
+            const reason = typeof p.reason === "string" ? p.reason.trim() : "";
+
+            if (pTargetId === targetId) {
+              if (dist === "1m") {
+                received1mIds.add(evalId);
+                received1m.push({
+                  studentNumber: Number(evalStudent.student_number) || 0,
+                  name: evalStudent.name,
+                  distLabel: "1m 가까움",
+                  reason
+                });
+              } else if (dist === "3m") {
+                received3m.push({
+                  studentNumber: Number(evalStudent.student_number) || 0,
+                  name: evalStudent.name,
+                  distLabel: "3m 먼 거리",
+                  reason
+                });
+              }
+            }
+
+            if (evalId === targetId) {
+              const tgtStudent = studentById[pTargetId];
+              if (!tgtStudent) return;
+              if (dist === "1m") {
+                given1mIds.add(pTargetId);
+                given1m.push({
+                  studentNumber: Number(tgtStudent.student_number) || 0,
+                  name: tgtStudent.name,
+                  distLabel: "1m 선택",
+                  reason
+                });
+              } else if (dist === "3m") {
+                given3m.push({
+                  studentNumber: Number(tgtStudent.student_number) || 0,
+                  name: tgtStudent.name,
+                  distLabel: "3m 선택",
+                  reason
+                });
+              }
+            }
+          });
+        });
+
+        let mutualCount = 0;
+        received1mIds.forEach((id) => {
+          if (given1mIds.has(id)) mutualCount += 1;
+        });
+
+        fbStat1m.textContent = `${targetRow.posCount}건`;
+        fbStat2m.textContent = `${targetRow.midCount}건`;
+        fbStat3m.textContent = `${targetRow.negCount}건`;
+        fbStatMutual.textContent = `${mutualCount}명`;
+
+        const byNum = (a, b) => a.studentNumber - b.studentNumber;
+        received1m.sort(byNum);
+        received3m.sort(byNum);
+        given1m.sort(byNum);
+        given3m.sort(byNum);
+
+        renderVoiceQuadrantList(fbReceived1mList, fbReceived1mCount, received1m, "이 회차에서 1m으로 선택한 친구가 없습니다.", "primary");
+        renderVoiceQuadrantList(fbReceived3mList, fbReceived3mCount, received3m, "이 회차에서 3m으로 선택한 친구가 없습니다.", "danger");
+        renderVoiceQuadrantList(fbGiven1mList, fbGiven1mCount, given1m, "내가 1m으로 선택한 친구가 없습니다.", "primary");
+        renderVoiceQuadrantList(fbGiven3mList, fbGiven3mCount, given3m, "내가 3m으로 선택한 친구가 없습니다.", "danger");
+
+        // Personal Mini Trend Chart
+        const rounds = getPopulatedRounds();
+        const my1mSeries = [];
+        const my3mSeries = [];
+        rounds.forEach((rn) => {
+          const rAnalytics = computeRoundAnalytics(rn);
+          const myRow = rAnalytics.rows.find((r) => String(r.id) === targetId);
+          my1mSeries.push(myRow ? myRow.posCount : 0);
+          my3mSeries.push(myRow ? myRow.negCount : 0);
+        });
+        const miniMax = Math.max(5, ...my1mSeries, ...my3mSeries);
+        renderSvgLineChart(fbMiniTrendSvg, {
+          rounds,
+          yMin: 0,
+          yMax: Math.ceil(miniMax * 1.25),
+          height: 150,
+          unit: "건",
+          series: [
+            { color: "#0058be", values: my1mSeries, unit: "건", labelOffsetY: -2 },
+            { color: "#b90538", values: my3mSeries, unit: "건", labelOffsetY: 14 }
+          ]
+        });
+
+        // Counseling Notes
+        fbNoteRoundBadge.textContent = `${currentRound}회차 기록`;
+        loadCounselingNotes(targetRow.id);
+      }
+
+      fbSearchInput.addEventListener("input", () => renderFeedbackSidebar(currentAnalytics || computeRoundAnalytics(currentRound)));
+      fbTypeFilter.addEventListener("change", () => renderFeedbackSidebar(currentAnalytics || computeRoundAnalytics(currentRound)));
+
+      fbNoteInput.addEventListener("input", () => {
+        fbNoteCharCounter.textContent = `${fbNoteInput.value.length.toLocaleString()} / 1,000자`;
+      });
+
+      document.querySelectorAll("[data-note-template]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const prefix = btn.getAttribute("data-note-template") || "";
+          fbNoteInput.value = fbNoteInput.value ? `${fbNoteInput.value}\n${prefix}` : prefix;
+          fbNoteCharCounter.textContent = `${fbNoteInput.value.length.toLocaleString()} / 1,000자`;
+          fbNoteInput.focus();
+        });
+      });
+
+      fbSaveNoteBtn.addEventListener("click", async () => {
+        const noteText = fbNoteInput.value.trim();
+        if (!noteText) {
+          alert("저장할 상담 내용을 입력해 주세요.");
+          fbNoteInput.focus();
+          return;
+        }
+        if (!selectedFeedbackStudentId || !currentUser?.id) {
+          alert("학생 또는 교사 계정 정보를 확인할 수 없습니다.");
+          return;
+        }
+
+        fbSaveNoteBtn.disabled = true;
+        try {
+          const { data, error } = await db
+            .from("counseling_notes")
+            .insert({
+              teacher_id: currentUser.id,
+              student_id: selectedFeedbackStudentId,
+              round_number: currentRound,
+              note_content: noteText
+            })
+            .select("id, teacher_id, student_id, round_number, note_content, created_at")
+            .single();
+
+          if (error) throw error;
+
+          const key = String(selectedFeedbackStudentId);
+          counselingNotesCache[key] = [data, ...(counselingNotesCache[key] || [])];
+          fbNoteInput.value = "";
+          fbNoteCharCounter.textContent = "0 / 1,000자";
+          renderCounselingNotesList(key);
+        } catch (err) {
+          console.error("[CounselingNotes] save error:", err);
+          alert("상담 일지 저장 실패: " + (err.message || "알 수 없는 오류"));
+        } finally {
+          fbSaveNoteBtn.disabled = false;
+        }
+      });
+
+      // =====================================================
+      // TAB 5: 소시오그램 네트워크 (Interactive SVG Sociogram)
+      // =====================================================
+      function getSociogramNodeStroke(type) {
+        switch (type) {
+          case "인기형": return "#0058be";
+          case "원만형": return "#006c49";
+          case "관심필요": return "#f59e0b";
+          case "고립위험": return "#ba1a1a";
+          default: return "#727785";
+        }
+      }
+
+      function computeConcentricPositions(rows) {
+        const cx = 400;
+        const cy = 310;
+        const zone1 = [];
+        const zone2 = [];
+        const zone3 = [];
+
+        const sorted = [...rows].sort((a, b) => (b.posCount - a.posCount) || (a.studentNumber - b.studentNumber));
+        sorted.forEach((r) => {
+          if (r.type === "인기형") zone1.push(r);
+          else if (r.type === "관심필요" || r.type === "고립위험") zone3.push(r);
+          else zone2.push(r);
+        });
+
+        // If nobody is 인기형 yet (e.g. partial responses), put top 1m receivers in zone1
+        if (zone1.length === 0 && sorted.some((r) => r.posCount > 0)) {
+          const topReceivers = sorted.filter((r) => r.posCount > 0).slice(0, Math.min(3, sorted.length));
+          const topIds = new Set(topReceivers.map((r) => String(r.id)));
+          zone1.push(...topReceivers);
+          for (let i = zone2.length - 1; i >= 0; i -= 1) {
+            if (topIds.has(String(zone2[i].id))) zone2.splice(i, 1);
+          }
+        }
+
+        const positions = {};
+        const placeRing = (list, radius, startAngle) => {
+          list.forEach((item, idx) => {
+            if (list.length === 1 && radius < 110) {
+              positions[String(item.id)] = { x: cx, y: cy };
+              return;
+            }
+            const angle = startAngle + (idx / Math.max(1, list.length)) * Math.PI * 2;
+            positions[String(item.id)] = {
+              x: Math.round(cx + Math.cos(angle) * radius),
+              y: Math.round(cy + Math.sin(angle) * radius)
+            };
+          });
+        };
+
+        placeRing(zone1, 88, -Math.PI / 2);
+        placeRing(zone2, 185, -Math.PI / 2 + 0.3);
+        placeRing(zone3, 265, -Math.PI / 2 + 0.6);
+        return positions;
+      }
+
+      function isSociogramEdgeVisible(edge) {
+        if (sgFilterMutualOnly.checked) {
+          return edge.type === "mutual-1m";
+        }
+        if (edge.type === "mutual-1m") return true;
+        if (edge.type === "oneway-1m") return sgFilterOneway1m.checked;
+        if (edge.type === "three-m") return sgFilter3m.checked;
+        if (edge.type === "two-m") return !sgFilterHide2m.checked;
+        return false;
+      }
+
+      function computeClippedSegment(x1, y1, x2, y2, rStart, rEnd) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const dist = Math.hypot(dx, dy) || 1;
+        const ux = dx / dist;
+        const uy = dy / dist;
+        return {
+          x1: x1 + ux * rStart,
+          y1: y1 + uy * rStart,
+          x2: x2 - ux * rEnd,
+          y2: y2 - uy * rEnd
+        };
+      }
+
+      function updateSociogramSelectionUI() {
+        const selectedId = sgState.selectedId;
+        const nodeEls = sgNetworkSvg.querySelectorAll(".sg-node");
+        const edgeEls = sgNetworkSvg.querySelectorAll(".sg-edge");
+
+        const connectedIds = new Set();
+        if (selectedId) {
+          connectedIds.add(selectedId);
+          sgState.edges.forEach((edge) => {
+            if (!isSociogramEdgeVisible(edge)) return;
+            if (edge.from === selectedId) connectedIds.add(edge.to);
+            if (edge.to === selectedId) connectedIds.add(edge.from);
+          });
+        }
+
+        nodeEls.forEach((nodeEl) => {
+          const nid = nodeEl.dataset.id;
+          const ringEl = nodeEl.querySelector(".sg-select-ring");
+          if (!selectedId) {
+            nodeEl.style.opacity = "1";
+            if (ringEl) ringEl.setAttribute("opacity", "0");
+          } else {
+            const isRelated = connectedIds.has(nid);
+            nodeEl.style.opacity = isRelated ? "1" : "0.2";
+            if (ringEl) ringEl.setAttribute("opacity", nid === selectedId ? "1" : "0");
+          }
+        });
+
+        edgeEls.forEach((edgeEl, idx) => {
+          const edge = sgState.edges[idx];
+          if (!edge || !isSociogramEdgeVisible(edge)) {
+            edgeEl.style.display = "none";
+            return;
+          }
+          edgeEl.style.display = "";
+          if (!selectedId) {
+            edgeEl.style.opacity = edge.type === "two-m" ? "0.4" : "0.88";
+          } else {
+            const touchesSelected = edge.from === selectedId || edge.to === selectedId;
+            edgeEl.style.opacity = touchesSelected ? "1" : "0.1";
+          }
+        });
+
+        if (!selectedId || !sgState.nodesById[selectedId]) {
+          sgSelAvatar.textContent = "전체";
+          sgSelName.textContent = "노드를 클릭해 학생별 연결망을 확인하세요";
+          sgSelBadge.textContent = "전체 보기";
+          sgSelBadge.className = "px-space-xs py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold";
+          sgSelDesc.textContent = "노드를 드래그하면 위치를 조정할 수 있고, 클릭하면 연결된 친구들만 강조 표시됩니다.";
+          sgSelIn1m.textContent = "-";
+          sgSelOut1m.textContent = "-";
+          sgSelIn3m.textContent = "-";
+          sgSelMutual.textContent = "-";
+
+          sgDetailName.textContent = "선택 학생 상세 정보";
+          sgDetailBadge.textContent = "미선택";
+          sgDetailBadge.className = "px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold";
+          sgDetailStats.textContent = "그래프에서 학생 노드를 클릭하면 연결 중심성(수신/발신 1m, 3m 건수)과 사유 요약이 표시됩니다.";
+          sgDetailReasons.replaceChildren();
+          sgJumpFeedbackBtn.classList.add("hidden");
+          return;
+        }
+
+        const node = sgState.nodesById[selectedId];
+        const m = sgState.metricsById[selectedId];
+        sgSelAvatar.textContent = node.name.slice(-2);
+        sgSelName.textContent = `${node.studentNumber}번 ${node.name}`;
+        sgSelBadge.textContent = node.type;
+        sgSelBadge.className = `px-space-xs py-0.5 rounded-full font-label-sm text-label-sm font-semibold ${getTypeBadgeClass(node.type)}`;
+        sgSelDesc.textContent = `직접 연결된 친구 ${Math.max(0, connectedIds.size - 1)}명이 강조 표시되고 있습니다.`;
+        sgSelIn1m.textContent = `${m.in1m}명`;
+        sgSelOut1m.textContent = `${m.out1m}명`;
+        sgSelIn3m.textContent = `${m.in3m}명`;
+        sgSelMutual.textContent = `${m.mutual1m}명`;
+
+        sgDetailName.textContent = `${node.studentNumber}번 ${node.name}`;
+        sgDetailBadge.textContent = node.type;
+        sgDetailBadge.className = `px-2 py-0.5 rounded-full font-label-sm text-label-sm font-semibold ${getTypeBadgeClass(node.type)}`;
+        sgDetailStats.textContent =
+          `연결 중심성 — 수신 1m: ${m.in1m}건 · 발신 1m: ${m.out1m}건 · 상호 1m: ${m.mutual1m}명 · 수신 3m: ${m.in3m}건 · 발신 3m: ${m.out3m}건`;
+
+        sgDetailReasons.replaceChildren();
+        if (m.reasons.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "text-on-surface-variant font-body-sm text-body-sm py-2";
+          empty.textContent = "수신 또는 발신된 1m·3m 서술형 사유가 없습니다.";
+          sgDetailReasons.appendChild(empty);
+        } else {
+          m.reasons.slice(0, 8).forEach((rItem) => {
+            const box = document.createElement("div");
+            box.className = "p-2 rounded-lg bg-surface-container-low text-body-sm text-on-surface flex flex-col gap-0.5";
+            const meta = document.createElement("span");
+            meta.className = `font-label-sm text-label-sm font-bold ${rItem.dist === "3m" ? "text-tertiary" : "text-primary"}`;
+            meta.textContent = `${rItem.direction} (${rItem.dist})`;
+            const txt = document.createElement("span");
+            txt.className = "text-on-surface-variant";
+            txt.textContent = `"${rItem.reason}"`;
+            box.appendChild(meta);
+            box.appendChild(txt);
+            sgDetailReasons.appendChild(box);
+          });
+        }
+
+        sgJumpFeedbackBtn.classList.remove("hidden");
+      }
+
+      function updateSociogramGeometry() {
+        const nodeEls = sgNetworkSvg.querySelectorAll(".sg-node");
+        nodeEls.forEach((el) => {
+          const pos = sgState.positions[el.dataset.id];
+          if (pos) el.setAttribute("transform", `translate(${pos.x}, ${pos.y})`);
+        });
+
+        const edgeEls = sgNetworkSvg.querySelectorAll(".sg-edge");
+        edgeEls.forEach((el, idx) => {
+          const edge = sgState.edges[idx];
+          if (!edge) return;
+          const p1 = sgState.positions[edge.from];
+          const p2 = sgState.positions[edge.to];
+          const n1 = sgState.nodesById[edge.from];
+          const n2 = sgState.nodesById[edge.to];
+          if (!p1 || !p2 || !n1 || !n2) return;
+
+          const seg = computeClippedSegment(
+            p1.x,
+            p1.y,
+            p2.x,
+            p2.y,
+            n1.radius + 2,
+            edge.type === "mutual-1m" ? n2.radius + 2 : n2.radius + 6
+          );
+          el.setAttribute("x1", seg.x1);
+          el.setAttribute("y1", seg.y1);
+          el.setAttribute("x2", seg.x2);
+          el.setAttribute("y2", seg.y2);
+        });
+      }
+
+      function renderSociogramNetwork(analytics, forceResetPositions = false) {
+        const rows = analytics.rows || [];
+        sgRoundLabel.textContent = `${currentRound}회차 검사 기반 실시간 네트워크 (${analytics.submittedCount} / ${analytics.totalStudents}명 참여)`;
+
+        // Build nodes map
+        const nodesById = {};
+        const metricsById = {};
+        const nodesList = [...rows].sort((a, b) => a.studentNumber - b.studentNumber).map((r) => {
+          const radius = 15 + Math.min(13, r.posCount * 2);
+          const node = { ...r, id: String(r.id), radius };
+          nodesById[node.id] = node;
+          metricsById[node.id] = { in1m: 0, out1m: 0, in3m: 0, out3m: 0, mutual1m: 0, reasons: [] };
+          return node;
+        });
+
+        // Build placement lookup
+        const dirMap = {};
+        Object.entries(analytics.latestResponseByStudent).forEach(([evalId, resp]) => {
+          dirMap[evalId] = {};
+          (placementsByResponseId[String(resp.id)] || []).forEach((p) => {
+            const tid = String(p.target_student_id);
+            const dist = normalizeDistance(p.distance);
+            if (!dist || !nodesById[evalId] || !nodesById[tid]) return;
+            const reason = typeof p.reason === "string" ? p.reason.trim() : "";
+            dirMap[evalId][tid] = { dist, reason };
+          });
+        });
+
+        const edges = [];
+        const handledMutual = new Set();
+        let mutualPairCount = 0;
+        let oneway1mCount = 0;
+        let conflict3mCount = 0;
+
+        Object.entries(dirMap).forEach(([fromId, targets]) => {
+          Object.entries(targets).forEach(([toId, info]) => {
+            if (fromId === toId) return;
+            const rev = dirMap[toId]?.[fromId];
+            const fromNode = nodesById[fromId];
+            const toNode = nodesById[toId];
+
+            if (info.dist === "1m") {
+              metricsById[fromId].out1m += 1;
+              metricsById[toId].in1m += 1;
+              if (info.reason) {
+                metricsById[toId].reasons.push({ direction: `${fromNode.name} → ${toNode.name}`, dist: "1m", reason: info.reason });
+                metricsById[fromId].reasons.push({ direction: `${fromNode.name} → ${toNode.name}`, dist: "1m", reason: info.reason });
+              }
+
+              if (rev?.dist === "1m") {
+                const pairKey = [fromId, toId].sort().join("|");
+                if (!handledMutual.has(pairKey)) {
+                  handledMutual.add(pairKey);
+                  mutualPairCount += 1;
+                  metricsById[fromId].mutual1m += 1;
+                  metricsById[toId].mutual1m += 1;
+                  edges.push({ from: fromId, to: toId, type: "mutual-1m" });
+                }
+              } else {
+                oneway1mCount += 1;
+                edges.push({ from: fromId, to: toId, type: "oneway-1m" });
+              }
+            } else if (info.dist === "2m") {
+              edges.push({ from: fromId, to: toId, type: "two-m" });
+            } else if (info.dist === "3m") {
+              metricsById[fromId].out3m += 1;
+              metricsById[toId].in3m += 1;
+              conflict3mCount += 1;
+              if (info.reason) {
+                metricsById[toId].reasons.push({ direction: `${fromNode.name} → ${toNode.name}`, dist: "3m", reason: info.reason });
+                metricsById[fromId].reasons.push({ direction: `${fromNode.name} → ${toNode.name}`, dist: "3m", reason: info.reason });
+              }
+              edges.push({ from: fromId, to: toId, type: "three-m" });
+            }
+          });
+        });
+
+        sgState.nodesById = nodesById;
+        sgState.metricsById = metricsById;
+        sgState.edges = edges;
+
+        const needReset = forceResetPositions || nodesList.some((n) => !sgState.positions[n.id]);
+        if (needReset) {
+          sgState.positions = computeConcentricPositions(nodesList);
+        }
+
+        // Update top badges & right dynamics panel
+        sgTotalNodesBadge.textContent = `전체 ${nodesList.length}명`;
+        sgMutualCountBadge.textContent = `상호 1m ${mutualPairCount}쌍`;
+        sgOnewayCountBadge.textContent = `단방향 1m ${oneway1mCount}선`;
+        sgConflictCountBadge.textContent = `3m 갈등 ${conflict3mCount}선`;
+
+        const maxPossiblePairs = nodesList.length > 1 ? (nodesList.length * (nodesList.length - 1)) : 1;
+        const densityPct = Math.min(100, Math.round((analytics.total1m / maxPossiblePairs) * 100));
+        sgDensityVal.textContent = `${densityPct}%`;
+        sgDensityBar.style.width = `${densityPct}%`;
+        sgIsoCount.textContent = `${rows.filter((r) => r.type === "고립위험").length}명`;
+        sgConflictPairCount.textContent = `${conflict3mCount}선`;
+        sgMutualPairCount.textContent = `${mutualPairCount}쌍`;
+
+        const totalDistEdges = mutualPairCount + oneway1mCount + conflict3mCount;
+        const mPct = totalDistEdges > 0 ? Math.round((mutualPairCount / totalDistEdges) * 100) : 0;
+        const oPct = totalDistEdges > 0 ? Math.round((oneway1mCount / totalDistEdges) * 100) : 0;
+        const cPct = totalDistEdges > 0 ? Math.max(0, 100 - mPct - oPct) : 0;
+        sgDistMutual.textContent = `상호 친밀 ${mPct}%`;
+        sgDistOneway.textContent = `단방향 1m ${oPct}%`;
+        sgDistConflict.textContent = `거리 3m ${cPct}%`;
+        sgDonutCenter.textContent = `${mPct}%`;
+
+        // SVG Donut
+        sgDonutSvg.replaceChildren();
+        const circ = 2 * Math.PI * 14;
+        const lenM = (mPct / 100) * circ;
+        const lenO = (oPct / 100) * circ;
+        const lenC = (cPct / 100) * circ;
+        sgDonutSvg.appendChild(createSvgEl("circle", { cx: 18, cy: 18, r: 14, fill: "none", stroke: "#dce9ff", "stroke-width": 3.5 }));
+        if (lenM > 0) {
+          sgDonutSvg.appendChild(createSvgEl("circle", { cx: 18, cy: 18, r: 14, fill: "none", stroke: "#0058be", "stroke-width": 3.5, "stroke-dasharray": `${lenM} ${circ}`, "stroke-dashoffset": 0 }));
+        }
+        if (lenO > 0) {
+          sgDonutSvg.appendChild(createSvgEl("circle", { cx: 18, cy: 18, r: 14, fill: "none", stroke: "#38bdf8", "stroke-width": 3.5, "stroke-dasharray": `${lenO} ${circ}`, "stroke-dashoffset": -lenM }));
+        }
+        if (lenC > 0) {
+          sgDonutSvg.appendChild(createSvgEl("circle", { cx: 18, cy: 18, r: 14, fill: "none", stroke: "#dc2c4f", "stroke-width": 3.5, "stroke-dasharray": `${lenC} ${circ}`, "stroke-dashoffset": -(lenM + lenO) }));
+        }
+
+        // Render SVG Graph
+        sgNetworkSvg.replaceChildren();
+        const defs = createSvgEl("defs");
+
+        const mkOneWay = createSvgEl("marker", { id: "sg-arrow-oneway", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" });
+        mkOneWay.appendChild(createSvgEl("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: "#38bdf8" }));
+        defs.appendChild(mkOneWay);
+
+        const mkConflict = createSvgEl("marker", { id: "sg-arrow-conflict", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" });
+        mkConflict.appendChild(createSvgEl("path", { d: "M 0 1.5 L 9 5 L 0 8.5 z", fill: "#dc2c4f" }));
+        defs.appendChild(mkConflict);
+
+        const mkNeutral = createSvgEl("marker", { id: "sg-arrow-neutral", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto" });
+        mkNeutral.appendChild(createSvgEl("path", { d: "M 0 2 L 8 5 L 0 8 z", fill: "#94a3b8" }));
+        defs.appendChild(mkNeutral);
+
+        sgNetworkSvg.appendChild(defs);
+
+        // Background concentric rings inside SVG (so zoom moves rings + nodes together!)
+        const bgGroup = createSvgEl("g", { class: "sg-bg-rings" });
+        [
+          { r: 95, stroke: "rgba(0, 88, 190, 0.2)", fill: "rgba(0, 88, 190, 0.04)", label: "Zone 1 : 상호 친밀 코어", labelColor: "#0058be" },
+          { r: 195, stroke: "rgba(194, 198, 214, 0.45)", fill: "none", label: "Zone 2 : 일반 교우관계", labelColor: "#424754" },
+          { r: 280, stroke: "rgba(186, 26, 26, 0.3)", fill: "none", dashed: "5,4", label: "Zone 3 : 관심·소외 관찰 구역", labelColor: "#b90538" }
+        ].forEach((ring) => {
+          const c = createSvgEl("circle", {
+            cx: 400,
+            cy: 310,
+            r: ring.r,
+            fill: ring.fill,
+            stroke: ring.stroke,
+            "stroke-width": 1.2
+          });
+          if (ring.dashed) c.setAttribute("stroke-dasharray", ring.dashed);
+          bgGroup.appendChild(c);
+
+          const t = createSvgEl("text", {
+            x: 400,
+            y: 310 - ring.r + 14,
+            "text-anchor": "middle",
+            fill: ring.labelColor,
+            "font-size": "10",
+            "font-weight": "600",
+            opacity: "0.8"
+          });
+          t.textContent = ring.label;
+          bgGroup.appendChild(t);
+        });
+        // Clicking empty canvas deselects
+        bgGroup.addEventListener("click", () => {
+          if (sgState.selectedId) {
+            sgState.selectedId = null;
+            updateSociogramSelectionUI();
+          }
+        });
+        sgNetworkSvg.appendChild(bgGroup);
+
+        // Edges Layer
+        const edgesLayer = createSvgEl("g", { id: "sg-edges-layer" });
+        edges.forEach((edge) => {
+          const attrs = { class: "sg-edge transition-opacity duration-150", "stroke-linecap": "round" };
+          if (edge.type === "mutual-1m") {
+            attrs.stroke = "#0058be";
+            attrs["stroke-width"] = "3.2";
+          } else if (edge.type === "oneway-1m") {
+            attrs.stroke = "#38bdf8";
+            attrs["stroke-width"] = "1.6";
+            attrs["marker-end"] = "url(#sg-arrow-oneway)";
+          } else if (edge.type === "three-m") {
+            attrs.stroke = "#dc2c4f";
+            attrs["stroke-width"] = "1.8";
+            attrs["stroke-dasharray"] = "5,4";
+            attrs["marker-end"] = "url(#sg-arrow-conflict)";
+          } else {
+            attrs.stroke = "#94a3b8";
+            attrs["stroke-width"] = "1";
+            attrs["marker-end"] = "url(#sg-arrow-neutral)";
+          }
+          edgesLayer.appendChild(createSvgEl("line", attrs));
+        });
+        sgNetworkSvg.appendChild(edgesLayer);
+
+        // Nodes Layer
+        const nodesLayer = createSvgEl("g", { id: "sg-nodes-layer" });
+        nodesList.forEach((node) => {
+          const pos = sgState.positions[node.id] || { x: 400, y: 310 };
+          const borderColor = getSociogramNodeStroke(node.type);
+
+          const g = createSvgEl("g", {
+            class: "sg-node cursor-grab active:cursor-grabbing transition-opacity duration-150",
+            "data-id": node.id,
+            transform: `translate(${pos.x}, ${pos.y})`
+          });
+
+          // Highlight ring on select
+          g.appendChild(createSvgEl("circle", {
+            class: "sg-select-ring",
+            r: node.radius + 7,
+            fill: "none",
+            stroke: "#0058be",
+            "stroke-width": 2.5,
+            "stroke-dasharray": "4,2",
+            opacity: 0
+          }));
+
+          // Outer halo
+          g.appendChild(createSvgEl("circle", {
+            r: node.radius + 3,
+            fill: "#ffffff",
+            stroke: borderColor,
+            "stroke-width": 3
+          }));
+
+          // Inner circle
+          g.appendChild(createSvgEl("circle", {
+            r: node.radius - 1,
+            fill: node.type === "고립위험" ? "#ffdadb" : node.type === "관심필요" ? "#fef3c7" : "#eff4ff"
+          }));
+
+          // Name inside circle
+          const innerLabel = createSvgEl("text", {
+            y: 4,
+            "text-anchor": "middle",
+            fill: "#0b1c30",
+            "font-size": node.radius >= 22 ? "11" : "10",
+            "font-weight": "700"
+          });
+          innerLabel.textContent = node.name.length > 3 ? node.name.slice(-2) : node.name;
+          g.appendChild(innerLabel);
+
+          // Pill badge below: 번호 + 이름
+          const pillW = Math.max(58, (`${node.studentNumber}. ${node.name}`).length * 7.5 + 14);
+          g.appendChild(createSvgEl("rect", {
+            x: -pillW / 2,
+            y: node.radius + 5,
+            width: pillW,
+            height: 16,
+            rx: 8,
+            fill: node.type === "고립위험" ? "#ba1a1a" : "#0b1c30"
+          }));
+          const pillText = createSvgEl("text", {
+            y: node.radius + 16,
+            "text-anchor": "middle",
+            fill: "#ffffff",
+            "font-size": "9.5",
+            "font-weight": "600"
+          });
+          pillText.textContent = `${node.studentNumber}. ${node.name}`;
+          g.appendChild(pillText);
+
+          // Drag & click handler
+          g.addEventListener("pointerdown", (e) => {
+            e.stopPropagation();
+            const startX = e.clientX;
+            const startY = e.clientY;
+            const startNodePos = { ...sgState.positions[node.id] };
+            let moved = false;
+
+            const svgRect = sgNetworkSvg.getBoundingClientRect();
+            const scaleX = 800 / (svgRect.width || 800);
+            const scaleY = 620 / (svgRect.height || 620);
+
+            const onMove = (moveEvt) => {
+              const dx = moveEvt.clientX - startX;
+              const dy = moveEvt.clientY - startY;
+              if (Math.hypot(dx, dy) > 4) moved = true;
+
+              sgState.positions[node.id] = {
+                x: Math.max(35, Math.min(765, startNodePos.x + dx * scaleX)),
+                y: Math.max(35, Math.min(585, startNodePos.y + dy * scaleY))
+              };
+              updateSociogramGeometry();
+            };
+
+            const onUp = () => {
+              window.removeEventListener("pointermove", onMove);
+              window.removeEventListener("pointerup", onUp);
+              if (!moved) {
+                sgState.selectedId = sgState.selectedId === node.id ? null : node.id;
+                updateSociogramSelectionUI();
+              }
+            };
+
+            window.addEventListener("pointermove", onMove);
+            window.addEventListener("pointerup", onUp);
+          });
+
+          nodesLayer.appendChild(g);
+        });
+        sgNetworkSvg.appendChild(nodesLayer);
+
+        updateSociogramGeometry();
+        if (sgState.selectedId && !nodesById[sgState.selectedId]) {
+          sgState.selectedId = null;
+        }
+        updateSociogramSelectionUI();
+      }
+
+      // Sociogram controls
+      function applySociogramZoom() {
+        sgNetworkSvg.style.transform = `scale(${sgState.zoom})`;
+        sgNetworkSvg.style.transition = "transform 0.18s ease-out";
+      }
+
+      sgZoomInBtn.addEventListener("click", () => {
+        sgState.zoom = Math.min(1.8, +(sgState.zoom + 0.15).toFixed(2));
+        applySociogramZoom();
+      });
+
+      sgZoomOutBtn.addEventListener("click", () => {
+        sgState.zoom = Math.max(0.65, +(sgState.zoom - 0.15).toFixed(2));
+        applySociogramZoom();
+      });
+
+      sgZoomResetBtn.addEventListener("click", () => {
+        sgState.zoom = 1;
+        applySociogramZoom();
+      });
+
+      sgReclusterBtn.addEventListener("click", () => {
+        sgState.zoom = 1;
+        sgState.selectedId = null;
+        applySociogramZoom();
+        renderSociogramNetwork(currentAnalytics || computeRoundAnalytics(currentRound), true);
+      });
+
+      [sgFilterMutualOnly, sgFilterOneway1m, sgFilter3m, sgFilterHide2m].forEach((checkbox) => {
+        checkbox.addEventListener("change", () => {
+          updateSociogramSelectionUI();
+        });
+      });
+
+      sgJumpFeedbackBtn.addEventListener("click", () => {
+        if (!sgState.selectedId || !sgState.nodesById[sgState.selectedId]) return;
+        openIndividualFeedbackForStudent(sgState.nodesById[sgState.selectedId]);
+      });
+
       // Sync round dropdowns & recalculate everything
       function applyRound(roundNum) {
         currentRound = Number(roundNum) || 1;
@@ -2304,6 +4395,7 @@
         resetInspectorCard();
 
         const analytics = computeRoundAnalytics(currentRound);
+        currentAnalytics = analytics;
         console.log("[TeacherDashboard] applyRound:", {
           round: currentRound,
           totalStudents: analytics.totalStudents,
@@ -2321,6 +4413,9 @@
         renderLeftRail(analytics);
         applyFiltersAndSort();
         renderRelationshipMatrix(analytics);
+        renderTrendAnalytics();
+        renderIndividualFeedbackTab();
+        renderSociogramNetwork(analytics, false);
       }
 
       function populateRoundOptions() {
@@ -2555,6 +4650,7 @@
             showAuthError("교사 로그인 세션이 없습니다. 교사 로그인 화면으로 이동해 주세요.");
             return;
           }
+          currentUser = user;
 
           const displayTeacherName =
             user.user_metadata?.name ||
