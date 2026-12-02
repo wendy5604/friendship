@@ -856,7 +856,7 @@
                 <span class="px-space-xs py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold" id="panel-buddy-count">0건 감지</span>
               </div>
               <p class="font-body-sm text-body-sm text-on-surface-variant">
-                한쪽이 <strong>1m와 긍정 사유</strong>를 남기고 상대방은 <strong>2m(또는 미배치)</strong>인 짝꿍 추천 후보입니다.
+                서로 <strong>1m ↔ 2m</strong>로 호감이 있거나 양쪽 모두 <strong>2m(적당한 거리)</strong>를 선택한 짝꿍 추천 후보입니다.
               </p>
               <div class="flex flex-col gap-2 mt-space-xs max-h-[240px] overflow-y-auto pr-1" id="panel-buddy-list"></div>
             </div>
@@ -890,7 +890,7 @@
                 <span class="px-space-xs py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold" id="panel-isolation-count">0명 주시</span>
               </div>
               <p class="font-body-sm text-body-sm text-on-surface-variant">
-                친구로부터 <strong>1m 수신 0건</strong>이거나 본인의 <strong>타인 평가 제출이 0건</strong>인 학생을 포착합니다.
+                반 친구들 중 자신을 <strong>1m(가까운 거리)</strong>로 선택한 친구가 한 명도 없는 학생을 포착합니다.
               </p>
               <div class="flex flex-col gap-2 mt-space-xs max-h-[260px] overflow-y-auto pr-1" id="panel-isolation-list"></div>
             </div>
@@ -2644,7 +2644,7 @@
           const rec1m = received1mByStudent[idA] || 0;
           const given = givenCountByStudent[idA] || 0;
 
-          if (roundResponseCount > 0 && (rec1m === 0 || given === 0)) {
+          if (roundResponseCount > 0 && rec1m === 0) {
             isolatedStudents.push({
               student: sA,
               studentNumber: Number(sA.student_number) || 0,
@@ -2677,21 +2677,39 @@
               });
             }
 
-            // 2. 상호 호감형 & 짝꿍 추천: 한쪽 1m + 긍정 사유(reason), 상대방 2m 또는 미배치
-            if (dAB === "1m" && ab.reason && (dBA === "2m" || dBA === null)) {
+            // 2. 상호 호감형 & 짝꿍 추천: (1m ↔ 2m) 또는 (2m ↔ 2m)
+            if (dAB === "1m" && dBA === "2m") {
               buddyRecommendations.push({
-                from: sA,
-                to: sB,
-                reason: ab.reason,
-                otherDist: dBA
+                kind: "1m-2m",
+                priority: 0,
+                first: sA,
+                second: sB,
+                dFirst: "1m",
+                dSecond: "2m",
+                reasonFirst: ab?.reason || "",
+                reasonSecond: ba?.reason || ""
               });
-            }
-            if (dBA === "1m" && ba.reason && (dAB === "2m" || dAB === null)) {
+            } else if (dAB === "2m" && dBA === "1m") {
               buddyRecommendations.push({
-                from: sB,
-                to: sA,
-                reason: ba.reason,
-                otherDist: dAB
+                kind: "1m-2m",
+                priority: 0,
+                first: sB,
+                second: sA,
+                dFirst: "1m",
+                dSecond: "2m",
+                reasonFirst: ba?.reason || "",
+                reasonSecond: ab?.reason || ""
+              });
+            } else if (dAB === "2m" && dBA === "2m") {
+              buddyRecommendations.push({
+                kind: "2m-2m",
+                priority: 1,
+                first: sA,
+                second: sB,
+                dFirst: "2m",
+                dSecond: "2m",
+                reasonFirst: ab?.reason || "",
+                reasonSecond: ba?.reason || ""
               });
             }
 
@@ -2719,6 +2737,13 @@
             }
           }
         }
+
+        // 1m ↔ 2m 쌍을 위쪽에 우선 정렬
+        buddyRecommendations.sort((x, y) =>
+          (x.priority - y.priority) ||
+          ((Number(x.first.student_number) || 0) - (Number(y.first.student_number) || 0)) ||
+          ((Number(x.second.student_number) || 0) - (Number(y.second.student_number) || 0))
+        );
 
         // Update Top Quick KPI Chips
         matrixKpiMutual.textContent = `${mutualPairs.length}쌍`;
@@ -2926,32 +2951,41 @@
         } else {
           buddyRecommendations.forEach((rec) => {
             const card = document.createElement("div");
-            card.className = "p-3 rounded-xl bg-secondary-fixed/40 flex flex-col gap-1.5";
+            card.className = rec.kind === "1m-2m"
+              ? "p-3 rounded-xl bg-secondary-fixed/40 flex flex-col gap-1.5"
+              : "p-3 rounded-xl bg-surface-container-low flex flex-col gap-1.5";
 
             const top = document.createElement("div");
             top.className = "flex items-center justify-between gap-space-xs";
 
             const names = document.createElement("span");
             names.className = "font-label-md text-label-md text-secondary font-bold";
-            names.textContent = `${rec.from.student_number}번 ${rec.from.name} → ${rec.to.student_number}번 ${rec.to.name}`;
+            names.textContent = `${rec.first.student_number}번 ${rec.first.name} (${rec.dFirst}) ↔ ${rec.second.student_number}번 ${rec.second.name} (${rec.dSecond})`;
 
             const badge = document.createElement("span");
-            badge.className = "font-label-sm text-label-sm bg-secondary text-on-secondary px-2 py-0.5 rounded-full font-semibold shrink-0";
-            badge.textContent = rec.otherDist === "2m" ? "상대 2m" : "상대 미배치";
+            badge.className = rec.kind === "1m-2m"
+              ? "font-label-sm text-label-sm bg-secondary text-on-secondary px-2 py-0.5 rounded-full font-semibold shrink-0"
+              : "font-label-sm text-label-sm bg-surface-container-highest text-secondary px-2 py-0.5 rounded-full font-semibold shrink-0";
+            badge.textContent = rec.kind === "1m-2m" ? "1m ↔ 2m" : "상호 2m";
 
             top.appendChild(names);
             top.appendChild(badge);
+            card.appendChild(top);
 
-            const quote = document.createElement("p");
-            quote.className = "font-body-sm text-body-sm text-on-surface";
-            quote.textContent = `"${rec.reason}"`;
+            const reasonParts = [];
+            if (rec.reasonFirst) reasonParts.push(`${rec.first.name}: "${rec.reasonFirst}"`);
+            if (rec.reasonSecond) reasonParts.push(`${rec.second.name}: "${rec.reasonSecond}"`);
+            if (reasonParts.length > 0) {
+              const quote = document.createElement("p");
+              quote.className = "font-body-sm text-body-sm text-on-surface";
+              quote.textContent = reasonParts.join(" / ");
+              card.appendChild(quote);
+            }
 
             const tip = document.createElement("div");
             tip.className = "flex items-center gap-1 text-secondary text-label-sm font-label-sm pt-0.5";
             tip.innerHTML = '<span class="material-symbols-outlined text-[14px]">tips_and_updates</span><span>추천: 다음 모둠·짝꿍 활동 시 함께 배치 권장</span>';
 
-            card.appendChild(top);
-            card.appendChild(quote);
             card.appendChild(tip);
             panelBuddyList.appendChild(card);
           });
@@ -3018,7 +3052,7 @@
         } else if (isolatedStudents.length === 0) {
           const empty = document.createElement("p");
           empty.className = "py-space-sm text-center font-body-sm text-body-sm text-on-surface-variant";
-          empty.textContent = "고립 징후(1m 수신 0건 또는 평가 미제출) 학생이 없습니다.";
+          empty.textContent = "1m(가까운 거리) 지목을 0건 받은 학생이 없습니다.";
           panelIsolationList.appendChild(empty);
         } else {
           isolatedStudents.forEach((iso) => {
@@ -3039,24 +3073,16 @@
             left.appendChild(numCircle);
             left.appendChild(nameEl);
 
-            const statusTags = [];
-            if (iso.received1m === 0) statusTags.push("1m 수신 0건");
-            if (iso.givenCount === 0) statusTags.push("타인 평가 0건");
-
             const tag = document.createElement("span");
             tag.className = "font-label-sm text-label-sm text-tertiary font-semibold";
-            tag.textContent = statusTags.join(" / ");
+            tag.textContent = "1m 수신 0건";
 
             top.appendChild(left);
             top.appendChild(tag);
 
             const desc = document.createElement("p");
             desc.className = "font-body-sm text-body-sm text-on-surface-variant";
-            desc.textContent = iso.received1m === 0 && iso.givenCount === 0
-              ? "친구들로부터 1m 지목이 없고 본인 평가도 제출되지 않았습니다. 교우관계 위축 징후 확인이 필요합니다."
-              : iso.received1m === 0
-                ? "친구들로부터 1m(가까운 거리) 지목을 받지 못했습니다. 소그룹 활동 배려 및 관찰을 권장합니다."
-                : "아직 타인 평가를 제출하지 않았습니다. 설문 참여 여부와 교우관계 위축 징후를 확인해 주세요.";
+            desc.textContent = "친구들로부터 1m(가까운 거리) 지목을 받지 못했습니다. 소그룹 활동 배려 및 관찰을 권장합니다.";
 
             const btn = document.createElement("button");
             btn.type = "button";
