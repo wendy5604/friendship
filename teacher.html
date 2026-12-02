@@ -204,6 +204,11 @@
             <option value="3">3회차 검사</option>
           </select>
         </div>
+        <button class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" id="open-round-settings-btn" title="실시 회차 및 날짜 설정" type="button">
+          <span class="material-symbols-outlined text-[17px] text-primary">edit_calendar</span>
+          <span class="hidden sm:inline">회차·날짜 설정</span>
+          <span class="sm:hidden">회차</span>
+        </button>
         <div class="h-6 w-[1px] bg-outline-variant/40 hidden sm:block"></div>
         <button class="inline-flex items-center gap-1.5 px-space-sm py-1.5 rounded-xl bg-primary-fixed hover:bg-primary-fixed-dim text-on-primary-fixed font-label-md text-label-md transition-colors" id="open-issue-codes-btn" type="button">
           <span class="material-symbols-outlined text-[17px]">key</span>
@@ -248,6 +253,41 @@
           <button type="button" class="nav-tab-btn px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high" data-tab="trend-analytics">누적 추이 분석</button>
           <button type="button" class="nav-tab-btn px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high" data-tab="individual-feedback">학생 개별 심층 피드백</button>
           <button type="button" class="nav-tab-btn px-space-md py-space-xs font-label-md text-label-md rounded-lg text-on-surface-variant hover:bg-surface-container-high" data-tab="sociogram-network">소시오그램 네트워크</button>
+        </div>
+      </div>
+
+      <!-- Round & Date Settings Modal -->
+      <div class="fixed inset-0 z-50 hidden items-center justify-center bg-inverse-surface/40 backdrop-blur-sm p-4" id="round-settings-modal">
+        <div class="bg-surface-container-lowest rounded-2xl shadow-2xl max-w-lg w-full p-space-lg relative">
+          <div class="flex items-center justify-between pb-space-md border-b border-surface-container">
+            <div class="flex items-center gap-space-sm">
+              <div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[20px]">edit_calendar</span>
+              </div>
+              <div>
+                <h3 class="font-headline-sm text-headline-sm text-on-surface">실시 회차 및 날짜 설정</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant" id="round-settings-class-label">학생 안내 회차 및 회차별 검사일 관리</p>
+              </div>
+            </div>
+            <button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container" id="round-settings-close-btn" type="button">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <div class="py-space-md space-y-space-md">
+            <p class="font-body-sm text-body-sm text-on-surface-variant">
+              학생이 로그인했을 때 자동으로 참여할 <strong>현재 실시 회차</strong>를 선택하고, 각 회차의 <strong>실시 날짜</strong>를 지정하세요.
+            </p>
+            <div class="space-y-space-xs" id="round-settings-rows"></div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant min-h-[20px]" id="round-settings-status"></p>
+            <div class="flex items-center justify-end gap-space-sm pt-space-xs border-t border-surface-container">
+              <button class="px-space-md py-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" id="round-settings-cancel-btn" type="button">
+                취소
+              </button>
+              <button class="px-space-lg py-space-sm rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-colors disabled:opacity-50" id="save-round-settings-btn" type="button">
+                저장하기
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1541,6 +1581,14 @@
       const headerTeacherRole = document.getElementById("header-teacher-role");
       const pageClassBadge = document.getElementById("page-class-badge");
       const headerRoundSelect = document.getElementById("header-round-select");
+      const openRoundSettingsBtn = document.getElementById("open-round-settings-btn");
+      const roundSettingsModal = document.getElementById("round-settings-modal");
+      const roundSettingsCloseBtn = document.getElementById("round-settings-close-btn");
+      const roundSettingsCancelBtn = document.getElementById("round-settings-cancel-btn");
+      const roundSettingsClassLabel = document.getElementById("round-settings-class-label");
+      const roundSettingsRows = document.getElementById("round-settings-rows");
+      const roundSettingsStatus = document.getElementById("round-settings-status");
+      const saveRoundSettingsBtn = document.getElementById("save-round-settings-btn");
       const roundSelect = document.getElementById("round-select");
       const logoutBtn = document.getElementById("logout-btn");
 
@@ -1873,6 +1921,7 @@
         if (e.key === "Escape") {
           if (!evalModal.classList.contains("hidden")) closeModal();
           if (!issueCodesModal.classList.contains("hidden")) closeIssueCodesModal();
+          if (!roundSettingsModal.classList.contains("hidden")) closeRoundSettingsModal();
         }
       });
 
@@ -4519,23 +4568,202 @@
         renderSociogramNetwork(analytics, false);
       }
 
-      function populateRoundOptions() {
+      function parseRoundDates(raw) {
+        if (!raw) return {};
+        if (typeof raw === "string") {
+          try {
+            const parsed = JSON.parse(raw);
+            return parsed && typeof parsed === "object" ? { ...parsed } : {};
+          } catch (_) {
+            return {};
+          }
+        }
+        return typeof raw === "object" ? { ...raw } : {};
+      }
+
+      function formatRoundDateDot(dateStr) {
+        const s = String(dateStr || "").trim();
+        if (!s) return "";
+        return s.replace(/-/g, ".");
+      }
+
+      function getAllRoundNumbers() {
         const roundSet = new Set([1, 2, 3]);
         allResponses.forEach((r) => {
           roundSet.add(getResponseRound(r));
         });
-        const sortedRounds = Array.from(roundSet).sort((a, b) => a - b);
+        const dates = parseRoundDates(activeClass?.round_dates);
+        Object.keys(dates).forEach((k) => {
+          const n = Number(k);
+          if (n > 0) roundSet.add(n);
+        });
+        const activeRn = Number(activeClass?.active_round);
+        if (activeRn > 0) roundSet.add(activeRn);
+        return Array.from(roundSet).sort((a, b) => a - b);
+      }
+
+      function populateRoundOptions() {
+        const sortedRounds = getAllRoundNumbers();
+        const roundDates = parseRoundDates(activeClass?.round_dates);
+        const activeRn = Number(activeClass?.active_round) || 0;
 
         [headerRoundSelect, roundSelect, matrixRoundSelect].forEach((selectEl) => {
           selectEl.replaceChildren();
           sortedRounds.forEach((rn) => {
             const opt = document.createElement("option");
             opt.value = String(rn);
-            opt.textContent = selectEl === roundSelect ? `${rn}회차` : `${rn}회차 검사`;
+            const rawDate = roundDates[String(rn)] || "";
+            const dotDate = formatRoundDateDot(rawDate);
+            const dateSuffix = dotDate ? ` (${dotDate})` : "";
+            const activeSuffix = activeRn === rn ? " · 실시중" : "";
+            opt.textContent = selectEl === roundSelect
+              ? `${rn}회차${dateSuffix}${activeSuffix}`
+              : `${rn}회차 검사${dateSuffix}${activeSuffix}`;
             selectEl.appendChild(opt);
           });
         });
       }
+
+      // Round & Date Settings Modal handlers
+      function renderRoundSettingsRows(selectedActiveRound, roundDates) {
+        roundSettingsRows.replaceChildren();
+        const rounds = getAllRoundNumbers();
+
+        rounds.forEach((rn) => {
+          const isActive = Number(selectedActiveRound) === rn;
+          const row = document.createElement("div");
+          row.className = isActive
+            ? "flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm p-space-sm px-space-md rounded-xl bg-secondary-fixed/25 border border-secondary/30 transition-colors"
+            : "flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm p-space-sm px-space-md rounded-xl bg-surface-container-low border border-surface-container transition-colors";
+
+          const leftLabel = document.createElement("label");
+          leftLabel.className = "flex items-center gap-space-sm cursor-pointer flex-1";
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "active-round-radio";
+          radio.value = String(rn);
+          radio.checked = isActive;
+          radio.className = "w-4 h-4 text-primary focus:ring-0 cursor-pointer";
+          radio.addEventListener("change", () => {
+            const currentDates = collectRoundDatesFromModal();
+            renderRoundSettingsRows(rn, currentDates);
+          });
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "font-label-lg text-label-lg text-on-surface font-bold";
+          titleSpan.textContent = `${rn}회차 검사`;
+
+          leftLabel.appendChild(radio);
+          leftLabel.appendChild(titleSpan);
+
+          if (isActive) {
+            const activeBadge = document.createElement("span");
+            activeBadge.className = "px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm font-semibold";
+            activeBadge.textContent = "현재 학생 실시 중";
+            leftLabel.appendChild(activeBadge);
+          }
+
+          const dateWrap = document.createElement("div");
+          dateWrap.className = "flex items-center gap-space-xs";
+
+          const dateLabel = document.createElement("span");
+          dateLabel.className = "font-label-sm text-label-sm text-on-surface-variant";
+          dateLabel.textContent = "실시 날짜";
+
+          const dateInput = document.createElement("input");
+          dateInput.type = "date";
+          dateInput.value = roundDates[String(rn)] || "";
+          dateInput.dataset.round = String(rn);
+          dateInput.className = "round-date-input px-2.5 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 font-label-md text-label-md text-on-surface focus:outline-none focus:border-primary";
+
+          dateWrap.appendChild(dateLabel);
+          dateWrap.appendChild(dateInput);
+
+          row.appendChild(leftLabel);
+          row.appendChild(dateWrap);
+          roundSettingsRows.appendChild(row);
+        });
+      }
+
+      function collectRoundDatesFromModal() {
+        const dates = {};
+        roundSettingsRows.querySelectorAll(".round-date-input").forEach((input) => {
+          const val = String(input.value || "").trim();
+          if (val) {
+            dates[String(input.dataset.round)] = val;
+          }
+        });
+        return dates;
+      }
+
+      function openRoundSettingsModal() {
+        const currentActive = Number(activeClass?.active_round) > 0 ? Number(activeClass.active_round) : (currentRound || 1);
+        const currentDates = parseRoundDates(activeClass?.round_dates);
+        roundSettingsClassLabel.textContent = activeClass?.class_name
+          ? `${activeClass.class_name} 실시 회차 및 날짜 관리`
+          : "학생 안내 회차 및 회차별 검사일 관리";
+        roundSettingsStatus.textContent = "";
+        roundSettingsStatus.className = "font-body-sm text-body-sm text-on-surface-variant min-h-[20px]";
+        renderRoundSettingsRows(currentActive, currentDates);
+        roundSettingsModal.classList.remove("hidden");
+        roundSettingsModal.classList.add("flex");
+      }
+
+      function closeRoundSettingsModal() {
+        roundSettingsModal.classList.add("hidden");
+        roundSettingsModal.classList.remove("flex");
+      }
+
+      openRoundSettingsBtn.addEventListener("click", openRoundSettingsModal);
+      roundSettingsCloseBtn.addEventListener("click", closeRoundSettingsModal);
+      roundSettingsCancelBtn.addEventListener("click", closeRoundSettingsModal);
+      roundSettingsModal.addEventListener("click", (e) => {
+        if (e.target === roundSettingsModal) closeRoundSettingsModal();
+      });
+
+      saveRoundSettingsBtn.addEventListener("click", async () => {
+        if (!activeClass?.id) return;
+        const checkedRadio = roundSettingsRows.querySelector('input[name="active-round-radio"]:checked');
+        const newActiveRound = Number(checkedRadio?.value) || 1;
+        const newRoundDates = collectRoundDatesFromModal();
+
+        saveRoundSettingsBtn.disabled = true;
+        roundSettingsStatus.textContent = "설정을 저장하고 있습니다...";
+        roundSettingsStatus.className = "font-body-sm text-body-sm text-on-surface-variant min-h-[20px]";
+
+        try {
+          const { data, error } = await db
+            .from("classes")
+            .update({
+              active_round: newActiveRound,
+              round_dates: newRoundDates
+            })
+            .eq("id", activeClass.id)
+            .select("id, active_round, round_dates")
+            .single();
+
+          if (error) throw error;
+
+          activeClass.active_round = data.active_round;
+          activeClass.round_dates = data.round_dates;
+
+          populateRoundOptions();
+          applyRound(currentRound);
+
+          roundSettingsStatus.textContent = `${newActiveRound}회차 실시 설정 및 날짜가 저장되었습니다.`;
+          roundSettingsStatus.className = "font-body-sm text-body-sm text-secondary font-semibold min-h-[20px]";
+          setTimeout(() => {
+            closeRoundSettingsModal();
+          }, 500);
+        } catch (err) {
+          console.error("[RoundSettings] save error:", err);
+          roundSettingsStatus.textContent = `저장 실패: ${err.message || "알 수 없는 오류"}`;
+          roundSettingsStatus.className = "font-body-sm text-body-sm text-error font-semibold min-h-[20px]";
+        } finally {
+          saveRoundSettingsBtn.disabled = false;
+        }
+      });
 
       headerRoundSelect.addEventListener("change", (e) => applyRound(e.target.value));
       roundSelect.addEventListener("change", (e) => applyRound(e.target.value));
@@ -5199,7 +5427,7 @@
           // 2. classes 테이블에서 담당 학급 조회
           const { data: classRows, error: classError } = await db
             .from("classes")
-            .select("id, teacher_id, class_name, class_code")
+            .select("id, teacher_id, class_name, class_code, active_round, round_dates")
             .eq("teacher_id", user.id);
 
           console.log("[TeacherDashboard] classes:", {
@@ -5266,12 +5494,15 @@
 
           populateRoundOptions();
 
-          // URL 파라미터 또는 실제 데이터(placements / submitted / response)가 존재하는 최신 회차 자동 선택
+          // URL 파라미터 -> 학급 설정 active_round -> 응답이 존재하는 최신 회차 순으로 기본 선택
           const params = new URLSearchParams(window.location.search);
           const roundParam = Number(params.get("round"));
+          const classActiveRound = Number(activeClass?.active_round);
           let initialRound = 1;
           if (roundParam > 0) {
             initialRound = roundParam;
+          } else if (classActiveRound > 0) {
+            initialRound = classActiveRound;
           } else if (allResponses.length > 0) {
             const populatedRounds = allResponses
               .filter((r) => (placementsByResponseId[String(r.id)] || []).length > 0 || r.status === "submitted")

@@ -156,13 +156,10 @@
       </div>
 
       <div class="flex items-center gap-space-sm md:gap-space-md">
-        <div class="relative flex items-center bg-surface-container-low rounded-xl px-space-md py-space-xs">
-          <span class="material-symbols-outlined text-primary text-[18px] mr-space-xs">calendar_today</span>
-          <select class="bg-transparent font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer pr-space-xs" id="round-select" title="검사 회차 선택">
-            <option selected value="1">1회차 검사</option>
-            <option value="2">2회차 검사</option>
-            <option value="3">3회차 검사</option>
-          </select>
+        <div class="flex items-center gap-2 bg-surface-container-low rounded-xl px-space-md py-space-xs border border-outline-variant/20" id="header-round-pill" title="선생님이 안내한 현재 실시 회차">
+          <span class="material-symbols-outlined text-primary text-[18px]">calendar_today</span>
+          <span class="font-label-md text-label-md font-bold text-on-surface" id="header-round-label">1회차 검사</span>
+          <span class="hidden items-center px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold" id="header-round-date-badge"></span>
         </div>
 
         <div class="h-6 w-[1px] bg-outline-variant/40 hidden sm:block"></div>
@@ -218,6 +215,10 @@
             <p class="font-body-md text-body-md text-on-surface-variant">
               정답은 없어요. 지금 내 마음이 느끼는 솔직한 거리에 친구들을 드래그하거나 클릭해서 놓아주세요.
             </p>
+            <div class="mt-space-xs inline-flex items-center gap-2 self-start px-space-md py-space-xs rounded-xl bg-primary-container/70 text-on-primary-container border border-primary/15 font-label-md text-label-md font-semibold" id="active-round-guidance">
+              <span class="material-symbols-outlined text-[18px] text-primary">campaign</span>
+              <span id="active-round-guidance-text">선생님이 안내한 [1회차 검사]를 진행 중입니다</span>
+            </div>
           </div>
           <div class="flex items-center gap-space-sm self-start sm:self-auto">
             <button class="px-space-md py-space-sm rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md flex items-center gap-1 transition-colors" id="reset-board-btn" type="button">
@@ -541,14 +542,65 @@
       const backToLoginLink = document.getElementById("back-to-login-link");
       const surveyContent = document.getElementById("survey-content");
 
+      const headerSubtitle = document.getElementById("header-subtitle");
       const headerStudentName = document.getElementById("header-student-name");
       const headerStudentNumber = document.getElementById("header-student-number");
       const studentInfoBadge = document.getElementById("student-info-badge");
       const surveyStatusBadge = document.getElementById("survey-status-badge");
       const anchorStudentName = document.getElementById("anchor-student-name");
       const anchorStudentNumber = document.getElementById("anchor-student-number");
-      const roundSelect = document.getElementById("round-select");
+      const headerRoundLabel = document.getElementById("header-round-label");
+      const headerRoundDateBadge = document.getElementById("header-round-date-badge");
+      const activeRoundGuidanceText = document.getElementById("active-round-guidance-text");
       const logoutBtn = document.getElementById("logout-btn");
+
+      function parseRoundDates(raw) {
+        if (!raw) return {};
+        if (typeof raw === "string") {
+          try {
+            const parsed = JSON.parse(raw);
+            return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+          } catch {
+            return {};
+          }
+        }
+        return typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+      }
+
+      function formatRoundDateDot(dateStr) {
+        const trimmed = String(dateStr || "").trim();
+        if (!trimmed) return "";
+        const m = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (m) return `${m[1]}.${m[2]}.${m[3]}`;
+        return trimmed.replace(/-/g, ".");
+      }
+
+      function renderActiveRoundInfo(roundNum, roundDatesMap) {
+        const safeRound = Number(roundNum) > 0 ? Number(roundNum) : 1;
+        const rawDate = roundDatesMap?.[String(safeRound)] || "";
+        const dotDate = formatRoundDateDot(rawDate);
+
+        if (headerRoundLabel) {
+          headerRoundLabel.textContent = `${safeRound}회차 검사`;
+        }
+        if (headerRoundDateBadge) {
+          if (dotDate) {
+            headerRoundDateBadge.textContent = `· ${dotDate}`;
+            headerRoundDateBadge.classList.remove("hidden");
+            headerRoundDateBadge.classList.add("inline-flex");
+          } else {
+            headerRoundDateBadge.textContent = "";
+            headerRoundDateBadge.classList.add("hidden");
+            headerRoundDateBadge.classList.remove("inline-flex");
+          }
+        }
+        if (activeRoundGuidanceText) {
+          const roundDesc = dotDate
+            ? `${safeRound}회차 검사 (${dotDate})`
+            : `${safeRound}회차 검사`;
+          activeRoundGuidanceText.textContent = `선생님이 안내한 [${roundDesc}]를 진행 중입니다`;
+        }
+      }
 
       const dropZones = document.querySelectorAll(".drop-target");
       const waitingPool = document.getElementById("waiting-pool");
@@ -1151,17 +1203,6 @@
         updateCounts();
       }
 
-      roundSelect.addEventListener("change", async () => {
-        const nextRound = Number(roundSelect.value) || 1;
-        try {
-          await loadRoundData(nextRound);
-          showToast(`${nextRound}회차 검사 화면을 불러왔습니다.`);
-        } catch (err) {
-          console.error("Failed to switch round:", err);
-          showToast("회차 데이터를 불러오지 못했습니다.");
-        }
-      });
-
       function readStoredStudentSession(authUserId) {
         const rawCandidates = [
           localStorage.getItem("friendship-student-info"),
@@ -1252,9 +1293,8 @@
         try {
           const params = new URLSearchParams(window.location.search);
           const roundParam = Number(params.get("round"));
-          if (roundParam >= 1 && roundParam <= 3) {
+          if (roundParam > 0) {
             currentRound = roundParam;
-            roundSelect.value = String(roundParam);
           }
 
           // 1. 기존 로그인 세션 확인
@@ -1280,6 +1320,28 @@
           studentInfoBadge.textContent = `${myStudent.student_number}번 ${myStudent.name} 학생`;
           anchorStudentName.textContent = myStudent.name;
           anchorStudentNumber.textContent = `${myStudent.student_number}번 · 기준점 (내 위치)`;
+
+          // 2.5. 학급 정보(active_round, round_dates) 조회 후 현재 회차 및 안내 문구 반영
+          let myClassMeta = null;
+          const { data: classMetaData, error: classMetaError } = await db
+            .from("classes")
+            .select("id, class_name, active_round, round_dates")
+            .eq("id", myStudent.class_id)
+            .maybeSingle();
+
+          if (classMetaError) {
+            console.warn("[student] Failed to load class active_round/round_dates:", classMetaError);
+          } else {
+            myClassMeta = classMetaData || null;
+          }
+
+          if (myClassMeta?.class_name && headerSubtitle) {
+            headerSubtitle.textContent = `${myClassMeta.class_name} 교우관계 설문`;
+          }
+          const activeRoundFromDb = Number(myClassMeta?.active_round);
+          currentRound = activeRoundFromDb > 0 ? activeRoundFromDb : (roundParam > 0 ? roundParam : 1);
+          const roundDatesMap = parseRoundDates(myClassMeta?.round_dates);
+          renderActiveRoundInfo(currentRound, roundDatesMap);
 
           // 3. 같은 class_id 반 친구 목록(본인 제외, 번호순) 조회
           const { data: classData, error: classError } = await db
