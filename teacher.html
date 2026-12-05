@@ -23,6 +23,29 @@
     @media print {
       header, footer, .no-print { display: none !important; }
       main { padding-top: 0 !important; }
+      body.printing-seating-chart #dashboard-content > *:not(#seating-simulator-modal),
+      body.printing-seating-chart #loading-state {
+        display: none !important;
+      }
+      body.printing-seating-chart #seating-simulator-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      body.printing-seating-chart #seating-simulator-card {
+        max-height: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      body.printing-seating-chart #seating-simulator-body {
+        overflow: visible !important;
+        max-height: none !important;
+        background: #ffffff !important;
+      }
     }
     #matrixTable tbody td {
       border: 1px solid rgba(194, 198, 214, 0.25);
@@ -365,6 +388,84 @@
         </div>
       </div>
 
+      <!-- Classroom Seating Simulator Modal -->
+      <div class="fixed inset-0 z-50 hidden items-center justify-center bg-inverse-surface/45 backdrop-blur-sm p-3 md:p-6" id="seating-simulator-modal">
+        <div class="bg-surface-container-lowest rounded-2xl shadow-2xl max-w-6xl w-full max-h-[92vh] flex flex-col overflow-hidden" id="seating-simulator-card">
+          <!-- Modal Header -->
+          <div class="px-space-lg py-space-md border-b border-surface-container flex items-center justify-between gap-space-md shrink-0">
+            <div class="flex items-center gap-space-sm">
+              <div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-[22px]">chair</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">🪑 교실 자리 배치 시뮬레이터</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold" id="seating-class-round-label">1회차 기준</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">마음거리 결과를 바탕으로 3m 갈등은 분리하고 호감·배려 친구를 연결해 안전한 좌석을 추천합니다.</p>
+              </div>
+            </div>
+            <button class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors no-print" id="seating-close-btn" type="button">
+              <span class="material-symbols-outlined text-[22px]">close</span>
+            </button>
+          </div>
+
+          <!-- Controls Toolbar -->
+          <div class="px-space-lg py-space-sm bg-surface-container-low/70 border-b border-surface-container flex flex-wrap items-center justify-between gap-space-sm shrink-0 no-print">
+            <div class="flex flex-wrap items-center gap-space-xs">
+              <span class="font-label-sm text-label-sm text-on-surface-variant font-semibold mr-1">배치 형태:</span>
+              <button class="px-space-md py-1.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold shadow-xs transition-colors" id="seating-mode-pair" type="button">
+                ① 짝꿍 대형 (2명씩)
+              </button>
+              <button class="px-space-md py-1.5 rounded-xl bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md font-semibold border border-outline-variant/40 transition-colors" id="seating-mode-group" type="button">
+                ② 모둠 대형 (4명씩)
+              </button>
+              <div class="flex items-center gap-1.5 ml-1 px-2.5 py-1 rounded-xl bg-surface-container-lowest border border-outline-variant/40" id="seating-section-wrap">
+                <label class="font-label-sm text-label-sm text-on-surface-variant" for="seating-section-count">분단:</label>
+                <select class="bg-transparent font-label-md text-label-md text-on-surface font-semibold focus:outline-none cursor-pointer" id="seating-section-count">
+                  <option value="2">2분단</option>
+                  <option selected value="3">3분단</option>
+                  <option value="4">4분단</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-space-xs">
+              <button class="inline-flex items-center gap-1.5 px-space-md py-1.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold shadow-sm transition-all active:scale-95" id="seating-auto-btn" type="button">
+                <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                <span>자동 자리 추천</span>
+              </button>
+              <button class="inline-flex items-center gap-1 px-space-sm py-1.5 rounded-xl bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant border border-outline-variant/40 font-label-md text-label-md transition-colors" id="seating-reset-btn" type="button">
+                <span class="material-symbols-outlined text-[16px]">restart_alt</span>
+                <span>번호순</span>
+              </button>
+              <button class="inline-flex items-center gap-1.5 px-space-md py-1.5 rounded-xl bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-md text-label-md font-semibold shadow-sm transition-colors" id="seating-print-btn" type="button">
+                <span class="material-symbols-outlined text-[18px]">print</span>
+                <span>자리배치표 인쇄하기</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Summary & Swap Instruction Strip -->
+          <div class="px-space-lg py-2.5 bg-surface-container-lowest border-b border-surface-container flex flex-wrap items-center justify-between gap-space-sm shrink-0">
+            <div class="flex flex-wrap items-center gap-2 font-label-sm text-label-sm" id="seating-summary-stats"></div>
+            <p class="font-body-sm text-body-sm text-primary font-medium no-print" id="seating-swap-hint">
+              💡 두 학생 좌석(또는 빈 자리)을 차례로 클릭하면 서로 자리를 맞바꿀 수 있습니다.
+            </p>
+          </div>
+
+          <!-- Scrollable Classroom Grid Area -->
+          <div class="p-space-lg overflow-y-auto flex-1 bg-surface-container-low/40 flex flex-col gap-space-md" id="seating-simulator-body">
+            <!-- Classroom Front Blackboard -->
+            <div class="w-full max-w-md mx-auto py-2 px-space-lg rounded-xl bg-inverse-surface text-inverse-on-surface text-center font-label-md text-label-md font-bold tracking-wider shadow-xs">
+              칠판 (교실 앞)
+            </div>
+            <!-- Seat Cards Grid -->
+            <div class="w-full" id="seating-grid-container"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- Floating Matrix Cell Tooltip -->
       <div class="fixed z-[60] hidden pointer-events-none max-w-xs bg-inverse-surface text-inverse-on-surface rounded-xl px-space-md py-space-sm shadow-xl text-left tooltip-top" id="matrix-tooltip">
         <div class="flex items-center justify-between gap-space-sm mb-1">
@@ -441,13 +542,13 @@
 
         <!-- Top Statistical Metric Grid: 4 Metric Bento Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
-          <!-- Metric 1: 우리 반 끈끈이 점수 -->
+          <!-- Metric 1: 우리 반 마음 온기 -->
           <div class="relative overflow-hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow group">
             <div class="absolute -right-4 -bottom-4 w-28 h-28 bg-primary/5 rounded-full pointer-events-none group-hover:scale-110 transition-transform"></div>
             <div class="flex items-center justify-between mb-space-sm">
               <div class="flex items-center gap-space-xs">
                 <span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: 'FILL' 1;">spa</span>
-                <span class="font-label-lg text-label-lg text-on-surface font-semibold">우리 반 끈끈이 점수</span>
+                <span class="font-label-lg text-label-lg text-on-surface font-semibold">우리 반 마음 온기</span>
                 <button class="text-on-surface-variant hover:text-primary flex items-center" title="학급 전체에서 1m(가까운 거리)으로 선택된 총 건수 × 3점" type="button">
                   <span class="material-symbols-outlined text-[16px]">info</span>
                 </button>
@@ -538,7 +639,7 @@
               <div class="flex items-center justify-between mb-space-md">
                 <div class="flex items-center gap-space-xs">
                   <span class="material-symbols-outlined text-[22px] text-primary" style="font-variation-settings: 'FILL' 1;">military_tech</span>
-                  <h2 class="font-headline-sm text-headline-sm text-on-surface">선호도 TOP 5</h2>
+                  <h2 class="font-headline-sm text-headline-sm text-on-surface">마음 온기 TOP 5</h2>
                 </div>
                 <span class="font-label-sm text-label-sm text-on-surface-variant">가장 친해지고 싶은 친구</span>
               </div>
@@ -611,7 +712,7 @@
                 </select>
                 <select class="px-2.5 py-1.5 bg-surface-container-low rounded-lg font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer" id="sort-filter">
                   <option value="number-asc">번호순 ↑</option>
-                  <option value="score-desc">끈끈이 점수순 ↓</option>
+                  <option value="score-desc">마음 온기순 ↓</option>
                   <option value="pref-desc">선호도순 ↓</option>
                   <option value="unpref-desc">비선호도순 ↓</option>
                 </select>
@@ -627,7 +728,7 @@
                     <th class="py-space-sm px-space-md font-semibold w-24">이름</th>
                     <th class="py-space-sm px-space-md font-semibold text-center w-28 cursor-pointer hover:text-on-surface" id="th-sort-score" title="1m 선택 수 × 3점">
                       <div class="flex items-center justify-center gap-1">
-                        <span>끈끈이 점수</span>
+                        <span>마음 온기</span>
                         <span class="material-symbols-outlined text-[14px]">info</span>
                       </div>
                     </th>
@@ -723,6 +824,9 @@
                   <option value="3">3회차 검사</option>
                 </select>
               </div>
+              <button class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-secondary-fixed hover:bg-secondary-container transition-colors font-label-md text-label-md text-on-secondary-fixed font-semibold shadow-xs" id="open-seating-simulator-btn" type="button">
+                <span>🪑 교실 자리 배치 시뮬레이터</span>
+              </button>
               <button class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors font-label-md text-label-md text-on-surface" id="toggleFilterBtn" type="button">
                 <span class="material-symbols-outlined text-[16px] text-primary">filter_alt</span>
                 <span>이상 징후 강조</span>
@@ -915,7 +1019,7 @@
                 마음거리 검사 누적 데이터 보기 <span class="font-headline-md text-headline-md text-on-surface-variant font-normal">(회차별 추세 분석)</span>
               </h1>
               <p class="font-body-md text-body-md text-on-surface-variant">
-                학급 구성원의 정서적 거리감, 사회적 결속도(끈끈이 점수) 및 긍·부정 역학 변화를 바탕으로 건강한 교우관계를 진단합니다.
+                학급 구성원의 정서적 거리감, 사회적 결속도(마음 온기) 및 긍·부정 역학 변화를 바탕으로 건강한 교우관계를 진단합니다.
               </p>
             </div>
             <button class="flex items-center gap-space-xs px-space-md py-space-sm bg-surface-container-low text-primary hover:bg-surface-container font-label-md text-label-md rounded-xl shadow-sm transition-colors self-start lg:self-center no-print" onclick="window.print()" type="button">
@@ -932,7 +1036,7 @@
                 <span class="material-symbols-outlined text-[24px]">diversity_3</span>
               </div>
               <div class="flex flex-col min-w-0">
-                <span class="font-label-sm text-label-sm text-on-surface-variant truncate">누적 학급 끈끈이 지수 변화</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant truncate">누적 우리 반 마음 온기 변화</span>
                 <div class="flex items-baseline gap-space-xs flex-wrap">
                   <span class="font-headline-md text-headline-md text-primary font-bold" id="trend-kpi-bond-val">0점</span>
                   <span class="font-label-sm text-label-sm text-secondary font-semibold" id="trend-kpi-bond-delta">첫 회차 기준 데이터</span>
@@ -972,20 +1076,74 @@
             </div>
           </div>
 
+          <!-- 회차 간 관계 변화 알림 브리핑 -->
+          <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col gap-space-md" id="trend-briefing-panel">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+              <div class="flex items-center gap-space-sm">
+                <div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">notifications_active</span>
+                </div>
+                <div>
+                  <h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">회차 간 관계 변화 알림 브리핑</h2>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">직전 회차 대비 최신 회차의 쌍별 마음거리 변화를 자동 추출해 알려줍니다.</p>
+                </div>
+              </div>
+              <span class="self-start sm:self-auto px-space-sm py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold" id="trend-briefing-round-badge">비교 대기 중</span>
+            </div>
+
+            <div class="hidden p-space-lg rounded-xl bg-surface-container-low text-center flex-col items-center justify-center gap-1" id="trend-briefing-empty">
+              <span class="material-symbols-outlined text-primary text-[28px]">hourglass_empty</span>
+              <p class="font-label-lg text-label-lg text-on-surface font-semibold">2회차 검사 실시 후 관계 변화 브리핑이 자동 생성됩니다</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">2회차 이상 응답이 쌓이면 신규 긴장, 관계 회복, 새로운 단짝 쌍을 자동으로 분석합니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md" id="trend-briefing-grid">
+              <!-- 1) 신규 긴장·멀어짐 감지 -->
+              <div class="rounded-xl bg-tertiary-fixed/20 border border-tertiary/15 p-space-md flex flex-col gap-space-sm">
+                <div class="flex items-center justify-between gap-space-xs">
+                  <span class="font-label-lg text-label-lg text-tertiary font-bold">🚨 신규 긴장·멀어짐 감지</span>
+                  <span class="px-2 py-0.5 rounded-full bg-tertiary text-on-tertiary font-label-sm text-label-sm font-bold" id="briefing-tension-count">0건</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">이전 1m·2m → 최신 3m로 멀어진 관계</p>
+                <div class="flex flex-col gap-1.5 max-h-56 overflow-y-auto pr-1" id="briefing-tension-list"></div>
+              </div>
+
+              <!-- 2) 관계 회복·가까워짐 -->
+              <div class="rounded-xl bg-secondary-fixed/25 border border-secondary/15 p-space-md flex flex-col gap-space-sm">
+                <div class="flex items-center justify-between gap-space-xs">
+                  <span class="font-label-lg text-label-lg text-secondary font-bold">💚 관계 회복·가까워짐</span>
+                  <span class="px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm font-bold" id="briefing-recovery-count">0건</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">이전 3m → 최신 1m·2m로 개선된 관계</p>
+                <div class="flex flex-col gap-1.5 max-h-56 overflow-y-auto pr-1" id="briefing-recovery-list"></div>
+              </div>
+
+              <!-- 3) 새로운 짝꿍·친밀 형성 -->
+              <div class="rounded-xl bg-amber-50/80 border border-amber-200/80 p-space-md flex flex-col gap-space-sm">
+                <div class="flex items-center justify-between gap-space-xs">
+                  <span class="font-label-lg text-label-lg text-amber-900 font-bold">💛 새로운 짝꿍·친밀 형성</span>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-500 text-white font-label-sm text-label-sm font-bold" id="briefing-newbuddy-count">0쌍</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">이전 2m 포함 → 양방향 모두 1m가 된 신규 단짝</p>
+                <div class="flex flex-col gap-1.5 max-h-56 overflow-y-auto pr-1" id="briefing-newbuddy-list"></div>
+              </div>
+            </div>
+          </div>
+
           <!-- Dual Longitudinal Dynamic Charts -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-xl">
-            <!-- Chart Card 1: 학급 끈끈이 점수 추이 -->
+            <!-- Chart Card 1: 우리 반 마음 온기 추이 -->
             <div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between pb-space-sm flex-wrap gap-space-xs">
                   <div class="flex items-center gap-space-xs">
                     <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
-                    <h2 class="font-headline-sm text-headline-sm text-on-surface">회차별 학급 끈끈이 점수 추이</h2>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface">회차별 우리 반 마음 온기 추이</h2>
                   </div>
                   <div class="flex items-center gap-space-md">
                     <div class="flex items-center gap-space-xs">
                       <span class="w-3 h-3 rounded-full bg-primary-container"></span>
-                      <span class="font-label-sm text-label-sm text-on-surface-variant">끈끈이 점수(1m×3)</span>
+                      <span class="font-label-sm text-label-sm text-on-surface-variant">마음 온기(1m×3)</span>
                     </div>
                     <div class="flex items-center gap-space-xs">
                       <span class="w-3 h-3 rounded-full bg-secondary"></span>
@@ -994,11 +1152,11 @@
                   </div>
                 </div>
                 <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg">
-                  회차별 학급 전체 끈끈이 점수와 1인당 평균 끈끈이 지수 변화입니다.
+                  회차별 우리 반 마음 온기와 1인당 평균 마음 온기 변화입니다.
                 </p>
               </div>
               <div class="w-full relative py-space-sm">
-                <svg aria-label="학급 끈끈이 점수 추이 차트" class="w-full h-56 overflow-visible" id="trend-bond-svg" viewBox="0 0 540 220"></svg>
+                <svg aria-label="우리 반 마음 온기 추이 차트" class="w-full h-56 overflow-visible" id="trend-bond-svg" viewBox="0 0 540 220"></svg>
               </div>
               <div class="mt-space-md p-space-md rounded-xl bg-surface-container-low flex items-start gap-space-sm">
                 <span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">insights</span>
@@ -1141,6 +1299,12 @@
                       <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-semibold" id="fb-type-badge">원만형</span>
                     </div>
                     <p class="font-body-sm text-body-sm text-on-surface-variant mt-1" id="fb-summary-text">좌측 목록에서 학생을 선택하면 상세 피드백이 표시됩니다.</p>
+                    <div class="mt-2.5 flex flex-wrap items-center gap-2" id="fb-mood-wrap">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold" id="fb-mood-badge">
+                        이번 회차 기분 미선택
+                      </span>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant" id="fb-mood-reason"></span>
+                    </div>
                   </div>
                 </div>
 
@@ -1696,6 +1860,15 @@
       const trendRatioInsight = document.getElementById("trend-ratio-insight");
       const trendTableSubtitle = document.getElementById("trend-table-subtitle");
       const trendGrowthTbody = document.getElementById("trend-growth-tbody");
+      const trendBriefingRoundBadge = document.getElementById("trend-briefing-round-badge");
+      const trendBriefingEmpty = document.getElementById("trend-briefing-empty");
+      const trendBriefingGrid = document.getElementById("trend-briefing-grid");
+      const briefingTensionCount = document.getElementById("briefing-tension-count");
+      const briefingTensionList = document.getElementById("briefing-tension-list");
+      const briefingRecoveryCount = document.getElementById("briefing-recovery-count");
+      const briefingRecoveryList = document.getElementById("briefing-recovery-list");
+      const briefingNewbuddyCount = document.getElementById("briefing-newbuddy-count");
+      const briefingNewbuddyList = document.getElementById("briefing-newbuddy-list");
 
       // Tab 4 Individual Feedback & Counseling Notes elements
       const fbStudentCount = document.getElementById("fb-student-count");
@@ -1707,6 +1880,8 @@
       const fbStudentNumberBadge = document.getElementById("fb-student-number-badge");
       const fbTypeBadge = document.getElementById("fb-type-badge");
       const fbSummaryText = document.getElementById("fb-summary-text");
+      const fbMoodBadge = document.getElementById("fb-mood-badge");
+      const fbMoodReason = document.getElementById("fb-mood-reason");
       const fbStat1m = document.getElementById("fb-stat-1m");
       const fbStat2m = document.getElementById("fb-stat-2m");
       const fbStat3m = document.getElementById("fb-stat-3m");
@@ -1768,6 +1943,22 @@
       const sgDonutSvg = document.getElementById("sg-donut-svg");
       const sgDonutCenter = document.getElementById("sg-donut-center");
 
+      // Classroom Seating Simulator elements
+      const openSeatingSimulatorBtn = document.getElementById("open-seating-simulator-btn");
+      const seatingSimulatorModal = document.getElementById("seating-simulator-modal");
+      const seatingCloseBtn = document.getElementById("seating-close-btn");
+      const seatingClassRoundLabel = document.getElementById("seating-class-round-label");
+      const seatingModePairBtn = document.getElementById("seating-mode-pair");
+      const seatingModeGroupBtn = document.getElementById("seating-mode-group");
+      const seatingSectionWrap = document.getElementById("seating-section-wrap");
+      const seatingSectionCount = document.getElementById("seating-section-count");
+      const seatingAutoBtn = document.getElementById("seating-auto-btn");
+      const seatingResetBtn = document.getElementById("seating-reset-btn");
+      const seatingPrintBtn = document.getElementById("seating-print-btn");
+      const seatingSummaryStats = document.getElementById("seating-summary-stats");
+      const seatingSwapHint = document.getElementById("seating-swap-hint");
+      const seatingGridContainer = document.getElementById("seating-grid-container");
+
       // State
       const PAGE_SIZE = 15;
       const CHOSUNG = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
@@ -1797,6 +1988,13 @@
         nodesById: {},
         edges: [],
         metricsById: {}
+      };
+      let seatingState = {
+        mode: "pair",
+        sectionCount: 3,
+        slots: [],
+        selectedSlotIndex: null,
+        lastRound: null
       };
 
       function showAuthError(message) {
@@ -1922,6 +2120,7 @@
           if (!evalModal.classList.contains("hidden")) closeModal();
           if (!issueCodesModal.classList.contains("hidden")) closeIssueCodesModal();
           if (!roundSettingsModal.classList.contains("hidden")) closeRoundSettingsModal();
+          if (!seatingSimulatorModal.classList.contains("hidden")) closeSeatingSimulatorModal();
         }
       });
 
@@ -2102,7 +2301,7 @@
       function renderKPIs(analytics) {
         const { totalStudents, submittedCount, total1m, bondScore, totalInterest, rows } = analytics;
 
-        // KPI 1: 우리 반 끈끈이 점수
+        // KPI 1: 우리 반 마음 온기
         kpiBondScore.textContent = bondScore.toLocaleString();
         const prevBond = getPreviousRoundBondScore(currentRound);
         if (prevBond !== null && prevBond > 0) {
@@ -2159,7 +2358,7 @@
       function renderLeftRail(analytics) {
         const { rows, submittedCount, totalStudents } = analytics;
 
-        // 선호도 TOP 5
+        // 마음 온기 TOP 5
         top5List.replaceChildren();
         const top5 = [...rows]
           .filter((r) => r.posCount > 0)
@@ -2372,7 +2571,7 @@
           tdName.appendChild(nameWrap);
           tr.appendChild(tdName);
 
-          // 3. 끈끈이 점수
+          // 3. 마음 온기
           const tdScore = document.createElement("td");
           tdScore.className = `py-3 px-space-md text-center font-bold ${student.bondScore > 0 ? "text-primary" : "text-on-surface-variant"}`;
           tdScore.textContent = String(student.bondScore);
@@ -3101,6 +3300,606 @@
         applyAnomalyHighlightState();
       }
 
+      // =====================================================
+      // Classroom Seating Simulator (교실 자리 배치 시뮬레이터)
+      // =====================================================
+      function getSeatingContext() {
+        const analytics = currentAnalytics || computeRoundAnalytics(currentRound);
+        const students = [...classStudents].sort((a, b) => (Number(a.student_number) || 0) - (Number(b.student_number) || 0));
+        const studentById = {};
+        const distMap = {};
+        const received1m = {};
+
+        students.forEach((s) => {
+          const sid = String(s.id);
+          studentById[sid] = s;
+          distMap[sid] = {};
+          received1m[sid] = 0;
+        });
+
+        Object.entries(analytics.latestResponseByStudent || {}).forEach(([evalId, resp]) => {
+          if (!distMap[evalId]) return;
+          (placementsByResponseId[String(resp.id)] || []).forEach((p) => {
+            const targetId = String(p.target_student_id);
+            if (!studentById[targetId]) return;
+            const d = normalizeDistance(p.distance);
+            if (d) {
+              distMap[evalId][targetId] = d;
+              if (d === "1m") received1m[targetId] += 1;
+            }
+          });
+        });
+
+        const isolatedSet = new Set();
+        if (analytics.roundResponseCount > 0) {
+          students.forEach((s) => {
+            const sid = String(s.id);
+            if ((received1m[sid] || 0) === 0) {
+              isolatedSet.add(sid);
+            }
+          });
+        }
+
+        return { analytics, students, studentById, distMap, isolatedSet };
+      }
+
+      function has3mConflict(distMap, idA, idB) {
+        return distMap[idA]?.[idB] === "3m" || distMap[idB]?.[idA] === "3m";
+      }
+
+      function computePairAffinityScore(idA, idB, distMap, isolatedSet) {
+        if (has3mConflict(distMap, idA, idB)) return -1000000;
+        const dAB = distMap[idA]?.[idB] || null;
+        const dBA = distMap[idB]?.[idA] || null;
+
+        let score = 10;
+        if (dAB === "1m" && dBA === "1m") score = 240;
+        else if ((dAB === "1m" && dBA === "2m") || (dAB === "2m" && dBA === "1m")) score = 180;
+        else if ((dAB === "1m" && !dBA) || (dBA === "1m" && !dAB)) score = 120;
+        else if (dAB === "2m" && dBA === "2m") score = 90;
+        else if ((dAB === "2m" && !dBA) || (dBA === "2m" && !dAB)) score = 40;
+
+        const isoA = isolatedSet.has(idA);
+        const isoB = isolatedSet.has(idB);
+        if (isoA && !isoB) {
+          if (dBA === "1m" || dBA === "2m") score += 650;
+          else if (dAB === "1m") score += 350;
+          else if (dAB === "2m") score += 150;
+        } else if (isoB && !isoA) {
+          if (dAB === "1m" || dAB === "2m") score += 650;
+          else if (dBA === "1m") score += 350;
+          else if (dBA === "2m") score += 150;
+        }
+        return score;
+      }
+
+      function evaluateSeatGroup(memberIds, distMap, isolatedSet) {
+        const validIds = memberIds.filter(Boolean);
+        let conflictPairs = 0;
+        let mutual1mPairs = 0;
+        let likePairs = 0;
+        let hasIsolatedCare = false;
+
+        for (let i = 0; i < validIds.length; i += 1) {
+          const idA = validIds[i];
+          for (let j = i + 1; j < validIds.length; j += 1) {
+            const idB = validIds[j];
+            const dAB = distMap[idA]?.[idB] || null;
+            const dBA = distMap[idB]?.[idA] || null;
+
+            if (dAB === "3m" || dBA === "3m") {
+              conflictPairs += 1;
+            } else {
+              if (dAB === "1m" && dBA === "1m") {
+                mutual1mPairs += 1;
+              } else if ((dAB === "1m" && dBA === "2m") || (dAB === "2m" && dBA === "1m") || dAB === "1m" || dBA === "1m") {
+                likePairs += 1;
+              }
+
+              if ((isolatedSet.has(idA) && (dBA === "1m" || dBA === "2m" || dAB === "1m" || dAB === "2m")) ||
+                  (isolatedSet.has(idB) && (dAB === "1m" || dAB === "2m" || dBA === "1m" || dBA === "2m"))) {
+                hasIsolatedCare = true;
+              }
+            }
+          }
+        }
+
+        if (conflictPairs > 0) {
+          return {
+            kind: "conflict",
+            badgeText: "⚠️ 3m 갈등 주의",
+            badgeClass: "bg-tertiary-fixed text-tertiary border border-tertiary/30",
+            conflictPairs,
+            hasIsolatedCare: false
+          };
+        }
+        if (mutual1mPairs > 0) {
+          return {
+            kind: "mutual1m",
+            badgeText: "💚 상호 1m 단짝",
+            badgeClass: "bg-secondary-fixed/70 text-on-secondary-fixed border border-secondary/25",
+            conflictPairs: 0,
+            hasIsolatedCare
+          };
+        }
+        if (likePairs > 0) {
+          return {
+            kind: "like",
+            badgeText: "💙 1m↔2m 호감",
+            badgeClass: "bg-primary-fixed/80 text-on-primary-fixed border border-primary/25",
+            conflictPairs: 0,
+            hasIsolatedCare
+          };
+        }
+        return {
+          kind: "neutral",
+          badgeText: "🤍 무난한 2m",
+          badgeClass: "bg-surface-container text-on-surface-variant border border-outline-variant/40",
+          conflictPairs: 0,
+          hasIsolatedCare
+        };
+      }
+
+      function initSequentialSeating() {
+        const { students } = getSeatingContext();
+        const groupSize = seatingState.mode === "group" ? 4 : 2;
+        const numGroups = Math.max(1, Math.ceil(students.length / groupSize));
+        const slots = new Array(numGroups * groupSize).fill(null);
+        students.forEach((s, idx) => {
+          slots[idx] = String(s.id);
+        });
+        seatingState.slots = slots;
+        seatingState.selectedSlotIndex = null;
+        seatingState.lastRound = currentRound;
+      }
+
+      function autoRecommendSeating() {
+        const { students, distMap, isolatedSet } = getSeatingContext();
+        const n = students.length;
+        const groupSize = seatingState.mode === "group" ? 4 : 2;
+        if (n === 0) {
+          seatingState.slots = [];
+          seatingState.selectedSlotIndex = null;
+          renderSeatingSimulator();
+          return;
+        }
+
+        const numGroups = Math.ceil(n / groupSize);
+        const targetSizes = new Array(numGroups).fill(0);
+        if (groupSize === 2) {
+          for (let g = 0; g < numGroups; g += 1) {
+            targetSizes[g] = (g === numGroups - 1 && n % 2 === 1) ? 1 : 2;
+          }
+        } else {
+          const base = Math.floor(n / numGroups);
+          const rem = n % numGroups;
+          for (let g = 0; g < numGroups; g += 1) {
+            targetSizes[g] = base + (g < rem ? 1 : 0);
+          }
+        }
+
+        const ids = students.map((s) => String(s.id));
+        const conflictCountById = {};
+        ids.forEach((idA) => {
+          let c = 0;
+          ids.forEach((idB) => {
+            if (idA !== idB && has3mConflict(distMap, idA, idB)) c += 1;
+          });
+          conflictCountById[idA] = c;
+        });
+
+        const scoreGroup = (groupMembers) => {
+          let total = 0;
+          let hasCareBonus = false;
+          for (let i = 0; i < groupMembers.length; i += 1) {
+            const u = groupMembers[i];
+            for (let j = i + 1; j < groupMembers.length; j += 1) {
+              const v = groupMembers[j];
+              total += computePairAffinityScore(u, v, distMap, isolatedSet);
+              if (!has3mConflict(distMap, u, v)) {
+                if ((isolatedSet.has(u) && !isolatedSet.has(v) && (distMap[v]?.[u] === "1m" || distMap[v]?.[u] === "2m")) ||
+                    (isolatedSet.has(v) && !isolatedSet.has(u) && (distMap[u]?.[v] === "1m" || distMap[u]?.[v] === "2m"))) {
+                  hasCareBonus = true;
+                }
+              }
+            }
+          }
+          if (hasCareBonus) total += 150;
+          return total;
+        };
+
+        const scoreAllGroups = (groups) => groups.reduce((acc, g) => acc + scoreGroup(g), 0);
+
+        let bestGroups = null;
+        let bestTotalScore = -Infinity;
+
+        // Multi-start MRV greedy + 2-opt local swap search
+        for (let restart = 0; restart < 10; restart += 1) {
+          const ordered = [...ids].sort((a, b) => {
+            const isoDiff = (isolatedSet.has(b) ? 1 : 0) - (isolatedSet.has(a) ? 1 : 0);
+            if (restart === 0 && isoDiff !== 0) return isoDiff;
+            const cDiff = conflictCountById[b] - conflictCountById[a];
+            if (restart % 2 === 0 && cDiff !== 0) return cDiff;
+            return Math.sin((Number(a.charCodeAt(0)) + restart * 17) * 997) - Math.sin((Number(b.charCodeAt(0)) + restart * 31) * 997);
+          });
+
+          if (restart > 0) {
+            for (let k = ordered.length - 1; k > 0; k -= 1) {
+              const swapIdx = (k * (restart + 3) + 7) % (k + 1);
+              [ordered[k], ordered[swapIdx]] = [ordered[swapIdx], ordered[k]];
+            }
+            // Keep isolated students near front so they get caring partners
+            ordered.sort((a, b) => (isolatedSet.has(b) ? 1 : 0) - (isolatedSet.has(a) ? 1 : 0));
+          }
+
+          const groups = Array.from({ length: numGroups }, () => []);
+          ordered.forEach((studentId) => {
+            let bestG = -1;
+            let bestDelta = -Infinity;
+            for (let g = 0; g < numGroups; g += 1) {
+              if (groups[g].length >= targetSizes[g]) continue;
+              const before = scoreGroup(groups[g]);
+              groups[g].push(studentId);
+              const after = scoreGroup(groups[g]);
+              groups[g].pop();
+              const delta = after - before;
+              if (delta > bestDelta) {
+                bestDelta = delta;
+                bestG = g;
+              }
+            }
+            if (bestG >= 0) groups[bestG].push(studentId);
+          });
+
+          // 2-opt local swaps across groups
+          for (let pass = 0; pass < 40; pass += 1) {
+            let improved = false;
+            for (let g1 = 0; g1 < numGroups; g1 += 1) {
+              for (let g2 = g1 + 1; g2 < numGroups; g2 += 1) {
+                for (let i1 = 0; i1 < groups[g1].length; i1 += 1) {
+                  for (let i2 = 0; i2 < groups[g2].length; i2 += 1) {
+                    const before = scoreGroup(groups[g1]) + scoreGroup(groups[g2]);
+                    const tmp = groups[g1][i1];
+                    groups[g1][i1] = groups[g2][i2];
+                    groups[g2][i2] = tmp;
+                    const after = scoreGroup(groups[g1]) + scoreGroup(groups[g2]);
+                    if (after > before) {
+                      improved = true;
+                    } else {
+                      groups[g2][i2] = groups[g1][i1];
+                      groups[g1][i1] = tmp;
+                    }
+                  }
+                }
+              }
+            }
+            if (!improved) break;
+          }
+
+          const total = scoreAllGroups(groups);
+          if (total > bestTotalScore) {
+            bestTotalScore = total;
+            bestGroups = groups.map((g) => [...g]);
+          }
+        }
+
+        // Order groups so highest-affinity / cared groups are nicely arranged, flatten into slots
+        const slots = new Array(numGroups * groupSize).fill(null);
+        (bestGroups || []).forEach((members, gIdx) => {
+          members.forEach((sid, mIdx) => {
+            slots[gIdx * groupSize + mIdx] = sid;
+          });
+        });
+
+        seatingState.slots = slots;
+        seatingState.selectedSlotIndex = null;
+        seatingState.lastRound = currentRound;
+        renderSeatingSimulator();
+      }
+
+      function createSeatSlotElement(slotIndex, studentId, studentById, isolatedSet) {
+        const isSelected = seatingState.selectedSlotIndex === slotIndex;
+        const student = studentId ? studentById[studentId] : null;
+        const isIso = student && isolatedSet.has(String(student.id));
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSelected
+          ? "w-full p-2.5 rounded-xl border-2 border-primary bg-primary-fixed/50 shadow-md flex items-center justify-between gap-2 text-left transition-all ring-2 ring-primary/30 cursor-pointer"
+          : student
+            ? "w-full p-2.5 rounded-xl border border-outline-variant/40 bg-surface-container-lowest hover:border-primary/60 hover:bg-primary-fixed/15 flex items-center justify-between gap-2 text-left transition-all cursor-pointer"
+            : "w-full p-2.5 rounded-xl border border-dashed border-outline-variant/60 bg-surface-container-low/50 hover:border-primary/50 flex items-center justify-center text-on-surface-variant font-label-sm text-label-sm transition-all cursor-pointer min-h-[46px]";
+
+        if (student) {
+          const left = document.createElement("div");
+          left.className = "flex items-center gap-2 min-w-0";
+
+          const numCircle = document.createElement("span");
+          numCircle.className = isIso
+            ? "w-6 h-6 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-label-sm text-label-sm font-bold flex items-center justify-center shrink-0"
+            : "w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold flex items-center justify-center shrink-0";
+          numCircle.textContent = String(student.student_number);
+
+          const nameWrap = document.createElement("div");
+          nameWrap.className = "min-w-0 flex flex-col";
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "font-label-md text-label-md font-bold text-on-surface truncate";
+          nameSpan.textContent = student.name;
+          nameWrap.appendChild(nameSpan);
+
+          if (isIso) {
+            const isoTag = document.createElement("span");
+            isoTag.className = "font-label-sm text-[10px] text-amber-800 font-semibold";
+            isoTag.textContent = "고립 주의(1m 0건)";
+            nameWrap.appendChild(isoTag);
+          }
+
+          left.appendChild(numCircle);
+          left.appendChild(nameWrap);
+          btn.appendChild(left);
+
+          if (isSelected) {
+            const selIcon = document.createElement("span");
+            selIcon.className = "material-symbols-outlined text-primary text-[16px] shrink-0 no-print";
+            selIcon.textContent = "swap_horiz";
+            btn.appendChild(selIcon);
+          }
+        } else {
+          btn.textContent = isSelected ? "빈 자리 (선택됨)" : "빈 자리";
+        }
+
+        btn.addEventListener("click", () => {
+          if (seatingState.selectedSlotIndex === null) {
+            seatingState.selectedSlotIndex = slotIndex;
+            renderSeatingSimulator();
+          } else if (seatingState.selectedSlotIndex === slotIndex) {
+            seatingState.selectedSlotIndex = null;
+            renderSeatingSimulator();
+          } else {
+            const firstIdx = seatingState.selectedSlotIndex;
+            const temp = seatingState.slots[firstIdx];
+            seatingState.slots[firstIdx] = seatingState.slots[slotIndex];
+            seatingState.slots[slotIndex] = temp;
+            seatingState.selectedSlotIndex = null;
+            renderSeatingSimulator();
+          }
+        });
+
+        return btn;
+      }
+
+      function renderSeatingSimulator() {
+        const { students, studentById, distMap, isolatedSet } = getSeatingContext();
+        const classLabel = activeClass?.class_name || "우리 반";
+        seatingClassRoundLabel.textContent = `${classLabel} · ${currentRound}회차 마음거리 기반`;
+
+        const isPairMode = seatingState.mode === "pair";
+        const groupSize = isPairMode ? 2 : 4;
+
+        seatingModePairBtn.className = isPairMode
+          ? "px-space-md py-1.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold shadow-xs transition-colors"
+          : "px-space-md py-1.5 rounded-xl bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md font-semibold border border-outline-variant/40 transition-colors";
+        seatingModeGroupBtn.className = !isPairMode
+          ? "px-space-md py-1.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold shadow-xs transition-colors"
+          : "px-space-md py-1.5 rounded-xl bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md font-semibold border border-outline-variant/40 transition-colors";
+
+        if (isPairMode) {
+          seatingSectionWrap.classList.remove("hidden");
+          seatingSectionWrap.classList.add("flex");
+        } else {
+          seatingSectionWrap.classList.add("hidden");
+          seatingSectionWrap.classList.remove("flex");
+        }
+
+        if (students.length === 0) {
+          seatingSummaryStats.replaceChildren();
+          seatingGridContainer.replaceChildren();
+          const empty = document.createElement("p");
+          empty.className = "py-space-2xl text-center font-body-md text-body-md text-on-surface-variant";
+          empty.textContent = "학급에 등록된 학생이 없습니다.";
+          seatingGridContainer.appendChild(empty);
+          return;
+        }
+
+        const expectedLen = Math.max(1, Math.ceil(students.length / groupSize)) * groupSize;
+        if (seatingState.slots.length !== expectedLen || seatingState.lastRound !== currentRound) {
+          initSequentialSeating();
+        }
+
+        const numCards = seatingState.slots.length / groupSize;
+        const stats = { conflict: 0, mutual1m: 0, like: 0, neutral: 0, care: 0 };
+
+        // Swap hint update
+        if (seatingState.selectedSlotIndex !== null) {
+          const selId = seatingState.slots[seatingState.selectedSlotIndex];
+          const selStudent = selId ? studentById[selId] : null;
+          const selLabel = selStudent ? `${selStudent.student_number}번 ${selStudent.name}` : "빈 자리";
+          seatingSwapHint.textContent = `🔄 [${selLabel}] 선택됨 — 맞바꿀 다른 좌석을 클릭하세요 (취소하려면 같은 좌석 클릭)`;
+        } else {
+          seatingSwapHint.textContent = "💡 두 학생 좌석(또는 빈 자리)을 차례로 클릭하면 서로 자리를 맞바꿀 수 있습니다.";
+        }
+
+        seatingGridContainer.replaceChildren();
+
+        const buildSeatCard = (cardIdx, cardTitle) => {
+          const baseIdx = cardIdx * groupSize;
+          const memberIds = seatingState.slots.slice(baseIdx, baseIdx + groupSize);
+          const evalResult = evaluateSeatGroup(memberIds, distMap, isolatedSet);
+
+          if (evalResult.kind === "conflict") stats.conflict += evalResult.conflictPairs;
+          else if (evalResult.kind === "mutual1m") stats.mutual1m += 1;
+          else if (evalResult.kind === "like") stats.like += 1;
+          else stats.neutral += 1;
+          if (evalResult.hasIsolatedCare) stats.care += 1;
+
+          const card = document.createElement("div");
+          card.className = evalResult.kind === "conflict"
+            ? "rounded-2xl bg-tertiary-fixed/20 border-2 border-tertiary/40 p-space-sm shadow-xs flex flex-col gap-2"
+            : "rounded-2xl bg-surface-container-lowest border border-surface-container p-space-sm shadow-xs flex flex-col gap-2";
+
+          const header = document.createElement("div");
+          header.className = "flex items-center justify-between gap-1.5 flex-wrap";
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "font-label-sm text-label-sm font-bold text-on-surface-variant";
+          titleSpan.textContent = cardTitle;
+
+          const badgesWrap = document.createElement("div");
+          badgesWrap.className = "flex items-center gap-1 flex-wrap";
+
+          const safetyBadge = document.createElement("span");
+          safetyBadge.className = `px-2 py-0.5 rounded-full font-label-sm text-[11px] font-bold ${evalResult.badgeClass}`;
+          safetyBadge.textContent = evalResult.badgeText;
+          badgesWrap.appendChild(safetyBadge);
+
+          if (evalResult.hasIsolatedCare) {
+            const careBadge = document.createElement("span");
+            careBadge.className = "px-2 py-0.5 rounded-full font-label-sm text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300";
+            careBadge.textContent = "🤝 배려 매칭";
+            badgesWrap.appendChild(careBadge);
+          }
+
+          header.appendChild(titleSpan);
+          header.appendChild(badgesWrap);
+          card.appendChild(header);
+
+          const seatsGrid = document.createElement("div");
+          seatsGrid.className = "grid grid-cols-2 gap-2";
+          for (let offset = 0; offset < groupSize; offset += 1) {
+            seatsGrid.appendChild(createSeatSlotElement(baseIdx + offset, memberIds[offset], studentById, isolatedSet));
+          }
+          card.appendChild(seatsGrid);
+          return card;
+        };
+
+        if (isPairMode) {
+          const secCount = Math.max(2, Math.min(4, Number(seatingSectionCount.value) || 3));
+          seatingState.sectionCount = secCount;
+          const rowsPerSec = Math.ceil(numCards / secCount);
+
+          const columnsWrap = document.createElement("div");
+          columnsWrap.className = secCount === 2
+            ? "grid grid-cols-1 md:grid-cols-2 gap-space-lg"
+            : secCount === 4
+              ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md"
+              : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md";
+
+          for (let col = 0; col < secCount; col += 1) {
+            const secCol = document.createElement("div");
+            secCol.className = "flex flex-col gap-space-sm bg-surface-container-low/60 p-space-sm rounded-2xl border border-surface-container";
+
+            const secHeader = document.createElement("div");
+            secHeader.className = "text-center font-label-md text-label-md font-bold text-primary py-1 bg-surface-container-lowest rounded-xl shadow-2xs";
+            secHeader.textContent = `${col + 1}분단`;
+            secCol.appendChild(secHeader);
+
+            for (let r = 0; r < rowsPerSec; r += 1) {
+              const cardIdx = r * secCount + col;
+              if (cardIdx >= numCards) break;
+              secCol.appendChild(buildSeatCard(cardIdx, `${col + 1}분단 ${r + 1}줄 짝꿍`));
+            }
+
+            columnsWrap.appendChild(secCol);
+          }
+          seatingGridContainer.appendChild(columnsWrap);
+        } else {
+          const groupsWrap = document.createElement("div");
+          groupsWrap.className = "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-space-md";
+          for (let g = 0; g < numCards; g += 1) {
+            groupsWrap.appendChild(buildSeatCard(g, `${g + 1}모둠 (4인)`));
+          }
+          seatingGridContainer.appendChild(groupsWrap);
+        }
+
+        // Render Summary Stats
+        seatingSummaryStats.replaceChildren();
+        const addStatPill = (text, cls) => {
+          const span = document.createElement("span");
+          span.className = `px-2.5 py-1 rounded-full font-semibold ${cls}`;
+          span.textContent = text;
+          seatingSummaryStats.appendChild(span);
+        };
+        addStatPill(`총 ${students.length}명 · ${numCards}${isPairMode ? "짝" : "모둠"}`, "bg-surface-container text-on-surface");
+        if (stats.conflict === 0) {
+          addStatPill("✓ 3m 갈등 배치 0건", "bg-secondary-fixed/60 text-on-secondary-fixed");
+        } else {
+          addStatPill(`⚠️ 3m 갈등 ${stats.conflict}쌍 포함`, "bg-tertiary-fixed text-tertiary");
+        }
+        addStatPill(`💚 단짝 ${stats.mutual1m}`, "bg-secondary-fixed/40 text-secondary");
+        addStatPill(`💙 호감 ${stats.like}`, "bg-primary-fixed/60 text-primary");
+        addStatPill(`🤍 무난 ${stats.neutral}`, "bg-surface-container-low text-on-surface-variant");
+        if (stats.care > 0) {
+          addStatPill(`🤝 고립 배려 ${stats.care}조`, "bg-amber-100 text-amber-900");
+        }
+      }
+
+      function openSeatingSimulatorModal() {
+        const expectedLen = Math.max(1, Math.ceil(classStudents.length / (seatingState.mode === "group" ? 4 : 2))) * (seatingState.mode === "group" ? 4 : 2);
+        if (seatingState.lastRound !== currentRound || seatingState.slots.length !== expectedLen) {
+          initSequentialSeating();
+        }
+        renderSeatingSimulator();
+        seatingSimulatorModal.classList.remove("hidden");
+        seatingSimulatorModal.classList.add("flex");
+      }
+
+      function closeSeatingSimulatorModal() {
+        seatingState.selectedSlotIndex = null;
+        seatingSimulatorModal.classList.add("hidden");
+        seatingSimulatorModal.classList.remove("flex");
+      }
+
+      if (openSeatingSimulatorBtn) {
+        openSeatingSimulatorBtn.addEventListener("click", openSeatingSimulatorModal);
+      }
+      if (seatingCloseBtn) {
+        seatingCloseBtn.addEventListener("click", closeSeatingSimulatorModal);
+      }
+      if (seatingSimulatorModal) {
+        seatingSimulatorModal.addEventListener("click", (e) => {
+          if (e.target === seatingSimulatorModal) closeSeatingSimulatorModal();
+        });
+      }
+      if (seatingModePairBtn) {
+        seatingModePairBtn.addEventListener("click", () => {
+          if (seatingState.mode === "pair") return;
+          seatingState.mode = "pair";
+          initSequentialSeating();
+          renderSeatingSimulator();
+        });
+      }
+      if (seatingModeGroupBtn) {
+        seatingModeGroupBtn.addEventListener("click", () => {
+          if (seatingState.mode === "group") return;
+          seatingState.mode = "group";
+          initSequentialSeating();
+          renderSeatingSimulator();
+        });
+      }
+      if (seatingSectionCount) {
+        seatingSectionCount.addEventListener("change", () => {
+          renderSeatingSimulator();
+        });
+      }
+      if (seatingAutoBtn) {
+        seatingAutoBtn.addEventListener("click", autoRecommendSeating);
+      }
+      if (seatingResetBtn) {
+        seatingResetBtn.addEventListener("click", () => {
+          initSequentialSeating();
+          renderSeatingSimulator();
+        });
+      }
+      if (seatingPrintBtn) {
+        seatingPrintBtn.addEventListener("click", () => {
+          document.body.classList.add("printing-seating-chart");
+          const cleanup = () => document.body.classList.remove("printing-seating-chart");
+          window.addEventListener("afterprint", cleanup, { once: true });
+          setTimeout(cleanup, 1500);
+          window.print();
+        });
+      }
+
       // Shared SVG helper
       const SVG_NS = "http://www.w3.org/2000/svg";
       function createSvgEl(tag, attrs = {}) {
@@ -3230,6 +4029,170 @@
       // =====================================================
       // TAB 3: 누적 추이 분석 (Longitudinal Trend Analytics)
       // =====================================================
+      function renderBriefingList(containerEl, items, emptyText, cardClass, badgeClass) {
+        containerEl.replaceChildren();
+        if (!items || items.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "py-space-md text-center font-body-sm text-body-sm text-on-surface-variant bg-surface-container-lowest/70 rounded-lg";
+          empty.textContent = emptyText;
+          containerEl.appendChild(empty);
+          return;
+        }
+        items.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = `p-2.5 rounded-lg ${cardClass} flex flex-col gap-1`;
+
+          const top = document.createElement("div");
+          top.className = "flex items-center justify-between gap-2 flex-wrap";
+
+          const pairSpan = document.createElement("span");
+          pairSpan.className = "font-label-md text-label-md font-bold text-on-surface";
+          pairSpan.textContent = item.label;
+
+          const badge = document.createElement("span");
+          badge.className = `px-2 py-0.5 rounded-full font-label-sm text-label-sm font-semibold shrink-0 ${badgeClass}`;
+          badge.textContent = item.badge;
+
+          top.appendChild(pairSpan);
+          top.appendChild(badge);
+          card.appendChild(top);
+
+          if (item.reason) {
+            const reasonP = document.createElement("p");
+            reasonP.className = "font-body-sm text-body-sm text-on-surface-variant leading-snug";
+            reasonP.textContent = `사유: "${item.reason}"`;
+            card.appendChild(reasonP);
+          }
+          containerEl.appendChild(card);
+        });
+      }
+
+      function renderRelationshipChangeBriefing(prevEntry, latestEntry) {
+        if (!prevEntry || !latestEntry) {
+          trendBriefingRoundBadge.textContent = "2회차 대기 중";
+          trendBriefingEmpty.classList.remove("hidden");
+          trendBriefingEmpty.classList.add("flex");
+          trendBriefingGrid.classList.add("hidden");
+          return;
+        }
+
+        trendBriefingRoundBadge.textContent = `${prevEntry.round}회차 → ${latestEntry.round}회차 비교`;
+        trendBriefingEmpty.classList.add("hidden");
+        trendBriefingEmpty.classList.remove("flex");
+        trendBriefingGrid.classList.remove("hidden");
+
+        const buildPairMap = (latestResps) => {
+          const m = {};
+          Object.entries(latestResps || {}).forEach(([evalId, resp]) => {
+            m[evalId] = {};
+            (placementsByResponseId[String(resp.id)] || []).forEach((p) => {
+              const d = normalizeDistance(p.distance);
+              if (d) {
+                m[evalId][String(p.target_student_id)] = {
+                  distance: d,
+                  reason: typeof p.reason === "string" ? p.reason.trim() : ""
+                };
+              }
+            });
+          });
+          return m;
+        };
+
+        const prevMap = buildPairMap(prevEntry.data.latestResponseByStudent);
+        const currMap = buildPairMap(latestEntry.data.latestResponseByStudent);
+        const studentsSorted = [...classStudents].sort((a, b) => (Number(a.student_number) || 0) - (Number(b.student_number) || 0));
+
+        const tensionChanges = [];
+        const recoveryChanges = [];
+        const newBuddyPairs = [];
+
+        // 1 & 2: Directed changes (A -> B)
+        studentsSorted.forEach((sA) => {
+          const idA = String(sA.id);
+          studentsSorted.forEach((sB) => {
+            const idB = String(sB.id);
+            if (idA === idB) return;
+            const prevDist = prevMap[idA]?.[idB]?.distance || null;
+            const currInfo = currMap[idA]?.[idB] || null;
+            const currDist = currInfo?.distance || null;
+            if (!prevDist || !currDist) return;
+
+            if ((prevDist === "1m" || prevDist === "2m") && currDist === "3m") {
+              tensionChanges.push({
+                label: `${sA.student_number}번 ${sA.name} → ${sB.student_number}번 ${sB.name}`,
+                badge: `${prevDist} → 3m`,
+                reason: currInfo.reason
+              });
+            } else if (prevDist === "3m" && (currDist === "1m" || currDist === "2m")) {
+              recoveryChanges.push({
+                label: `${sA.student_number}번 ${sA.name} → ${sB.student_number}번 ${sB.name}`,
+                badge: `3m → ${currDist}`,
+                reason: currInfo.reason
+              });
+            }
+          });
+        });
+
+        // 3: Undirected new mutual 1m pairs (previously had 2m, now both 1m)
+        for (let i = 0; i < studentsSorted.length; i += 1) {
+          const sA = studentsSorted[i];
+          const idA = String(sA.id);
+          for (let j = i + 1; j < studentsSorted.length; j += 1) {
+            const sB = studentsSorted[j];
+            const idB = String(sB.id);
+            const currAB = currMap[idA]?.[idB]?.distance || null;
+            const currBA = currMap[idB]?.[idA]?.distance || null;
+            if (currAB !== "1m" || currBA !== "1m") continue;
+
+            const prevAB = prevMap[idA]?.[idB]?.distance || null;
+            const prevBA = prevMap[idB]?.[idA]?.distance || null;
+            const wasAlreadyMutual1m = prevAB === "1m" && prevBA === "1m";
+            const had2m = prevAB === "2m" || prevBA === "2m";
+            const had3m = prevAB === "3m" || prevBA === "3m";
+
+            if (!wasAlreadyMutual1m && had2m && !had3m) {
+              const prevLabel = `${prevAB || "-"}↔${prevBA || "-"}`;
+              const rA = currMap[idA]?.[idB]?.reason;
+              const rB = currMap[idB]?.[idA]?.reason;
+              const reasonParts = [];
+              if (rA) reasonParts.push(`${sA.name}: "${rA}"`);
+              if (rB) reasonParts.push(`${sB.name}: "${rB}"`);
+              newBuddyPairs.push({
+                label: `${sA.student_number}번 ${sA.name} ↔ ${sB.student_number}번 ${sB.name}`,
+                badge: `${prevLabel} → 양방향 1m`,
+                reason: reasonParts.join(" / ")
+              });
+            }
+          }
+        }
+
+        briefingTensionCount.textContent = `${tensionChanges.length}건`;
+        briefingRecoveryCount.textContent = `${recoveryChanges.length}건`;
+        briefingNewbuddyCount.textContent = `${newBuddyPairs.length}쌍`;
+
+        renderBriefingList(
+          briefingTensionList,
+          tensionChanges,
+          "이전 회차 대비 새롭게 3m로 멀어진 쌍이 없습니다.",
+          "bg-surface-container-lowest border border-tertiary/15",
+          "bg-tertiary-fixed text-tertiary"
+        );
+        renderBriefingList(
+          briefingRecoveryList,
+          recoveryChanges,
+          "이전 3m에서 1m·2m로 회복된 쌍이 없습니다.",
+          "bg-surface-container-lowest border border-secondary/15",
+          "bg-secondary-fixed text-on-secondary-fixed"
+        );
+        renderBriefingList(
+          briefingNewbuddyList,
+          newBuddyPairs,
+          "2m에서 새롭게 양방향 1m 단짝이 된 쌍이 없습니다.",
+          "bg-surface-container-lowest border border-amber-200",
+          "bg-amber-100 text-amber-900"
+        );
+      }
+
       function renderTrendAnalytics() {
         const rounds = getPopulatedRounds();
         const roundAnalyticsList = rounds.map((rn) => ({
@@ -3246,7 +4209,7 @@
         const classLabel = activeClass?.class_name || "우리 반";
         trendClassStatus.textContent = `${classLabel} · 총 ${rounds.length}개 회차(${rounds.join(", ")}회차) 누적 분석`;
 
-        // KPI 1: 누적 학급 끈끈이 지수 변화
+        // KPI 1: 누적 우리 반 마음 온기 변화
         const latestBond = latestEntry.data.bondScore;
         trendKpiBondVal.textContent = `${latestBond.toLocaleString()}점`;
         if (prevEntry) {
@@ -3331,7 +4294,10 @@
           trendKpiCareSub.textContent = "1m 0회 또는 3m 3회 이상 대상";
         }
 
-        // Chart 1: 학급 끈끈이 점수 & 학생 평균 추이
+        // 회차 간 관계 변화 알림 브리핑 (직전 회차 대비 최신 회차 쌍별 비교)
+        renderRelationshipChangeBriefing(prevEntry, latestEntry);
+
+        // Chart 1: 우리 반 마음 온기 & 학생 평균 추이
         const bondValues = roundAnalyticsList.map((e) => e.data.bondScore);
         const avgBondValues = roundAnalyticsList.map((e) =>
           e.data.totalStudents > 0 ? Math.round((e.data.bondScore / e.data.totalStudents) * 10) / 10 : 0
@@ -3350,8 +4316,8 @@
         });
 
         trendBondInsight.textContent = prevEntry
-          ? `${prevEntry.round}회차 대비 ${latestEntry.round}회차 학급 끈끈이 점수가 ${latestBond - prevEntry.data.bondScore >= 0 ? "+" : ""}${latestBond - prevEntry.data.bondScore}점 변화했으며, 학생 1인당 평균 ${avgBondValues[avgBondValues.length - 1]}점입니다.`
-          : `${latestEntry.round}회차 기준 학급 끈끈이 점수는 ${latestBond}점(학생 평균 ${avgBondValues[0]}점)입니다.`;
+          ? `${prevEntry.round}회차 대비 ${latestEntry.round}회차 우리 반 마음 온기가 ${latestBond - prevEntry.data.bondScore >= 0 ? "+" : ""}${latestBond - prevEntry.data.bondScore}점 변화했으며, 학생 1인당 평균 ${avgBondValues[avgBondValues.length - 1]}점입니다.`
+          : `${latestEntry.round}회차 기준 우리 반 마음 온기는 ${latestBond}점(학생 평균 ${avgBondValues[0]}점)입니다.`;
 
         // Chart 2: 긍정(1m)·갈등(3m) 비율 및 응답률 추이
         const posRatios = roundAnalyticsList.map((e) => {
@@ -3766,6 +4732,47 @@
             ? `학급 평균(1m ${avg1m.toFixed(1)}건) 대비 ${diffFromAvg.toFixed(1)}건으로 또래 접점 확장이 필요합니다.`
             : `학급 평균(1m ${avg1m.toFixed(1)}건)과 유사한 수준의 교우관계를 유지하고 있습니다.`;
         fbSummaryText.textContent = `${currentRound}회차 검사 기준 · ${avgComparison}`;
+
+        // Student Mood Badge & Reason
+        const STUDENT_MOOD_META = {
+          "행복하다": { emoji: "😊", group: "positive" },
+          "신나다": { emoji: "🤩", group: "positive" },
+          "만족하다": { emoji: "🥰", group: "positive" },
+          "편안하다": { emoji: "😌", group: "positive" },
+          "지루하다": { emoji: "😐", group: "neutral" },
+          "평범하다": { emoji: "🙂", group: "neutral" },
+          "슬프다": { emoji: "😢", group: "negative" },
+          "속상하다": { emoji: "😞", group: "negative" },
+          "짜증나다": { emoji: "😤", group: "negative" },
+          "화나다": { emoji: "😡", group: "negative" },
+          "힘이 없다": { emoji: "🔋", group: "negative" }
+        };
+        const myRoundResp = analytics.latestResponseByStudent[targetId] || null;
+        const moodText = typeof myRoundResp?.mood === "string" ? myRoundResp.mood.trim() : "";
+        const moodReasonText = typeof myRoundResp?.mood_reason === "string" ? myRoundResp.mood_reason.trim() : "";
+
+        if (moodText) {
+          const meta = STUDENT_MOOD_META[moodText] || { emoji: "💬", group: "neutral" };
+          if (meta.group === "positive") {
+            fbMoodBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed/60 text-on-secondary-fixed border border-secondary/25 font-label-sm text-label-sm font-bold";
+            fbMoodBadge.textContent = `${meta.emoji} 나의 기분: ${moodText}`;
+          } else if (meta.group === "negative") {
+            fbMoodBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-label-sm text-label-sm font-bold";
+            fbMoodBadge.textContent = `${meta.emoji} 나의 기분: ${moodText} · 따뜻한 주의 관찰`;
+          } else {
+            fbMoodBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface border border-outline-variant/50 font-label-sm text-label-sm font-bold";
+            fbMoodBadge.textContent = `${meta.emoji} 나의 기분: ${moodText}`;
+          }
+          fbMoodReason.textContent = moodReasonText ? `이유 한마디: "${moodReasonText}"` : "작성된 이유 한마디 없음";
+          fbMoodReason.className = moodReasonText
+            ? "font-body-sm text-body-sm text-on-surface bg-surface-container-low px-2.5 py-1 rounded-lg"
+            : "font-body-sm text-body-sm text-on-surface-variant";
+        } else {
+          fbMoodBadge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold";
+          fbMoodBadge.textContent = `${currentRound}회차 나의 기분 미응답`;
+          fbMoodReason.textContent = "";
+          fbMoodReason.className = "hidden";
+        }
 
         // Gather 4-quadrant items
         const received1m = [];
@@ -5359,7 +6366,7 @@
 
       // CSV Export
       exportCsvBtn.addEventListener("click", () => {
-        const headers = ["번호", "이름", "끈끈이 점수", "긍정평가(1m)", "부정평가(3m)", "관심 받은 수", "선호도", "비선호도", "관계 유형"];
+        const headers = ["번호", "이름", "마음 온기", "긍정평가(1m)", "부정평가(3m)", "관심 받은 수", "선호도", "비선호도", "관계 유형"];
         const rows = [
           headers,
           ...filteredRows.map((s) => [
@@ -5491,10 +6498,25 @@
           // 4. survey_responses & friendship_placements 조회
           const studentIds = classStudents.map((s) => s.id);
           if (studentIds.length > 0) {
-            const { data: respRows, error: respError } = await db
+            let respRows = null;
+            let respError = null;
+            const primaryRespQuery = await db
               .from("survey_responses")
-              .select("id, student_id, round_number, status, submitted_at")
+              .select("id, student_id, round_number, status, submitted_at, mood, mood_reason")
               .in("student_id", studentIds);
+
+            if (primaryRespQuery.error && String(primaryRespQuery.error.message || "").includes("mood")) {
+              console.warn("[TeacherDashboard] mood columns not found, retrying without mood:", primaryRespQuery.error);
+              const fallbackRespQuery = await db
+                .from("survey_responses")
+                .select("id, student_id, round_number, status, submitted_at")
+                .in("student_id", studentIds);
+              respRows = fallbackRespQuery.data;
+              respError = fallbackRespQuery.error;
+            } else {
+              respRows = primaryRespQuery.data;
+              respError = primaryRespQuery.error;
+            }
 
             allResponses = respRows || [];
             console.log("[TeacherDashboard] survey_responses:", {
